@@ -5,6 +5,13 @@
 <title>أبو كريم الحاتي</title>
 <meta name="description" content="أبو كريم الحاتي — مشويات ومأكولات بيتي. تصفّح القائمة والعروض واطلب عبر واتساب.">
 <meta name="theme-color" content="#1c1411">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أبو كريم">
+
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="أبو كريم الحاتي">
@@ -3413,5 +3420,6 @@ html[data-theme=dark] #account #authGuest h3{text-shadow:none!important}
 })();
 
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>
