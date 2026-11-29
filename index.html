@@ -1631,13 +1631,13 @@ function pHead(sub){
  const lg=pLogo();
  return '<div class="hd">'+(lg?'<img src="'+lg+'" alt="شعار المطعم">':'')+'<div><h1>'+esc(pBrand())+'</h1><small>'+esc(sub)+'</small></div></div>';
 }
-function pDoc(title,body){
- return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+esc(title)+'</title><style>'+P_CSS+'</style></head><body>'
+function pDoc(title,body,css){
+ return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+esc(title)+'</title><style>'+P_CSS+(css||'')+'</style></head><body>'
  +'<div class="bar"><button type="button" onclick="window.print()">🖨️ طباعة</button><button type="button" class="g" onclick="window.close()">✕ إغلاق</button></div>'
  +body+'</body></html>';
 }
 /* فتح مستند الطباعة: نافذة جديدة، ولو اتمنعت (popup) نرجع لإطار مخفي */
-function pOpen(html){
+function pOpen(html,rw){
  let w=null;
  try{w=window.open('','_blank')}catch(e){w=null}
  if(w&&w.document){
@@ -1653,7 +1653,7 @@ function pOpen(html){
  try{
   const f=document.createElement('iframe');
   f.setAttribute('aria-hidden','true');f.setAttribute('tabindex','-1');
-  f.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;background:#fff';
+  f.style.cssText='position:fixed;left:-10000px;top:0;width:'+(rw?Math.round(rw*3.78):794)+'px;height:1123px;border:0;background:#fff';
   document.body.appendChild(f);
   const d=f.contentWindow.document;d.open();d.write(html);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>{try{f.remove()}catch(e){}},60000)},400);
@@ -1702,6 +1702,60 @@ function pOrderDoc(o){
  +'</div>';
  return pDoc('فاتورة طلب '+no,body);
 }
+
+/* ===== v12: إيصال حراري — غيّر العرض من هنا: 80 أو 58 (مم) ===== */
+const P_RW=80;
+function pRcCss(){const w=P_RW,pw=w-8;
+ return '@page{size:'+w+'mm auto;margin:0}'
+ +'html,body{width:'+w+'mm;margin:0;padding:0;background:#fff!important;color:#000!important}'
+ +'body{font-size:'+(w>=80?13:11.5)+'px;line-height:1.45;font-weight:600}'
+ +'.rc{width:'+pw+'mm;margin:0 auto;padding:3mm 0 4mm}'
+ +'.rc .c{text-align:center}.rc img.lg{width:'+(w>=80?18:14)+'mm;height:auto;display:block;margin:0 auto 2mm}'
+ +'.rc h1{font-size:'+(w>=80?18:15)+'px;margin:0;font-weight:800;text-align:center}'
+ +'.rc .sub{text-align:center;font-weight:700;font-size:12px;margin-bottom:2mm}'
+ +'.rc hr{border:0;border-top:1px dashed #000;margin:2mm 0}.rc hr.s{border-top:2px solid #000}'
+ +'.rc .no{font-size:'+(w>=80?16:14)+'px;font-weight:800;text-align:center}'
+ +'.rc .r{display:block;margin:.5mm 0;word-break:break-word}.rc .r b{font-weight:800}'
+ +'.rc .it{padding:1mm 0;border-bottom:1px dotted #000;page-break-inside:avoid;break-inside:avoid}'
+ +'.rc .it .n{font-weight:800}.rc .it .x{font-size:11px;font-weight:600}'
+ +'.rc .it .m{display:flex;justify-content:space-between;gap:6px}'
+ +'.rc .t{display:flex;justify-content:space-between;gap:6px;margin:.8mm 0}'
+ +'.rc .t.big{font-size:'+(w>=80?16:14)+'px;font-weight:800;border-top:2px solid #000;padding-top:1.5mm;margin-top:1.5mm}'
+ +'.rc .ft{text-align:center;font-size:11px;margin-top:3mm;border:0;display:block;padding:0}'
+ +'.bar{position:static}'
+ +'@media print{html,body{width:'+w+'mm}.rc{padding:2mm 0 3mm}}';
+}
+function pReceiptDoc(o){
+ const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
+ const pts=Math.max(0,Math.floor(+o.pointsUsed||+o.usePoints||0)),due=Math.max(0,tot-pts);
+ const st=(ST[o.status||'new']||ST.new)[0];
+ const no=String(o.no||o.id||'—'),dt=pDate(o.createdAt);
+ const typ=o.type==='d'?'دليفري':'استلام من المطعم';
+ const pay=pts>0?(due<=0?'مدفوع بالكامل من المحفظة':'محفظة '+pts+' ج.م + '+due+' ج.م عند الاستلام'):'عند الاستلام';
+ const lg=pLogo();
+ const rows=its.length?its.map(i=>{const p=+i.p||0,q=Math.max(1,Math.floor(+i.q||1));
+  return '<div class="it"><div class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'<div class="m"><span>'+q+' × '+p+'</span><b>'+(p*q)+' ج.م</b></div></div>';
+ }).join(''):'<div class="it c">لا توجد أصناف</div>';
+ const body='<div class="rc">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')
+ +'<h1>'+esc(pBrand())+'</h1><div class="sub">فاتورة طلب</div><hr class="s">'
+ +'<div class="no">طلب رقم '+esc(no)+'</div>'
+ +'<span class="r"><b>التاريخ:</b> '+esc(dt.d)+'</span><span class="r"><b>الوقت:</b> '+esc(dt.t)+'</span>'
+ +'<span class="r"><b>النوع:</b> '+esc(typ)+'</span><hr>'
+ +'<span class="r"><b>العميل:</b> '+esc(o.name||'—')+'</span>'
+ +'<span class="r"><b>الهاتف:</b> <span dir="ltr">'+esc(o.phone||'—')+'</span></span>'
+ +'<span class="r"><b>العنوان:</b> '+esc(o.address||(o.type==='d'?'—':'استلام من المطعم'))+'</span><hr class="s">'
+ +rows
+ +'<div class="t" style="margin-top:2mm"><span>الحساب</span><b>'+sub+' ج.م</b></div>'
+ +'<div class="t"><span>التوصيل</span><b>'+(fe?fe+' ج.م':'مجاني / استلام')+'</b></div>'
+ +(pts?'<div class="t"><span>من المحفظة</span><b>-'+pts+' ج.م</b></div>':'')
+ +'<div class="t big"><span>الإجمالي</span><span>'+tot+' ج.م</span></div>'
+ +(pts&&due>0?'<div class="t big"><span>المتبقي للدفع</span><span>'+due+' ج.م</span></div>':'')
+ +'<hr><span class="r"><b>الدفع:</b> '+esc(pay)+'</span>'
+ +(o.notes?'<hr><span class="r"><b>ملاحظات:</b> '+esc(o.notes)+'</span>':'')
+ +'<hr><div class="ft">شكرًا لتعاملكم معنا<br>'+esc(pNow())+'</div></div>';
+ const fit='<script>addEventListener("load",function(){try{var r=document.querySelector(".rc").getBoundingClientRect(),mm=Math.ceil(r.height/3.7795)+4,s=document.createElement("style");s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}";document.head.appendChild(s)}catch(e){}})<\/script>';
+ return pDoc('فاتورة طلب '+no,body+fit,pRcCss());
+}
 function pListDoc(list){
  const rows=list.map(x=>{const dt=pDate(x.createdAt);const st=(ST[x.status||'new']||ST.new)[0];
   return '<tr><td>'+esc(x.no||x.id||'—')+'</td><td class="c">'+esc(dt.t)+'</td><td>'+esc(x.name||'—')+'</td><td class="c" dir="ltr">'+esc(x.phone||'—')+'</td><td class="c">'+(+x.total||0)+' ج.م</td><td class="c">'+esc(st)+'</td></tr>';
@@ -1723,8 +1777,9 @@ function pListDoc(list){
 AK.printOrder=function(o){
  if(!AK.isAdmin)return msg('الطباعة متاحة للإدارة فقط',false);
  if(!o)return msg('الطلب مش موجود',false);
- pOpen(pOrderDoc(o));
+ pOpen(pReceiptDoc(o),P_RW);
 };
+AK.printOrderA4=function(o){if(!AK.isAdmin||!o)return;pOpen(pOrderDoc(o))};
 AK.printOrders=function(list){
  if(!AK.isAdmin)return msg('الطباعة متاحة للإدارة فقط',false);
  if(!list||!list.length)return msg('مفيش طلبات في القائمة الحالية',false);
