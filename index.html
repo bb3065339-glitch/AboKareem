@@ -1002,6 +1002,10 @@ html[data-theme=dark] #sup .sup-img{background:#303947}
 })();
 </script>
 
+<style id="ak-v11">
+/* v11: أزرار طباعة الطلبات — إضافة فقط، بدون تغيير في التصميم */
+#admc .order-tools .prt-all{grid-column:1/-1}
+</style>
 </head>
 <body>
 <div id="note" style="display:none"></div>
@@ -1553,17 +1557,180 @@ function tStats(){
  <section class="dash-panel"><div class="dash-panel-head"><div><h3>أحدث الطلبات</h3><small>آخر الطلبات الواردة للمطعم</small></div><button class="dash-more" data-x="tab" data-t="orders">عرض كل الطلبات ←</button></div><div class="dash-order-table"><div class="dash-order-row head"><b>رقم الطلب</b><span>اسم العميل</span><span>الإجمالي</span><i>الحالة</i></div>${latestRows}</div></section>
  <div class="quick-actions"><button class="btn sm" data-x="tab" data-t="orders">🧾 إدارة الطلبات</button><button class="btn sm" data-x="tab" data-t="users">👥 إدارة العملاء</button><button class="btn sm" data-x="tab" data-t="menu">🍽️ تعديل المنيو</button><button class="btn sm" data-x="reload">🔄 تحديث البيانات</button></div>`;
 }
+function ordList(){
+ const q=A.oq.toLowerCase();
+ return A.orders.filter(x=>{const st=x.status||'new';return(A.ost==='all'||A.ost===st)&&(!q||[x.no,x.name,x.phone,x.address].join(' ').toLowerCase().includes(q))});
+}
 function tOrders(){
- const list=A.orders.filter(x=>{const q=A.oq.toLowerCase(),st=x.status||'new';return(A.ost==='all'||A.ost===st)&&(!q||[x.no,x.name,x.phone,x.address].join(' ').toLowerCase().includes(q))});
- const tools=`<input class="admc-search" data-x="oq" placeholder="🔍 ابحث برقم الطلب أو الاسم أو الهاتف" value="${esc(A.oq)}"><div class="order-tools"><select data-x="ofilter"><option value="all" ${A.ost==='all'?'selected':''}>كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}" ${A.ost===k?'selected':''}>${ST[k][0]}</option>`).join('')}</select><button class="btn sm gold2" data-x="export">⬇ تصدير CSV</button></div><small class="mut">عرض ${list.length} من ${A.orders.length} طلب (آخر 200 طلب)</small>`;
+ const list=ordList();
+ const tools=`<input class="admc-search" data-x="oq" placeholder="🔍 ابحث برقم الطلب أو الاسم أو الهاتف" value="${esc(A.oq)}"><div class="order-tools"><select data-x="ofilter"><option value="all" ${A.ost==='all'?'selected':''}>كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}" ${A.ost===k?'selected':''}>${ST[k][0]}</option>`).join('')}</select><button class="btn sm gold2" data-x="export">⬇ تصدير CSV</button><button class="btn sm gold2 prt-all" data-x="pall">🖨️ طباعة كل الطلبات</button></div><small class="mut">عرض ${list.length} من ${A.orders.length} طلب (آخر 200 طلب)</small>`;
  if(!A.orders.length)return tools+'<p class="empty">لا توجد طلبات بعد.</p>';
  if(!list.length)return tools+'<p class="empty">لا توجد نتائج مطابقة.</p>';
  return tools+list.map(x=>{const s=x.status||'new';return `<section class="ac"><div class="row"><b>#${esc(x.no)}</b><span class="stt ${(ST[s]||ST.new)[1]}">${(ST[s]||ST.new)[0]}</span></div>
  <div>${esc(x.name)} — <a dir="ltr" style="color:var(--gl)" href="tel:${esc(x.phone)}">${esc(x.phone)}</a></div>
  <small class="mut">${fdate(x.createdAt)} • ${x.type==='d'?'دليفري':'استلام'}${x.uid?' • عميل مسجّل':' • زائر'}${x.address?'<br>العنوان: '+esc(x.address):''}</small>
  <div class="mut">${(x.items||[]).map(i=>esc(i.n)+(i.v?' ('+esc(i.v)+')':'')+' ×'+(+i.q||1)).join('<br>')}</div>${x.notes?`<small class="mut">ملاحظات: ${esc(x.notes)}</small>`:''}
- <div class="row"><b>الإجمالي ${+x.total||0} ج.م</b><span class="tgl"><select data-x="ost" data-id="${x.id}">${Object.keys(ST).map(k=>`<option value="${k}" ${k===s?'selected':''}>${ST[k][0]}</option>`).join('')}</select><button class="btn sm danger" data-x="odel" data-id="${x.id}">🗑</button></span></div></section>`}).join('');
+ <div class="row"><b>الإجمالي ${+x.total||0} ج.م</b><span class="tgl"><button class="btn sm gold2" data-x="porder" data-id="${x.id}">🖨️ طباعة</button><select data-x="ost" data-id="${x.id}">${Object.keys(ST).map(k=>`<option value="${k}" ${k===s?'selected':''}>${ST[k][0]}</option>`).join('')}</select><button class="btn sm danger" data-x="odel" data-id="${x.id}">🗑</button></span></div></section>`}).join('');
 }
+/* ===== v11: طباعة الطلبات — مستند مستقل تمامًا حتى لا يتسرّب ستايل الموقع للورق ===== */
+const P_CSS='@page{size:A4;margin:12mm}'
++'*{box-sizing:border-box}'
++'html,body{margin:0;padding:0;background:#fff!important;color:#000!important}'
++'body{font-family:Cairo,Tahoma,"Segoe UI",Arial,sans-serif;font-size:12pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
++'.doc{max-width:190mm;margin:0 auto;padding:2mm 0}'
++'.hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}'
++'.hd img{width:56px;height:56px;object-fit:contain;border:1px solid #000;border-radius:8px;padding:2px;background:#fff}'
++'.hd h1{font-size:18pt;margin:0;font-weight:800;line-height:1.25}'
++'.hd small{display:block;font-size:9.5pt;font-weight:700}'
++'.ttl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 8px;font-size:13pt;font-weight:800}'
++'.ttl span{font-size:10pt;font-weight:700}'
++'.meta{font-size:9.5pt;font-weight:700;margin:0 0 6px}'
++'.kv{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:11pt;margin-bottom:6px}'
++'.kv div{min-width:44%}'
++'.kv div.w{min-width:100%}'
++'.kv b{font-weight:800}'
++'table{width:100%;border-collapse:collapse;margin-top:6px}'
++'th,td{border:1px solid #000;padding:5px 7px;vertical-align:top;text-align:right;font-size:10.5pt}'
++'th{background:#e9e9e9;font-weight:800}'
++'td.n,th.n{width:28px;text-align:center}'
++'td.c,th.c{text-align:center;white-space:nowrap}'
++'td small{font-size:9pt}'
++'thead{display:table-header-group}'
++'tr{page-break-inside:avoid;break-inside:avoid}'
++'table.cmp th,table.cmp td{font-size:9.5pt;padding:3px 5px}'
++'table.cmp tr.sum td{font-weight:800;background:#e9e9e9}'
++'.tots{width:78mm;max-width:100%;margin-top:8px;margin-inline-start:auto}'
++'.tots div{display:flex;justify-content:space-between;gap:12px;padding:4px 2px;border-bottom:1px dashed #000}'
++'.tots div.big{border-bottom:2px solid #000;font-size:13pt;font-weight:800;padding-top:6px}'
++'.note{margin-top:10px;border:1px solid #000;padding:6px 9px;font-size:10.5pt}'
++'.note b{display:block;font-size:9.5pt;margin-bottom:2px}'
++'.ft{margin-top:12px;border-top:1px solid #000;padding-top:5px;font-size:8.5pt;display:flex;justify-content:space-between;gap:10px}'
++'.bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;padding:8px;display:flex;gap:8px;justify-content:center;font-family:Tahoma,Arial,sans-serif}'
++'.bar button{font:inherit;font-weight:800;padding:10px 18px;border-radius:9px;border:0;background:#ed861d;color:#fff;cursor:pointer}'
++'.bar button.g{background:#4a4a4a}'
++'@media print{.bar{display:none!important}body{font-size:11.5pt}.doc{padding:0}}';
+
+const pBrand=function(){try{var t=String(((document.querySelector('#lg')||{}).textContent)||'').trim();return t||'أبو كريم الحاتي'}catch(e){return 'أبو كريم الحاتي'}};
+let _pLg;
+function pLogo(){
+ if(_pLg!==undefined)return _pLg;_pLg='';
+ try{
+  const im=document.querySelector('#lg img');
+  if(im&&im.src&&im.naturalWidth){
+   const cv=document.createElement('canvas');cv.width=168;cv.height=168;const g=cv.getContext('2d');
+   g.fillStyle='#fff';g.fillRect(0,0,168,168);
+   const k=Math.min(168/im.naturalWidth,168/im.naturalHeight);
+   g.drawImage(im,(168-im.naturalWidth*k)/2,(168-im.naturalHeight*k)/2,im.naturalWidth*k,im.naturalHeight*k);
+   const u=cv.toDataURL('image/png');if(u&&u.length>64)_pLg=u;
+  }
+ }catch(e){}
+ if(!_pLg){try{_pLg=(document.querySelector('#lg img')||{}).src||''}catch(e){}}
+ return _pLg;
+}
+function pHead(sub){
+ const lg=pLogo();
+ return '<div class="hd">'+(lg?'<img src="'+lg+'" alt="شعار المطعم">':'')+'<div><h1>'+esc(pBrand())+'</h1><small>'+esc(sub)+'</small></div></div>';
+}
+function pDoc(title,body){
+ return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+esc(title)+'</title><style>'+P_CSS+'</style></head><body>'
+ +'<div class="bar"><button type="button" onclick="window.print()">🖨️ طباعة</button><button type="button" class="g" onclick="window.close()">✕ إغلاق</button></div>'
+ +body+'</body></html>';
+}
+/* فتح مستند الطباعة: نافذة جديدة، ولو اتمنعت (popup) نرجع لإطار مخفي */
+function pOpen(html){
+ let w=null;
+ try{w=window.open('','_blank')}catch(e){w=null}
+ if(w&&w.document){
+  try{
+   w.document.open();w.document.write(html);w.document.close();
+   const imgs=[].slice.call(w.document.images||[]);
+   Promise.all(imgs.map(im=>im.complete?null:new Promise(r=>{im.onload=r;im.onerror=r}))).then(()=>{
+    setTimeout(()=>{try{w.focus();w.print()}catch(e){}},300);
+   });
+   return true;
+  }catch(e){try{w.close()}catch(x){}}
+ }
+ try{
+  const f=document.createElement('iframe');
+  f.setAttribute('aria-hidden','true');f.setAttribute('tabindex','-1');
+  f.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;background:#fff';
+  document.body.appendChild(f);
+  const d=f.contentWindow.document;d.open();d.write(html);d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>{try{f.remove()}catch(e){}},60000)},400);
+  return true;
+ }catch(e){}
+ msg('تعذر فتح نافذة الطباعة — اسمح بالنوافذ المنبثقة وجرّب تاني',false);
+ return false;
+}
+const pDate=t=>{const v=ms(t);if(!v)return {d:'—',t:'—'};const x=new Date(v);
+ return {d:x.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),t:x.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}};
+const pNow=()=>new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
+
+function pOrderDoc(o){
+ const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
+ const pts=Math.max(0,Math.floor(+o.pointsUsed||+o.usePoints||0)),due=Math.max(0,tot-pts);
+ const st=(ST[o.status||'new']||ST.new)[0];
+ const no=String(o.no||o.id||'—');
+ const dt=pDate(o.createdAt);
+ const typ=o.type==='d'?'دليفري':'استلام من المطعم';
+ const pay=pts>0?(due<=0?'مدفوع بالكامل من المحفظة ('+pts+' نقطة)':'من المحفظة '+pts+' ج.م + '+due+' ج.م عند الاستلام'):'عند الاستلام (كاش / فودافون كاش / إنستاباي)';
+ const rows=its.length?its.map((i,k)=>{const p=+i.p||0,q=Math.max(1,Math.floor(+i.q||1));
+  return '<tr><td class="n">'+(k+1)+'</td><td><b>'+esc(i.n||'—')+'</b>'+(i.v?' — '+esc(i.v):'')+(i.x?'<br><small>'+esc(i.x)+'</small>':'')+'</td><td class="c">'+q+'</td><td class="c">'+p+'</td><td class="c">'+(p*q)+'</td></tr>';
+ }).join(''):'<tr><td class="n">—</td><td colspan="4" class="c">لا توجد أصناف مسجّلة في الطلب</td></tr>';
+ const body='<div class="doc">'+pHead('فاتورة طلب')
+ +'<div class="ttl"><b>طلب رقم '+esc(no)+'</b><span>الحالة: '+esc(st)+'</span></div>'
+ +'<div class="kv">'
+ +'<div><b>رقم الطلب:</b> '+esc(no)+'</div>'
+ +'<div><b>نوع الطلب:</b> '+esc(typ)+'</div>'
+ +'<div><b>التاريخ:</b> '+esc(dt.d)+'</div>'
+ +'<div><b>الوقت:</b> '+esc(dt.t)+'</div>'
+ +'<div><b>العميل:</b> '+esc(o.name||'—')+'</div>'
+ +'<div><b>الهاتف:</b> <span dir="ltr">'+esc(o.phone||'—')+'</span></div>'
+ +'<div class="w"><b>العنوان:</b> '+esc(o.address||(o.type==='d'?'—':'استلام من المطعم'))+'</div>'
+ +'<div class="w"><b>طريقة الدفع:</b> '+esc(pay)+'</div>'
+ +'</div>'
+ +'<table><thead><tr><th class="n">#</th><th>الصنف</th><th class="c">الكمية</th><th class="c">سعر الوحدة</th><th class="c">الإجمالي</th></tr></thead><tbody>'+rows+'</tbody></table>'
+ +'<div class="tots">'
+ +'<div><span>الحساب</span><span>'+sub+' ج.م</span></div>'
+ +'<div><span>التوصيل</span><span>'+(fe?fe+' ج.م':'—')+'</span></div>'
+ +(pts?'<div><span>مدفوع من المحفظة</span><span>-'+pts+' ج.م</span></div>':'')
+ +'<div class="big"><span>الإجمالي</span><span>'+tot+' ج.م</span></div>'
+ +(pts&&due>0?'<div class="big"><span>المتبقي للدفع</span><span>'+due+' ج.م</span></div>':'')
+ +'</div>'
+ +(o.notes?'<div class="note"><b>ملاحظات العميل</b>'+esc(o.notes)+'</div>':'')
+ +'<div class="ft"><span>'+esc(pBrand())+' — طلب رقم '+esc(no)+'</span><span>طُبعت: '+esc(pNow())+'</span></div>'
+ +'</div>';
+ return pDoc('فاتورة طلب '+no,body);
+}
+function pListDoc(list){
+ const rows=list.map(x=>{const dt=pDate(x.createdAt);const st=(ST[x.status||'new']||ST.new)[0];
+  return '<tr><td>'+esc(x.no||x.id||'—')+'</td><td class="c">'+esc(dt.t)+'</td><td>'+esc(x.name||'—')+'</td><td class="c" dir="ltr">'+esc(x.phone||'—')+'</td><td class="c">'+(+x.total||0)+' ج.م</td><td class="c">'+esc(st)+'</td></tr>';
+ }).join('');
+ const sum=list.reduce((s,x)=>s+(+x.total||0),0);
+ const f=[A.ost!=='all'?('الحالة: '+((ST[A.ost]||[A.ost])[0])):'',A.oq?('بحث: '+A.oq):''].filter(Boolean).join(' • ');
+ const meta='التاريخ: '+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • عدد الطلبات: '+list.length+(f?' • '+f:'');
+ const body='<div class="doc">'+pHead('كشف الطلبات')
+ +'<div class="ttl"><b>كشف الطلبات</b><span>'+list.length+' طلب</span></div>'
+ +'<div class="meta">'+esc(meta)+'</div>'
+ +'<table class="cmp"><thead><tr><th>رقم الطلب</th><th class="c">الوقت</th><th>العميل</th><th class="c">الهاتف</th><th class="c">الإجمالي</th><th class="c">الحالة</th></tr></thead><tbody>'
+ +rows
+ +'<tr class="sum"><td colspan="4">الإجمالي — '+list.length+' طلب</td><td class="c">'+sum+' ج.م</td><td class="c"></td></tr>'
+ +'</tbody></table>'
+ +'<div class="ft"><span>'+esc(pBrand())+' — كشف الطلبات</span><span>طُبع: '+esc(pNow())+'</span></div>'
+ +'</div>';
+ return pDoc('كشف الطلبات',body);
+}
+AK.printOrder=function(o){
+ if(!AK.isAdmin)return msg('الطباعة متاحة للإدارة فقط',false);
+ if(!o)return msg('الطلب مش موجود',false);
+ pOpen(pOrderDoc(o));
+};
+AK.printOrders=function(list){
+ if(!AK.isAdmin)return msg('الطباعة متاحة للإدارة فقط',false);
+ if(!list||!list.length)return msg('مفيش طلبات في القائمة الحالية',false);
+ pOpen(pListDoc(list));
+};
+
 function tUsers(){
  const q=A.q.toLowerCase(),adminIds=new Set(A.admins.map(a=>a.id));
  const L=A.users.filter(u=>!q||((u.name||'')+' '+(u.email||'')+' '+(u.phone||'')).toLowerCase().includes(q));
@@ -1638,6 +1805,8 @@ adm().addEventListener('click',async e=>{
  case 'sset':{syncSet();const S=pickSet(A.set);if(S.phone&&!/^\+?[0-9\s-]{10,16}$/.test(S.phone))return msg('رقم واتساب غير صحيح',false);
   for(const k of ['fb','ig','tt','map'])if(S[k]&&!/^https?:\/\//i.test(S[k]))return msg('الرابط لازم يبدأ بـ https://',false);
   return run(async()=>{const {fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'site','config'),{...S,updatedAt:fs.serverTimestamp()},{merge:true});Object.assign(D,S);A.set=pickSet(D);refreshUI();admRender()},'تم حفظ الإعدادات')}
+ case 'porder':{const po=A.orders.find(x=>x.id===id);if(!po)return msg('الطلب مش موجود',false);AK.printOrder(po);return}
+ case 'pall':{const pl=ordList();if(!pl.length)return msg('مفيش طلبات في القائمة الحالية',false);AK.printOrders(pl);return}
  case 'odel':if(!confirm('حذف الطلب نهائيًا؟'))return;return run(async()=>{const {fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'orders',id));A.orders=A.orders.filter(o=>o.id!==id);admRender()},'تم حذف الطلب');
  case 'usave':{const r=b.closest('[data-u]'),name=gv(r,'name').trim(),phone=gv(r,'phone').trim();if(name.length<2)return msg('الاسم قصير',false);if(!validPhone(phone))return msg('رقم الهاتف غير صحيح',false);
   return run(async()=>{const {fs,db}=await loadFB(),v={name,phone,address:gv(r,'address').trim(),updatedAt:fs.serverTimestamp()};await fs.updateDoc(fs.doc(db,'users',id),v);Object.assign(U(),v);A.open=id;admRender()},'تم حفظ بيانات المستخدم')}
