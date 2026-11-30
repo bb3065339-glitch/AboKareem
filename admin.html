@@ -417,7 +417,7 @@ function loadFB(){if(FB)return FB;FB=(async()=>{
 
 /* ---------- الحالة ---------- */
 const S={user:null,role:null,isMain:false,profile:null,tab:'dash',
-  orders:null,users:null,admins:null,logs:null,cats:null,items:null,cfg:null,ui:null,wallets:null,
+  orders:null,users:null,admins:null,logs:null,cats:null,items:null,cfg:null,ui:null,wallets:null,chats:null,supF:'all',supQ:'',supUnsub:null,
   range:7,oStatus:'all',oQ:'',archived:false,uQ:'',mCat:0,logQ:'',busy:0};
 const busy=on=>{S.busy=Math.max(0,S.busy+(on?1:-1));document.body.style.cursor=S.busy?'progress':''};
 async function guard(fn,okMsg){busy(1);try{const r=await fn();if(okMsg)toast(okMsg);return r}catch(e){console.error(e);toast(errText(e),true);return null}finally{busy(0)}}
@@ -461,7 +461,7 @@ async function onUser(u){
   $('#boot').hidden=true;$('#login').hidden=true;$('#app').hidden=false;
   $('#whoName').textContent=(S.profile&&S.profile.name)||u.displayName||u.email||'مدير';
   $('#whoRole').textContent=ROLES[role]||'مدير';
-  buildNav();go('dash');
+  buildNav();go('dash');loadChats().then(updBadges).catch(()=>{});
   if(!u.emailVerified)toast('بريدك غير مُفعّل في Firebase — يُفضّل تفعيله',true);
 }
 $('#lf').addEventListener('submit',async e=>{
@@ -483,11 +483,9 @@ const NAV=[
  {cap:'الرئيسية',items:[{id:'dash',ic:'📊',t:'لوحة التحكم'}]},
  {cap:'العمليات',items:[{id:'orders',ic:'🧾',t:'الطلبات',badge:'new'},{id:'menu',ic:'🍽️',t:'المنيو والأصناف'},{id:'cats',ic:'🗂️',t:'الأقسام'}]},
  {cap:'العملاء',items:[{id:'users',ic:'👥',t:'العملاء'},{id:'wallet',ic:'💰',t:'النقاط والمحافظ'}]},
- {cap:'الإعدادات',items:[{id:'settings',ic:'⚙️',t:'الموقع والتواصل'},{id:'roles',ic:'🛡️',t:'الموظفين والصلاحيات'},{id:'logs',ic:'📜',t:'سجل النشاطات'}]},
- {cap:'قيد التنفيذ',soon:true,items:[
-   {id:'media',ic:'🖼️',t:'صور الموقع',tag:'م3'},{id:'texts',ic:'✍️',t:'النصوص',tag:'م4'},
-   {id:'support',ic:'💬',t:'الدعم والشات',tag:'م6'},{id:'offers',ic:'🎁',t:'العروض والخصومات',tag:'م7'},
-   {id:'pay',ic:'💳',t:'طرق الدفع',tag:'م7'},{id:'addr',ic:'📍',t:'العناوين والفروع',tag:'م7'}]}
+ {cap:'المحتوى',items:[{id:'offers',ic:'🎁',t:'العروض والبوب-أب'},{id:'media',ic:'🖼️',t:'صور الموقع'},{id:'texts',ic:'✍️',t:'النصوص'}]},
+ {cap:'التشغيل',items:[{id:'support',ic:'💬',t:'الدعم والشات',badge:'sup'},{id:'pay',ic:'💳',t:'طرق الدفع'},{id:'addr',ic:'📍',t:'العناوين والفروع'}]},
+ {cap:'الإعدادات',items:[{id:'settings',ic:'⚙️',t:'الموقع والتواصل'},{id:'roles',ic:'🛡️',t:'الموظفين والصلاحيات'},{id:'logs',ic:'📜',t:'سجل النشاطات'}]}
 ];
 function buildNav(){
   $('#nav').innerHTML=NAV.map(g=>`<div class="nav-group"><div class="nav-cap">${g.cap}</div>${
@@ -497,13 +495,14 @@ function buildNav(){
   $$('#nav .nav-item:not(.soon)').forEach(b=>b.onclick=()=>{go(b.dataset.tab);closeSide()});
   updBadges();
 }
-function updBadges(){const n=countOf('new');$$('[data-badge]').forEach(b=>{b.textContent=n;b.hidden=!n})}
+function updBadges(){const map={new:countOf('new'),sup:(S.chats||[]).filter(c=>c.unreadAdmin).length};
+  $$('[data-badge]').forEach(b=>{const n=map[b.dataset.badge]||0;b.textContent=n;b.hidden=!n})}
 const openSide=()=>{$('#side').classList.add('open');$('#scrim').classList.add('on')};
 const closeSide=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('on')};
 $('#burger').onclick=openSide;$('#scrim').onclick=closeSide;
 
 /* ---------- التوجيه ---------- */
-const TITLES={dash:['لوحة التحكم','نظرة عامة'],orders:['العمليات','الطلبات'],menu:['العمليات','المنيو والأصناف'],cats:['العمليات','الأقسام'],users:['العملاء','العملاء'],wallet:['العملاء','النقاط والمحافظ'],settings:['الإعدادات','الموقع والتواصل'],roles:['الإعدادات','الموظفين والصلاحيات'],logs:['الإعدادات','سجل النشاطات']};
+const TITLES={dash:['لوحة التحكم','نظرة عامة'],orders:['العمليات','الطلبات'],menu:['العمليات','المنيو والأصناف'],cats:['العمليات','الأقسام'],users:['العملاء','العملاء'],wallet:['العملاء','النقاط والمحافظ'],settings:['الإعدادات','الموقع والتواصل'],offers:['المحتوى','العروض والبوب-أب'],media:['المحتوى','صور الموقع'],texts:['المحتوى','النصوص'],support:['التشغيل','الدعم والشات'],pay:['التشغيل','طرق الدفع'],addr:['التشغيل','العناوين والفروع'],roles:['الإعدادات','الموظفين والصلاحيات'],logs:['الإعدادات','سجل النشاطات']};
 const VIEWS={};
 async function go(tab){
   if(!VIEWS[tab])return;S.tab=tab;closeDrawer();
@@ -1235,6 +1234,299 @@ function exportCSV(list){
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else if(!$('#drawer').hidden)closeDrawer()}});
+
+
+/* ============================ أدوات مشتركة للأقسام الجديدة ============================ */
+async function getSite(id){const {fs,db}=await loadFB();const d=await fs.getDoc(fs.doc(db,'site',id));return d.exists()?d.data():{}}
+async function setSite(id,o){const {fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'site',id),{...o,updatedAt:fs.serverTimestamp()},{merge:true})}
+function imgSlot(id,img,extra=''){return `<div class="row" style="gap:8px;flex-wrap:wrap">
+  <label class="up">📷 رفع صورة<input id="${id}F" type="file" accept="image/*"></label>
+  <button class="btn sm danger" id="${id}Rm" ${img?'':'hidden'}>🗑 حذف</button>${extra}</div>
+  <img class="pv ${img?'':'hide'}" id="${id}Pv" src="${img||''}" alt="">`}
+function bindSlot(id,onPick){
+  const f=$('#'+id+'F'),pv=$('#'+id+'Pv'),rm=$('#'+id+'Rm');
+  if(!f)return;
+  f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;
+    try{const d=await packImg(file,140000,1100);pv.src=d;pv.classList.remove('hide');rm.hidden=false;await onPick(d)}catch(e){toast('تعذر قراءة الصورة',true)}
+    f.value=''};
+  rm.onclick=async()=>{if(!await ask('حذف الصورة','تشيل الصورة دي من الموقع؟','حذف',true))return;pv.removeAttribute('src');pv.classList.add('hide');rm.hidden=true;await onPick(null)};
+}
+const kb=s=>{const n=(s||'').length;return n<1024?n+' حرف':(n/1024).toFixed(0)+' ك.ب'};
+
+/* ============================ العروض ============================ */
+VIEWS.offers=async function(){
+  await loadSiteCfg();const u=S.ui||{};
+  const pop=await getSite('popup');
+  let end='';
+  try{end=pop.endsAt?(pop.endsAt.toDate?pop.endsAt.toDate():new Date(pop.endsAt)).toISOString().slice(0,10):''}catch(e){end=''}
+  $('#main').innerHTML=`
+  <div class="banner info">البانر بيظهر للعميل فورًا بعد الحفظ. البوب-أب بيتحفظ هنا، وظهوره للعميل جاي مع تحديث الموقع (مؤجل لحد ما مراجعة جوجل تخلص).</div>
+  <section class="card sect"><div class="card-h"><h3>🖼️ بانر العروض</h3>
+    <label class="sw"><input type="checkbox" id="ofShow" ${u.hideOffers?'':'checked'}><span>ظاهر في الموقع</span></label></div>
+  <div class="card-b">${imgSlot('ofImg',u.offersImg)}<em class="hint">مقاس مقترح 1200×500 — بيتصغّر تلقائي قبل الحفظ</em></div></section>
+  <section class="card sect"><div class="card-h"><h3>🎁 البوب-أب الترويجي</h3>
+    <label class="sw"><input type="checkbox" id="ppOn" ${pop.on?'checked':''}><span>تشغيل</span></label></div>
+  <div class="card-b">
+    ${imgSlot('ppImg',pop.img)}
+    <label class="field"><span>العنوان</span><input id="ppTitle" maxlength="60" value="${esc(pop.title||'')}" placeholder="عرض الليلة"></label>
+    <label class="field"><span>النص</span><textarea id="ppText" rows="3" maxlength="220" placeholder="خصم 20% على كل المشويات">${esc(pop.text||'')}</textarea></label>
+    <label class="field"><span>اللينك (اختياري)</span><input id="ppLink" dir="ltr" value="${esc(pop.link||'')}" placeholder="https://..."></label>
+    <label class="field"><span>ينتهي في</span><input id="ppEnd" type="date" value="${end}"><em class="hint">بعد التاريخ ده البوب-أب بيقف لوحده</em></label>
+    <button class="btn gold block" id="ppSave">💾 حفظ البوب-أب</button>
+  </div></section>
+  <section class="card sect"><div class="card-h"><h3>🏷️ كوبونات الخصم</h3></div>
+  <div class="card-b"><div class="banner warn">الكوبونات محتاجة تعديل في السلة وحساب الإجمالي، وده لسه مش موجود في الموقع. مش هعمل أزرار بتوهم إنها شغالة — بتتنفذ مع تحديث الموقع.</div></div></section>`;
+  bindSlot('ofImg',async d=>{await guard(async()=>{const n={offersImg:d||''};if(!d)n.hideOffers=true;await setSite('ui',n);Object.assign(S.ui,n);logAct(d?'تغيير بانر العروض':'حذف بانر العروض')},d?'تم حفظ البانر':'تم حذف البانر')});
+  $('#ofShow').onchange=async e=>{const v=e.target.checked;await guard(async()=>{await setSite('ui',{hideOffers:!v});S.ui.hideOffers=!v;logAct(v?'إظهار قسم العروض':'إخفاء قسم العروض')},v?'قسم العروض ظاهر':'قسم العروض مخفي')};
+  bindSlot('ppImg',async d=>{await guard(async()=>{await setSite('popup',{img:d||''});logAct('تغيير صورة البوب-أب')},'تم حفظ الصورة')});
+  $('#ppOn').onchange=async e=>{const v=e.target.checked;await guard(async()=>{await setSite('popup',{on:v});logAct(v?'تشغيل البوب-أب':'إيقاف البوب-أب')},v?'البوب-أب مفعّل':'البوب-أب متوقف')};
+  $('#ppSave').onclick=async()=>{
+    const v={title:$('#ppTitle').value.trim(),text:$('#ppText').value.trim(),link:$('#ppLink').value.trim(),on:$('#ppOn').checked};
+    const d=$('#ppEnd').value;
+    if(v.link&&!/^https?:\/\//i.test(v.link))return toast('اللينك لازم يبدأ بـ https://',true);
+    await guard(async()=>{
+      await setSite('popup',{...v,endsAt:d?new Date(d+'T23:59:59'):null});
+      logAct('حفظ البوب-أب الترويجي')},'تم حفظ البوب-أب — هيظهر مع تحديث الموقع');
+  };
+};
+
+/* ============================ صور الموقع ============================ */
+VIEWS.media=async function(){
+  const [authBg,intro,fx]=await Promise.all([getSite('authBg'),getSite('intro'),getSite('fxImgs')]);
+  const list=Array.isArray(fx.list)?fx.list.slice():[];
+  $('#main').innerHTML=`
+  <div class="banner info">كل صورة هنا بيقراها الموقع فعلًا. الصور بتتصغّر في المتصفح قبل الحفظ، ومفيش أي خدمة خارجية.</div>
+  <section class="card sect"><div class="card-h"><h3>🌅 خلفية شاشة الدخول</h3><small>${authBg.img?kb(authBg.img):'مفيش صورة'}</small></div>
+  <div class="card-b">${imgSlot('mdAuth',authBg.img)}</div></section>
+  <section class="card sect"><div class="card-h"><h3>🎬 صورة شاشة البداية</h3><small>${intro.img?kb(intro.img):'مفيش صورة'}</small></div>
+  <div class="card-b">${imgSlot('mdIntro',intro.img)}<em class="hint">بتظهر جوه شاشة البداية اللي بتفتح أول مرة</em></div></section>
+  <section class="card sect"><div class="card-h"><h3>✨ صور التأثيرات</h3><button class="btn sm" id="mdAdd">＋ صورة</button></div>
+  <div class="card-b"><div id="mdList" class="chips" style="gap:8px"></div>
+  <em class="hint">أقصى 12 صورة — بتستخدم في تأثيرات الموقع</em></div></section>
+  <section class="card sect"><div class="card-h"><h3>🍽️ صور الأصناف والأقسام</h3></div>
+  <div class="card-b"><p style="margin:0 0 10px;color:var(--mu)">صور الأصناف والأقسام بتترفع من قسم المنيو نفسه عشان تبقى مع بيانات الصنف.</p>
+  <button class="btn line2" id="mdGo">افتح المنيو</button></div></section>`;
+  bindSlot('mdAuth',async d=>{await guard(async()=>{await setSite('authBg',{img:d||''});logAct('تغيير خلفية الدخول')},'تم الحفظ')});
+  bindSlot('mdIntro',async d=>{await guard(async()=>{await setSite('intro',{img:d||''});logAct('تغيير صورة البداية')},'تم الحفظ')});
+  const paint=()=>{
+    $('#mdList').innerHTML=list.length?list.map((s,i)=>`<div style="position:relative;width:92px">
+      <img src="${s}" alt="" style="width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">
+      <button class="icon-btn" data-fx="${i}" style="position:absolute;top:-6px;left:-6px;background:var(--card);border:1px solid var(--line)">✕</button></div>`).join(''):'<div class="empty">مفيش صور</div>';
+    $('#mdList').querySelectorAll('[data-fx]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.fx;
+      if(!await ask('حذف صورة','تشيل الصورة دي؟','حذف',true))return;
+      list.splice(i,1);await guard(async()=>{await setSite('fxImgs',{list});logAct('حذف صورة تأثير')},'تم الحذف');paint()});
+  };
+  paint();
+  $('#mdAdd').onclick=()=>{
+    const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+    inp.onchange=async()=>{const file=inp.files&&inp.files[0];if(!file)return;
+      if(list.length>=12)return toast('وصلت للحد الأقصى 12 صورة',true);
+      try{const d=await packImg(file,90000,700);list.push(d);
+        await guard(async()=>{await setSite('fxImgs',{list});logAct('إضافة صورة تأثير')},'تمت الإضافة');paint()}catch(e){toast('تعذر قراءة الصورة',true)}};
+    inp.click();
+  };
+  $('#mdGo').onclick=()=>go('menu');
+};
+
+/* ============================ النصوص ============================ */
+VIEWS.texts=async function(){
+  await loadSiteCfg();const u=S.ui||{},c=S.cfg||{};
+  const intro=await getSite('intro');
+  $('#main').innerHTML=`
+  <div class="banner info">دي النصوص اللي الموقع بيقراها فعليًا. أي تغيير بيظهر للعميل بعد الحفظ مباشرة.</div>
+  <section class="card sect"><div class="card-h"><h3>🏠 أول الصفحة</h3></div><div class="card-b">
+    <label class="field"><span>العنوان الرئيسي</span><input id="txTitle" maxlength="80" value="${esc(u.heroTitle||'')}" placeholder="أهلاً بيك عند أبو كريم 👋"></label>
+    <label class="field"><span>الوصف تحت العنوان</span><input id="txSub" maxlength="120" value="${esc(u.heroSub||'')}"></label>
+    <label class="field"><span>الشريط اللي فوق</span><input id="txNote" maxlength="120" value="${esc(c.note||'')}"><em class="hint">سيّبه فاضي عشان يختفي</em></label>
+    <button class="btn gold block" id="txSave1">💾 حفظ</button></div></section>
+  <section class="card sect"><div class="card-h"><h3>🎬 شاشة البداية</h3>
+    <label class="sw"><input type="checkbox" id="inOn" ${intro.on===false?'':'checked'}><span>تشغيل</span></label></div><div class="card-b">
+    <label class="field"><span>العنوان</span><input id="inTitle" maxlength="60" value="${esc(intro.title||'')}"></label>
+    <label class="field"><span>النص</span><textarea id="inSub" rows="2" maxlength="160">${esc(intro.sub||'')}</textarea></label>
+    <label class="field"><span>نص الزرار</span><input id="inBtn" maxlength="30" value="${esc(intro.btn||'')}" placeholder="يلا نطلب"></label>
+    <button class="btn gold block" id="txSave2">💾 حفظ</button></div></section>`;
+  $('#txSave1').onclick=async()=>{
+    const v={heroTitle:$('#txTitle').value.trim(),heroSub:$('#txSub').value.trim()},note=$('#txNote').value.trim();
+    await guard(async()=>{await setSite('ui',v);await setSite('config',{note});
+      Object.assign(S.ui,v);Object.assign(S.cfg,{note});logAct('تعديل نصوص الواجهة')},'تم حفظ النصوص');
+  };
+  $('#txSave2').onclick=async()=>{
+    const v={on:$('#inOn').checked,title:$('#inTitle').value.trim(),sub:$('#inSub').value.trim(),btn:$('#inBtn').value.trim()};
+    await guard(async()=>{await setSite('intro',v);logAct('تعديل شاشة البداية')},'تم حفظ شاشة البداية');
+  };
+};
+
+
+/* ============================ الدعم والشات ============================ */
+const CH_ST={open:'مفتوحة',replied:'تم الرد',review:'قيد المراجعة',solved:'تم الحل'};
+async function loadChats(force){
+  if(S.chats&&!force)return S.chats;
+  const {fs,db}=await loadFB();
+  const s=await fs.getDocs(fs.query(fs.collection(db,'supportChats'),fs.limit(300)));
+  S.chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.updatedAt)-ms(a.updatedAt));
+  return S.chats;
+}
+const dt2=t=>{try{const d=new Date(ms(t));return d.toLocaleString('ar-EG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+VIEWS.support=async function(){
+  if(S.supUnsub){S.supUnsub();S.supUnsub=null}
+  await loadChats(true);
+  S.supF=S.supF||'all';S.supQ=S.supQ||'';
+  $('#main').innerHTML=`
+  <div class="banner info">دي نفس محادثات الدعم اللي العملاء بيفتحوها من الموقع — أي رد هنا بيوصل للعميل فورًا.</div>
+  <section class="card sect"><div class="card-h"><h3>💬 المحادثات</h3><button class="btn sm" id="supRe">↻ تحديث</button></div>
+  <div class="card-b">
+    <input id="supQ" placeholder="ابحث باسم العميل أو رقم المحادثة" value="${esc(S.supQ)}" style="width:100%;margin-bottom:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card2)">
+    <div class="chips" id="supChips"></div>
+    <div id="supRows" style="margin-top:12px"></div>
+  </div></section>`;
+  const chips=[['all','الكل'],['unread','غير مقروء'],['open','مفتوحة'],['replied','تم الرد'],['review','قيد المراجعة'],['solved','تم الحل']];
+  const paintChips=()=>{const box=$('#supChips');if(!box)return;
+    box.innerHTML=chips.map(([k,l])=>{const n=k==='all'?S.chats.length:k==='unread'?S.chats.filter(c=>c.unreadAdmin).length:S.chats.filter(c=>(c.status||'open')===k).length;
+      return `<button class="chip ${S.supF===k?'on':''}" data-f="${k}">${l} ${n}</button>`}).join('');
+    box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.supF=b.dataset.f;paintChips();paint()})};
+  const paint=()=>{
+    const q=S.supQ.trim().toLowerCase();
+    let list=S.chats.filter(c=>{
+      if(S.supF==='unread')return !!c.unreadAdmin;
+      if(S.supF!=='all')return (c.status||'open')===S.supF;
+      return true});
+    if(q)list=list.filter(c=>[c.name,c.num,c.email,c.lastMsg].some(x=>String(x||'').toLowerCase().includes(q)));
+    $('#supRows').innerHTML=list.length?list.map(c=>`<div class="row" data-chat="${c.id}" style="padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px"><b style="font-size:15px">${esc(c.name||'عميل')}</b>${c.unreadAdmin?'<span class="tag" style="background:#e11d48;color:#fff">جديد</span>':''}
+        <span class="tag">${esc(CH_ST[c.status||'open']||c.status||'')}</span></div>
+        <div style="color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.lastMsg||'—')}</div>
+        <small style="color:var(--mu)">${esc(c.num||'')} · ${dt2(c.updatedAt)}</small>
+      </div><span style="color:var(--mu)">‹</span></div>`).join(''):'<div class="empty">مفيش محادثات</div>';
+    $('#supRows').querySelectorAll('[data-chat]').forEach(r=>r.onclick=()=>openThread(r.dataset.chat));
+  };
+  paintChips();paint();
+  $('#supQ').oninput=e=>{S.supQ=e.target.value;paint()};
+  $('#supRe').onclick=async()=>{await loadChats(true);paintChips();paint();toast('تم التحديث')};
+};
+async function openThread(id){
+  const {fs,db}=await loadFB();
+  const c=(S.chats||[]).find(x=>x.id===id)||{id,name:'عميل'};
+  if(c.unreadAdmin){fs.updateDoc(fs.doc(db,'supportChats',id),{unreadAdmin:false}).then(()=>{c.unreadAdmin=false;updBadges()}).catch(()=>{})}
+  const box=openDrawer(`
+    <div style="display:flex;flex-direction:column;height:100%;min-height:100vh">
+    <div class="drawer-h"><div><b>${esc(c.name||'عميل')}</b><small style="display:block;color:var(--mu)">${esc(c.num||'')} ${c.email?'· '+esc(c.email):''}</small></div>
+      <button class="icon-btn" onclick="closeDrawer()" aria-label="إغلاق">✕</button></div>
+    <div id="thMsgs" style="flex:1;min-height:0;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px"></div>
+    <div style="padding:8px 14px 16px;border-top:1px solid var(--line);background:var(--card)">
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        ${Object.entries(CH_ST).map(([k,v])=>`<button class="chip" data-st="${k}">${v}</button>`).join('')}
+      </div>
+      <div class="row" style="gap:8px;align-items:flex-end">
+        <textarea id="thTx" rows="2" placeholder="اكتب الرد…" style="flex:1;min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card2);font-family:inherit;resize:none"></textarea>
+        <button class="btn gold" id="thSend">إرسال</button>
+      </div>
+    </div></div>`);
+  const paint=(msgs)=>{
+    const el=$('#thMsgs');if(!el)return;
+    el.innerHTML=msgs.length?msgs.map(m=>{const me=m.by==='admin';
+      return `<div style="align-self:${me?'flex-start':'flex-end'};max-width:82%;background:${me?'var(--card2)':'#f6d9a8'};border:1px solid var(--line);border-radius:12px;padding:8px 11px">
+        <div style="font-size:14px;white-space:pre-wrap;word-break:break-word">${esc(m.text||'')}</div>
+        ${m.img?`<img src="${m.img}" alt="" style="max-width:100%;border-radius:9px;margin-top:6px">`:''}
+        <div style="font-size:11px;color:var(--mu);margin-top:3px">${me?'الإدارة':'العميل'} · ${dt2(m.createdAt)}</div></div>`}).join(''):'<div class="empty">مفيش رسائل</div>';
+    el.scrollTop=el.scrollHeight;
+  };
+  if(S.supUnsub){S.supUnsub();S.supUnsub=null}
+  S.supUnsub=fs.onSnapshot(fs.query(fs.collection(db,'supportChats',id,'messages'),fs.orderBy('createdAt')),s=>{
+    paint(s.docs.map(d=>({id:d.id,...d.data()})));},e=>{console.warn('chat',e.code)});
+  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{
+    const st=b.dataset.st;
+    await guard(async()=>{await fs.updateDoc(fs.doc(db,'supportChats',id),{status:st,updatedAt:fs.serverTimestamp()});
+      c.status=st;logAct('تغيير حالة محادثة إلى '+st)},'اتغيرت الحالة');
+    closeDrawer();go('support');
+  });
+  $('#thSend').onclick=async()=>{
+    const t=$('#thTx').value.trim();if(!t)return;
+    $('#thTx').value='';
+    await guard(async()=>{
+      await fs.addDoc(fs.collection(db,'supportChats',id,'messages'),{by:'admin',uid:S.user.uid,text:t,createdAt:fs.serverTimestamp()});
+      const u={lastMsg:t.slice(0,80),lastBy:'admin',updatedAt:fs.serverTimestamp(),unreadUser:true,unreadAdmin:false,aiPaused:true};
+      if(c.status==='open'||c.status==='review'||!c.status)u.status='replied';
+      await fs.updateDoc(fs.doc(db,'supportChats',id),u);
+      c.status=u.status||c.status;c.lastMsg=t.slice(0,80);
+      logAct('رد على محادثة دعم')},null);
+  };
+  $('#thTx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();$('#thSend').click()}};
+}
+
+/* ============================ طرق الدفع ============================ */
+VIEWS.pay=async function(){
+  const pay=await getSite('pay');
+  const vf=pay.vf||{},ip=pay.ip||{};
+  $('#main').innerHTML=`
+  <div class="banner warn">الموقع حاليًا بيكتب للعميل نص ثابت: «الدفع عند الاستلام (كاش / فودافون كاش / إنستاباي)». الإعدادات دي بتتحفظ هنا، وظهورها للعميل جاي مع تحديث الموقع (مؤجل لحد ما مراجعة جوجل تخلص).</div>
+  <section class="card sect"><div class="card-h"><h3>💵 الدفع عند الاستلام</h3>
+    <label class="sw"><input type="checkbox" id="pyCash" ${pay.cash===false?'':'checked'}><span>تشغيل</span></label></div>
+  <div class="card-b"><em class="hint">أساسي — مينفعش يتقفل من غير طريقة تانية.</em></div></section>
+  <section class="card sect"><div class="card-h"><h3>📱 فودافون كاش</h3>
+    <label class="sw"><input type="checkbox" id="pyVfOn" ${vf.on?'checked':''}><span>تشغيل</span></label></div>
+  <div class="card-b"><label class="field"><span>رقم المحفظة</span><input id="pyVfNum" dir="ltr" value="${esc(vf.number||'')}" placeholder="010xxxxxxxx"></label></div></section>
+  <section class="card sect"><div class="card-h"><h3>🏦 إنستاباي</h3>
+    <label class="sw"><input type="checkbox" id="pyIpOn" ${ip.on?'checked':''}><span>تشغيل</span></label></div>
+  <div class="card-b"><label class="field"><span>عنوان إنستاباي</span><input id="pyIpH" dir="ltr" value="${esc(ip.handle||'')}" placeholder="name@instapay"></label></div></section>
+  <section class="card sect"><div class="card-h"><h3>💰 الدفع بالنقاط</h3>
+    <label class="sw"><input type="checkbox" id="pyWal" ${pay.wallet===false?'':'checked'}><span>مسموح</span></label></div>
+  <div class="card-b"><em class="hint">النقاط نفسها لسه محتاجة إعادة بناء بدون Cloud Functions.</em></div></section>
+  <section class="card sect"><div class="card-h"><h3>✍️ تعليمات الدفع</h3></div>
+  <div class="card-b"><label class="field"><span>نص يظهر للعميل في السلة</span><textarea id="pyNote" rows="3" maxlength="200">${esc(pay.note||'')}</textarea></label></div></section>
+  <button class="btn gold block" id="pySave" style="margin-bottom:20px">💾 حفظ طرق الدفع</button>`;
+  $('#pySave').onclick=async()=>{
+    const o={cash:$('#pyCash').checked,vf:{on:$('#pyVfOn').checked,number:$('#pyVfNum').value.trim()},ip:{on:$('#pyIpOn').checked,handle:$('#pyIpH').value.trim()},wallet:$('#pyWal').checked,note:$('#pyNote').value.trim()};
+    await guard(async()=>{await setSite('pay',o);logAct('تعديل طرق الدفع')},'تم الحفظ — هيظهر مع تحديث الموقع');
+  };
+};
+
+/* ============================ العناوين والفروع ============================ */
+VIEWS.addr=async function(){
+  await loadSiteCfg();const c=S.cfg||{};
+  const br=await getSite('branches');const list=Array.isArray(br.list)?br.list.slice():[];
+  $('#main').innerHTML=`
+  <section class="card sect"><div class="card-h"><h3>📍 العنوان الأساسي</h3><button class="btn sm" id="adEdit">تعديل</button></div>
+  <div class="card-b">
+    <div class="row" style="gap:10px"><div style="flex:1"><small style="color:var(--mu)">العنوان</small><div>${esc(c.addr||'—')}</div></div></div>
+    <div class="row" style="gap:10px;margin-top:10px"><div style="flex:1"><small style="color:var(--mu)">تكلفة التوصيل</small><div>${+c.fee||0} ج.م</div></div></div>
+    <div class="row" style="gap:10px;margin-top:10px"><div style="flex:1"><small style="color:var(--mu)">رابط الخريطة</small><div style="word-break:break-all">${esc(c.map||'—')}</div></div></div>
+    <em class="hint">التعديل من قسم الموقع والتواصل، عشان يبقى في مكان واحد.</em>
+  </div></section>
+  <section class="card sect"><div class="card-h"><h3>🏪 فروع إضافية</h3><button class="btn sm" id="brAdd">＋ فرع</button></div>
+  <div class="card-b"><div class="banner info">الفروع بتتحفظ هنا، وعرضها للعميل جاي مع تحديث الموقع (مؤجل لحد ما مراجعة جوجل تخلص).</div>
+  <div id="brList"></div></div></section>`;
+  const save=async()=>{await guard(async()=>{await setSite('branches',{list});logAct('تعديل الفروع')},'تم الحفظ')};
+  const edit=async(i)=>{
+    const b=list[i]||{};
+    openDrawer(`<div class="drawer-h"><b>${i<0?'فرع جديد':'تعديل الفرع'}</b><button class="icon-btn" onclick="closeDrawer()">✕</button></div>
+      <label class="field"><span>الاسم</span><input id="bnName" value="${esc(b.name||'')}" maxlength="40"></label>
+      <label class="field"><span>العنوان</span><input id="bnAddr" value="${esc(b.addr||'')}" maxlength="120"></label>
+      <label class="field"><span>تليفون</span><input id="bnPhone" dir="ltr" value="${esc(b.phone||'')}" maxlength="20"></label>
+      <label class="field"><span>مواعيد العمل</span><input id="bnHours" value="${esc(b.hours||'')}" placeholder="١٢ ظهرًا — ٢ بعد منتصف الليل" maxlength="60"></label>
+      <label class="sw"><input type="checkbox" id="bnOn" ${b.on===false?'':'checked'}><span>مفتوح</span></label>
+      <button class="btn gold block" id="bnSave" style="margin-top:12px">💾 حفظ</button>`);
+    $('#bnSave').onclick=async()=>{
+      const o={name:$('#bnName').value.trim()||'فرع',addr:$('#bnAddr').value.trim(),phone:$('#bnPhone').value.trim(),hours:$('#bnHours').value.trim(),on:$('#bnOn').checked};
+      if(i<0)list.push(o);else list[i]={...list[i],...o};
+      await save();closeDrawer();paint();
+    };
+  };
+  const paint=()=>{
+    $('#brList').innerHTML=list.length?list.map((b,i)=>`<div class="row" style="padding:11px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;gap:10px">
+      <div style="flex:1;min-width:0"><b>${esc(b.name||'فرع')}</b>${b.on===false?' <span class="tag">مقفول</span>':''}
+      <div style="color:var(--mu);font-size:13px">${esc(b.addr||'')}</div>
+      <small style="color:var(--mu)">${esc(b.phone||'')} ${b.hours?'· '+esc(b.hours):''}</small></div>
+      <button class="icon-btn" data-bed="${i}">✎</button><button class="icon-btn" data-bdel="${i}">✕</button></div>`).join(''):'<div class="empty">مفيش فروع</div>';
+    $('#brList').querySelectorAll('[data-bdel]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.bdel;
+      if(!await ask('حذف فرع','تشيل الفرع ده؟','حذف',true))return;
+      list.splice(i,1);await save();paint()});
+    $('#brList').querySelectorAll('[data-bed]').forEach(b=>b.onclick=()=>edit(+b.dataset.bed));
+  };
+  paint();
+  $('#brAdd').onclick=()=>edit(-1);
+  $('#adEdit').onclick=()=>go('settings');
+};
 
 /* ============================ التشغيل ============================ */
 let authDone=false;
