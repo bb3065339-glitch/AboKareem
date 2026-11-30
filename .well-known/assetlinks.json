@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.abokarim.app",
+    "sha256_cert_fingerprints": ["9B:5E:B0:7A:82:B7:68:5D:CF:5D:CE:81:42:DA:46:A6:6F:52:77:71:EC:88:61:C0:F6:D2:9D:AD:FF:62:82:F5"]
+  }
+}]
