@@ -1125,7 +1125,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('ak_cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('ak_cart',JSON.stringify(cart))}catch(e){}};
-const openS=i=>{if(i==='adm'&&!(window.AK&&AK.isAdmin)){toast('لوحة الإدارة للمدير المسجّل فقط');return}$('#'+i).classList.remove('closing');$('#'+i).classList.add('open');if(i==='cart')renderCart();if(i==='side'){renderSide();renderSocial()}if(i==='ct')renderContact();if(window.AK&&AK.onOpen)AK.onOpen(i)};
+const openS=i=>{if(i==='adm'){if(!(window.AK&&AK.isAdmin)){toast('لوحة الإدارة للمدير المسجّل فقط');return}location.href='admin.html';return}$('#'+i).classList.remove('closing');$('#'+i).classList.add('open');if(i==='cart')renderCart();if(i==='side'){renderSide();renderSocial()}if(i==='ct')renderContact();if(window.AK&&AK.onOpen)AK.onOpen(i)};
 const closeS=i=>{const e=$('#'+i);if(!e||!e.classList.contains('open'))return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.classList.remove('open');return}e.classList.add('closing');setTimeout(()=>{if(e.classList.contains('closing'))e.classList.remove('open','closing')},180)};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeS(s.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet.open').forEach(x=>closeS(x.id))});
