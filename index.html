@@ -79,16 +79,19 @@
  <div class="gf"><div><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></i>تسهيل الطلب</div><div><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.78 4.78 4 4 0 0 1-6.74 0 4 4 0 0 1-4.78-4.78 4 4 0 0 1 0-6.75z"/><path d="m15 9-6 6M9.2 9.2h.01M14.8 14.8h.01"/></svg></i>عروض وصفقات رائعة</div><div><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.2"/><circle cx="18.5" cy="17.5" r="3.2"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></i>توصيل لحد البيت</div></div>
  <div class="gc"><h2 id="gTitle">إنشاء حساب جديد</h2>
   <form id="gForm" novalidate onsubmit="return false">
-   <div id="gFull"><label for="gName">الاسم</label><input id="gName" autocomplete="name" maxlength="60" placeholder="اسمك إيه؟">
-   <label for="gPhone">رقم الموبايل</label><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" style="text-align:right"></div>
+   <div id="gFull"><div id="gNameW"><label for="gName">الاسم</label><input id="gName" autocomplete="name" maxlength="60" placeholder="اسمك إيه؟"></div>
+   <div id="gPhoneW"><label for="gPhone">رقم الموبايل</label><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" style="text-align:right"></div></div>
    <div id="gCred"><label for="gEmail">الإيميل</label><input id="gEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" style="text-align:right">
    <label for="gPass">الباسورد</label><div class="pw"><input id="gPass" type="password" autocomplete="new-password" dir="ltr" placeholder="6 أحرف على الأقل" style="text-align:right"><button type="button" id="gEye" aria-label="إظهار الباسورد">👁</button></div>
-   <div id="gP2"><label for="gPass2">الباسورد تاني</label><input id="gPass2" type="password" autocomplete="new-password" dir="ltr" placeholder="أعد كتابة الباسورد" style="text-align:right"></div></div>
+   <div id="gP2"><label for="gPass2">الباسورد تاني</label><input id="gPass2" type="password" autocomplete="new-password" dir="ltr" placeholder="أعد كتابة الباسورد" style="text-align:right"></div></div><div id="gOtp" hidden><label for="gCode">كود التحقق</label><input id="gCode" type="tel" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="______" style="text-align:center;letter-spacing:8px;font-size:22px"><div id="gOtpNote" style="font-size:12.5px;color:#6b7280;text-align:center;margin:6px 0 2px"></div><button type="button" class="gsw" id="gResend" style="align-self:center">إعادة إرسال الكود</button><button type="button" class="gsw" id="gPhoneEdit" style="align-self:center">تغيير رقم الموبايل</button></div><div id="gRecap"></div>
    <div class="gerr" id="gErr" role="alert"></div>
    <button class="gbtn" id="gSubmit" type="submit">إنشاء الحساب</button>
    <button type="button" class="gsw" id="gForgot" hidden>نسيت الباسورد؟</button>
+   <button type="button" class="gsw" id="gSkipPh" hidden>تخطَّ دلوقتي</button>
   </form>
   <div id="gAlt"><div class="gor">أو</div><button type="button" class="gg" id="gGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>كمّل بحساب Google</span></button>
+  <button type="button" class="gsw" id="gPhLogin" hidden>دخول برقم الموبايل</button>
+  <button type="button" class="gsw" id="gEmSignup" hidden>سجّل بالإيميل والباسورد بدل كده</button>
   <button type="button" class="gsw" id="gSwitch">عندي حساب بالفعل؟ سجّل دخول</button></div>
  </div>
  <div class="gl"><a href="/terms">الشروط والأحكام</a> · <a href="/privacy">سياسة الخصوصية</a> · <a href="/delete-account">طلب حذف الحساب</a></div>
@@ -106,7 +109,7 @@
 </main>
 
 <footer><b>أبو كريم الحاتي</b>مشويات وأكل بيتي<br>يوميًا من 11 الصبح لـ 2 بعد نص الليل — الجمعة أجازة<br>عندك مصنع أو شركة أو حفلة؟ عندنا عروض خاصة ليك — كلمنا<div class="soc" data-soc=""></div><div style="margin-top:10px;font-size:.72rem;opacity:.75"><a href="/terms" style="color:inherit;text-decoration:underline">الشروط والأحكام</a> · <a href="/privacy" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a> · <a href="/delete-account" style="color:inherit;text-decoration:underline">طلب حذف الحساب</a></div></footer>
-<div class="bn"><button onclick="scrollTo(0,0)"><span class="i">🏠</span>الرئيسية</button><button onclick="document.getElementById('q').scrollIntoView({behavior:'smooth',block:'center'})"><span class="i">☰</span>المنيو</button><button onclick="openS('cart')" class=""><span class="i">🛒</span><span id="cnt" style="display: none;">0</span>السلة</button></div>
+<div class="bn"><button onclick="var e=document.getElementById('offers');(e||document.body).scrollIntoView({behavior:'smooth'})"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1.15"/><circle cx="14.7" cy="14.7" r="1.15"/></svg></span>العروض</button><button onclick="openS('cart')" class=""><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1.2 10.1a2 2 0 0 1-2 1.9H8.7a2 2 0 0 1-2-1.9L5.5 8.5z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span id="cnt" style="display: none;">0</span></span>السلة</button><span class="bn-gap"></span><button class="bn-home" onclick="scrollTo(0,0)" aria-label="الرئيسية"><span class="bn-logo"><img id="bnLogo" alt=""></span><span class="bn-home-t">الرئيسية</span></button><button onclick="openS('account');setTimeout(function(){var b=document.querySelector('#account .ak-nav[data-view=orders]');b&&b.click()},120)"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V20l-1.8-1.1-1.9 1.1-1.8-1.1-1.9 1.1-1.8-1.1L6.5 20z"/><path d="M9.5 8.5h5M9.5 12h5"/></svg></span>طلباتي</button><button onclick="openS('account')"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></span>حسابي</button></div>
 <div id="toast" class="">اللينك مش شغال دلوقتي</div>
 
 <div class="sheet" id="cart"><div class="box"><button class="x pop" onclick="closeS('cart')">✕</button><h2 style="margin-top:0">سلة الطلب</h2><div id="lines"></div><div id="sum"></div><div id="ptsBox"></div>
@@ -411,7 +414,7 @@ function loadFB(){
 /* ---------- واجهة: تحميل + رسائل ---------- */
 let bz=0;const busy=on=>{bz=Math.max(0,bz+(on?1:-1));$i('busy').classList.toggle('on',bz>0)};
 function msg(t,ok=true){const e=$i('toast');e.textContent=(ok?'✓ ':'⚠ ')+t;e.classList.toggle('bad',!ok);e.classList.add('on');clearTimeout(window._mt);window._mt=setTimeout(()=>e.classList.remove('on'),ok?2600:4200)}
-const MSG={'auth/email-already-in-use':'الإيميل ده متسجل قبل كده. جرّب تدخل بيه.','auth/invalid-email':'الإيميل غير صحيح.','auth/missing-password':'اكتب الباسورد.','auth/weak-password':'الباسورد ضعيف — خليه 6 حروف على الأقل.','auth/invalid-credential':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/invalid-login-credentials':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/wrong-password':'الباسورد غير صحيحة.','auth/user-disabled':'حسابك موقوف. كلمنا.','auth/too-many-requests':'حاولت كتير. استنى شوية وجرّب تاني.','auth/network-request-failed':'النت قطع. جرّب تاني.','auth/operation-not-allowed':'دخول بالبريد والباسورد غير مفعّل في Firebase (Authentication ← Sign-in method ← Email/Password).','auth/unauthorized-domain':'هذا الدومين غير مضاف في Firebase (Authentication ← Settings ← Authorized domains).','auth/requires-recent-login':'لأسباب أمنية سجّل الخروج وادخل من جديد ثم أعد المحاولة.','auth/operation-not-supported-in-this-environment':'افتح الموقع من رابط الاستضافة (https) وليس من الملف مباشرة.','auth/configuration-not-found':'خدمة Authentication غير مفعّلة في مشروع Firebase.','permission-denied':'ليس لديك صلاحية لهذه العملية. (تأكد من نشر قواعد Firestore، وأن بريدك مُفعّل)','unavailable':'تعذر الاتصال بقاعدة البيانات. حاول مرة أخرى.','not-found':'قاعدة بيانات Firestore غير مُنشأة في المشروع بعد.','failed-precondition':'قاعدة بيانات Firestore غير جاهزة بعد.'};
+const MSG={'auth/email-already-in-use':'الإيميل ده متسجل قبل كده. جرّب تدخل بيه.','auth/invalid-email':'الإيميل غير صحيح.','auth/missing-password':'اكتب الباسورد.','auth/weak-password':'الباسورد ضعيف — خليه 6 حروف على الأقل.','auth/invalid-credential':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/invalid-login-credentials':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/wrong-password':'الباسورد غير صحيحة.','auth/user-disabled':'حسابك موقوف. كلمنا.','auth/too-many-requests':'حاولت كتير. استنى شوية وجرّب تاني.','auth/network-request-failed':'النت قطع. جرّب تاني.','auth/invalid-phone-number':'رقم الموبايل مش صح.','auth/invalid-verification-code':'كود التحقق غلط. جرّب تاني.','auth/code-expired':'الكود خلصت صلاحيته. اطلب كود جديد.','auth/quota-exceeded':'خدمة رسائل التحقق مش متاحة دلوقتي. جرّب تاني بعد شوية.','auth/captcha-check-failed':'تعذر التحقق من المتصفح. حدّث الصفحة وجرب تاني.','auth/credential-already-in-use':'الرقم ده مسجّل بحساب تاني. سجّل دخول بيه.','auth/provider-already-linked':'رقم الموبايل مربوط بالحساب ده بالفعل.','auth/requires-recent-login':'سجّل دخول تاني وارجع كمّل على طول.','auth/operation-not-allowed':'دخول بالبريد والباسورد غير مفعّل في Firebase (Authentication ← Sign-in method ← Email/Password).','auth/unauthorized-domain':'هذا الدومين غير مضاف في Firebase (Authentication ← Settings ← Authorized domains).','auth/requires-recent-login':'لأسباب أمنية سجّل الخروج وادخل من جديد ثم أعد المحاولة.','auth/operation-not-supported-in-this-environment':'افتح الموقع من رابط الاستضافة (https) وليس من الملف مباشرة.','auth/configuration-not-found':'خدمة Authentication غير مفعّلة في مشروع Firebase.','permission-denied':'ليس لديك صلاحية لهذه العملية. (تأكد من نشر قواعد Firestore، وأن بريدك مُفعّل)','unavailable':'تعذر الاتصال بقاعدة البيانات. حاول مرة أخرى.','not-found':'قاعدة بيانات Firestore غير مُنشأة في المشروع بعد.','failed-precondition':'قاعدة بيانات Firestore غير جاهزة بعد.'};
 const LOADFAIL='تعذر تحميل خدمة Firebase. تأكد من اتصال الإنترنت (وأن الموقع غير محجوب) ثم حدّث الصفحة.';
 const FNMSG={'functions/internal':'تعذر إكمال الطلب بالنقاط الآن (functions/internal). لم يُخصم أي رصيد. أعد المحاولة بعد قليل أو اطلب بدون نقاط.','functions/not-found':'خدمة النقاط غير منشورة على Firebase بعد (functions/not-found). تواصل مع الإدارة.','functions/unavailable':'تعذر الوصول لخدمة النقاط. تأكد من الإنترنت وأعد المحاولة.','functions/unauthenticated':'سجّل الدخول أولاً ثم أعد المحاولة.','functions/deadline-exceeded':'خد وقت أكبر من اللازم. جرّب تاني.'};
 const errMsg=e=>e&&e.message==='load-failed'?LOADFAIL:(e&&FNMSG[e.code])?FNMSG[e.code]:(e&&String(e.code||'').startsWith('functions/')&&e.code!=='functions/internal'&&e.message)?e.message:(MSG[e&&e.code]||MSG[String(e&&e.code||'').replace('firestore/','')]||('تعذر إكمال العملية ('+((e&&(e.code||e.message))||'خطأ غير معروف')+')'));
@@ -456,7 +459,7 @@ async function onUser(u){
  }catch(e){console.warn(e)}
  try{
   const ref=fs.doc(db,'users',u.uid);let p=await fs.getDoc(ref);
-  if(!p.exists()){const d={name:u.displayName||(u.email||'').split('@')[0]||'عضو',phone:'',address:'',email:u.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false};await fs.setDoc(ref,d);p=await fs.getDoc(ref)}
+  AK._freshProfile=false;if(!p.exists()){const d={name:u.displayName||(u.email||'').split('@')[0]||'عضو',phone:'',address:'',email:u.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false};await fs.setDoc(ref,d);p=await fs.getDoc(ref);AK._freshProfile=true}
   AK.profile=p.data();
   if(!AK.profile.blocked&&!AK.creating)fs.updateDoc(ref,{lastLoginAt:fs.serverTimestamp()}).catch(e=>console.warn(e));
   if(AK.profile.blocked){await au.signOut(auth);msg('حسابك موقوف. كلمنا.',false);return}
@@ -464,6 +467,8 @@ async function onUser(u){
  AK.isMain=!!u.email&&u.email.toLowerCase()===MAIN_ADMIN&&u.emailVerified;
  AK.isAdmin=AK.isMain;
  if(!AK.isMain){try{AK.isAdmin=(await fs.getDoc(fs.doc(db,'admins',u.uid))).exists()}catch(e){}}
+ const _gp=(u.providerData||[]).some(x=>x.providerId==='google.com'),_hp=u.phoneNumber||(AK.profile&&AK.profile.phone);
+ AK._needPhone=_gp&&!_hp;AK._phSkip=AK._needPhone&&!AK._freshProfile;
  showUser();
 }
 function showGuest(){unwatchWallet();if(window.akGateOpen)window.akGateOpen();$i('authUser').hidden=true;$i('accountBtn').classList.remove('in');$i('accountBtn').setAttribute('aria-label','الحساب');if($i('adm').classList.contains('open'))closeS('adm')}
@@ -471,10 +476,10 @@ function showUser(){
  if(window.akGateUser&&window.akGateUser())return;
  const u=AK.user,p=AK.profile||{};
  $i('authUser').hidden=false;
- $i('authDisplayName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];$i('authEmailShow').textContent=u.email||'';
- $i('verBox').hidden=u.emailVerified;$i('openAdm').hidden=!AK.isAdmin;
- const complete=[p.name,p.phone,p.address].filter(v=>String(v||'').trim()).length;const isGoogle=(u.providerData||[]).some(x=>x.providerId==='google.com');const providers=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'البريد والباسورد':x.providerId).filter(Boolean);
- $i('pfPw').hidden=isGoogle;$i('delPw').hidden=isGoogle;$i('delAccLabel').textContent=isGoogle?'حذف حساب Google نهائيًا (سيُطلب منك تأكيد الدخول بجوجل)':'حذف حسابي نهائيًا (أعد كتابة الباسورد للتأكيد)';
+ $i('authDisplayName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];$i('authEmailShow').textContent=u.email||u.phoneNumber||'';
+ $i('verBox').hidden=u.emailVerified||!u.email;$i('openAdm').hidden=!AK.isAdmin;
+ const complete=[p.name,p.phone,p.address].filter(v=>String(v||'').trim()).length;const isGoogle=(u.providerData||[]).some(x=>x.providerId==='google.com'),isPhone=(u.providerData||[]).some(x=>x.providerId==='phone');const providers=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'البريد والباسورد':x.providerId).filter(Boolean);
+ $i('pfPw').hidden=isGoogle||isPhone;$i('delPw').hidden=isGoogle||isPhone;$i('delAccLabel').textContent=isGoogle?'حذف حساب Google نهائيًا (سيُطلب منك تأكيد الدخول بجوجل)':isPhone?'حذف حسابي نهائيًا (سجّل دخول تاني لو اتطلب)':'حذف حسابي نهائيًا (أعد كتابة الباسورد للتأكيد)';
  
  $i('pfName').value=p.name||'';$i('pfPhone').value=p.phone||'';$i('pfAddr').value=p.address||'';
  $i('akName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];$i('akPhone').textContent=p.phone||'لم يتم إضافة رقم هاتف';$i('akEmail').textContent=u.email||'';$i('akAddressPreview').innerHTML='🏠 <span>'+(p.address?esc(p.address):'ضيف عنوانك من بياناتك')+'</span>';$i('akAddressFull').textContent=p.address||'لا يوجد عنوان محفوظ. أضف عنوانك من تعديل البيانات.';
@@ -491,22 +496,38 @@ $i('verRefresh').onclick=()=>run(async()=>{const {auth}=await loadFB();await aut
 $i('openAdm').onclick=()=>{closeS('account');openS('adm')};
 /* ===== بوابة التسجيل الإجباري ===== */
 (function(){
- const G=$i('akGate');if(!G)return;let gm='signup',tmr=null,shown=false;
- const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال الدخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بالإيميل والباسورد. سجّل دخول بيهم.':errMsg(e)};
+ const G=$i('akGate');if(!G)return;let gm='login',tmr=null,shown=false;
+ const otp={cr:null,phone:'',mode:'signup'};
+ const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال الدخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بطريقة تانية. سجّل دخول بنفس الطريقة الأصلية.':errMsg(e)};
  const logo=(document.querySelector('#lg img')||{}).src||'';G.querySelectorAll('.glogo').forEach(i=>{if(logo)i.src=logo});
  const gsay=(t,ok)=>{const e=$i('gErr');e.className=ok?'gerr ok':'gerr';e.textContent=t||''};
  const state=s=>{$i('gSplash').hidden=s!=='splash'&&s!=='fail';$i('gMain').hidden=s!=='form';
   $i('gSpin').hidden=s==='fail';$i('gRetry').hidden=s!=='fail';$i('gSplTx').textContent=s==='fail'?'تعذر الاتصال بالخدمة. اتأكد من النت وجرب تاني.':'لحظة واحدة…'};
  const lock=on=>{G.hidden=!on;document.body.classList.toggle('ak-gated',on)};
- const setM=m=>{gm=m;const su=m==='signup',cp=false;
-  $i('gTitle').textContent=cp?'كمّل بياناتك':su?'إنشاء حساب جديد':'تسجيل الدخول';
-  $i('gFull').hidden=!(su||cp);$i('gCred').hidden=cp;$i('gAlt').hidden=cp;$i('gForgot').hidden=m!=='login';$i('gP2').hidden=!su;
-  $i('gPass').autocomplete=su?'new-password':'current-password';
-  $i('gSubmit').textContent=cp?'حفظ ومتابعة':su?'إنشاء الحساب':'دخول';
-  $i('gSwitch').textContent=su?'عندي حساب بالفعل؟ سجّل دخول':'مفيش عندي حساب؟ سجّل حساب جديد';gsay('')};
+ const normPhone=v=>{if(!v)return'';v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()]/g,'');
+  if(v.indexOf('0020')===0)v='+'+v.slice(2);
+  if(v.charAt(0)==='+')return v;
+  if(v.indexOf('20')===0)return'+'+v;
+  if(v.indexOf('01')===0)return'+2'+v;
+  return v};
+ const validMobile=v=>/^\+201[0125][0-9]{8}$/.test(v)||/^\+[0-9]{10,15}$/.test(v);
+ const setM=m=>{gm=m;const sh=(id,on)=>{$i(id).hidden=!on};
+  sh('gNameW',m==='name'||m==='signup-email');sh('gPhoneW',m==='phone'||m==='gphone'||m==='signup-email');
+  sh('gFull',m==='name'||m==='phone'||m==='gphone'||m==='signup-email');
+  sh('gCred',m==='login'||m==='signup-email');sh('gP2',m==='signup-email');
+  sh('gOtp',m==='otp');sh('gAlt',m==='login'||m==='phone'||m==='signup-email');
+  sh('gForgot',m==='login');sh('gPhLogin',m==='login');sh('gEmSignup',m==='phone');
+  sh('gSkipPh',m==='gphone'&&!!AK._phSkip);sh('gSwitch',m==='login'||m==='phone'||m==='signup-email');
+  $i('gTitle').textContent=m==='phone'?(otp.mode==='login'?'تسجيل الدخول برقم الموبايل':'إنشاء حساب جديد'):m==='otp'?'أدخل كود التحقق':m==='name'?'كمّل بياناتك':m==='gphone'?'تأكيد رقم موبايلك':m==='signup-email'?'إنشاء حساب جديد':'تسجيل الدخول';
+  $i('gSubmit').textContent=m==='phone'||m==='gphone'?'ابعت كود التحقق':m==='otp'?'تأكيد الكود':m==='name'?'حفظ وابدأ':m==='signup-email'?'إنشاء الحساب':'دخول';
+  $i('gPass').autocomplete=m==='signup-email'?'new-password':'current-password';
+  $i('gSwitch').textContent=(m==='phone'&&otp.mode==='signup')||m==='signup-email'?'عندي حساب بالفعل؟ سجّل دخول':'مفيش عندي حساب؟ سجّل حساب جديد';gsay('')};
  window.akGateOpen=()=>{lock(true);clearTimeout(tmr);state('form');if(!shown){shown=true;setM('login')}};
+ window._gate={setM,otp};
  window.akGateClose=()=>{clearTimeout(tmr);lock(false)};
  window.akGateUser=()=>{ // called at start of showUser
+  const u=AK.user;
+  if(u&&AK._needPhone){lock(true);state('form');otp.mode='link';setM('gphone');return true}
   window.akGateClose();return false};
  // splash on load, fail after 15s
  lock(true);state('splash');setM('login');
@@ -514,28 +535,74 @@ $i('openAdm').onclick=()=>{closeS('account');openS('adm')};
  $i('gRetry').onclick=()=>location.reload();
  G.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation()}},true);
  $i('gEye').onclick=()=>{const p=$i('gPass'),s=p.type==='password';p.type=s?'text':'password';$i('gEye').textContent=s?'🙈':'👁'};
- $i('gSwitch').onclick=()=>setM(gm==='signup'?'login':'signup');
+ $i('gSwitch').onclick=()=>{if(gm==='login'){otp.mode='signup';setM('phone')}else setM('login')};
+ $i('gPhLogin').onclick=()=>{otp.mode='login';setM('phone')};
+ $i('gEmSignup').onclick=()=>setM('signup-email');
+ $i('gPhoneEdit').onclick=()=>setM(otp.mode==='link'?'gphone':'phone');
+ $i('gSkipPh').onclick=()=>{AK._needPhone=false;AK._phSkip=false;window.akGateClose();showUser()};
  const btnBusy=on=>{$i('gSubmit').disabled=on;$i('gGoogle').disabled=on};
+ const mkVerifier=async()=>{const {au,auth}=await loadFB();
+  if(window._grecap){try{window._grecap.clear()}catch(e){}window._grecap=null}
+  window._grecap=new au.RecaptchaVerifier(auth,'gRecap',{size:'invisible'});return {au,auth,ver:window._grecap}};
+ const sendCode=async(phone,linkUser)=>{const {au,auth,ver}=await mkVerifier();
+  return linkUser?au.linkWithPhoneNumber(linkUser,phone,ver):au.signInWithPhoneNumber(auth,phone,ver)};
+ const phoneFail=e=>{const c=e&&e.code;return c==='auth/operation-not-allowed'||c==='auth/captcha-check-failed'||c==='auth/too-many-requests'||c==='auth/quota-exceeded'||c==='auth/network-request-failed'||c==='auth/web-storage-unsupported'};
+ $i('gResend').onclick=async()=>{const b=$i('gResend');if(b.disabled)return;gsay('');b.disabled=true;setTimeout(()=>{b.disabled=false},30000);
+  try{otp.cr=await sendCode(otp.phone,otp.mode==='link'?AK.user:null);gsay('اتبعت كود جديد في رسالة SMS ✓',true)}catch(e){console.error(e);gsay(gErr(e))}};
  $i('gForm').addEventListener('submit',async ev=>{
   ev.preventDefault();gsay('');
   const name=$i('gName').value.trim(),ph=$i('gPhone').value.trim(),email=$i('gEmail').value.trim(),pw=$i('gPass').value;
-  const need=gm==='signup';
-  if(need){if(name.length<2)return gsay('اسمك إيه؟ (حرفين على الأقل).');
-   if(!validPhone(ph))return gsay('رقم الموبايل مش صح.')}
-  if(!email)return gsay('اكتب إيميلك.');if(!validEmail(email))return gsay('الإيميل غير صحيح.');
-  if(!pw)return gsay('اكتب الباسورد.');if(gm==='signup'&&pw.length<6)return gsay('الباسورد ضعيف — خليه 6 حروف على الأقل.');
-  if(gm==='signup'&&pw!==$i('gPass2').value)return gsay('الباسورد مش زي بعضه.');
   btnBusy(true);
-  try{const {au,fs,auth,db}=await loadFB();
-   if(gm==='signup'){AK.creating=true;
-    try{const c=await au.createUserWithEmailAndPassword(auth,email,pw);
-     try{await au.updateProfile(c.user,{displayName:name})}catch(e){}
-     let note='حسابك اتعمل ✓';
-     try{await fs.setDoc(fs.doc(db,'users',c.user.uid),{name,phone:ph,address:'',email:c.user.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false})}catch(e){console.error(e);note+=' (تعذر حفظ بياناتك: '+errMsg(e)+')'}
-     try{await au.sendEmailVerification(c.user);note+=' بعتنالك لينك تفعيل على إيميلك.'}catch(e){console.error(e)}
-     AK.creating=false;await onUser(c.user);msg(note)}finally{AK.creating=false}
-   }else{await au.signInWithEmailAndPassword(auth,email,pw)}
-   $i('gPass').value='';$i('gPass2').value=''}catch(e){console.error(e);gsay(errMsg(e))}finally{btnBusy(false)}
+  try{
+   if(gm==='phone'||gm==='gphone'){
+    const np=normPhone(ph);
+    if(!validMobile(np))return gsay('رقم الموبايل مش صح. اكتبه زي 01xxxxxxxxx.');
+    const linkUser=gm==='gphone'?AK.user:null;
+    try{otp.cr=await sendCode(np,linkUser);otp.phone=np;if(gm==='gphone')otp.mode='link';
+     $i('gOtpNote').textContent='بعتنا كود من 6 أرقام في رسالة SMS على '+np;setM('otp');$i('gCode').value='';
+     gsay('لو الرسالة ماوصلتش في ثواني، اضغط «إعادة إرسال الكود».',true)}
+    catch(e){console.error(e);
+     if(gm==='phone'&&otp.mode==='signup'&&phoneFail(e)){setM('signup-email');gsay('التحقق بالرسائل مش متاح دلوقتي — كمّل التسجيل بالإيميل والباسورد.')}
+     else gsay(gErr(e))}
+   }else if(gm==='otp'){
+    const code=$i('gCode').value.trim();
+    if(!/^[0-9]{6}$/.test(code))return gsay('اكتب الكود المكوّن من 6 أرقام.');
+    if(!otp.cr)return gsay('اطلب كود جديد.');
+    AK.creating=true;
+    try{const cred=await otp.cr.confirm(code);const u=cred.user;
+     if(otp.mode==='link'){const {fs,db}=await loadFB();
+      try{await fs.updateDoc(fs.doc(db,'users',u.uid),{phone:otp.phone,updatedAt:fs.serverTimestamp()})}catch(e){console.error(e)}
+      AK._needPhone=false;AK._phSkip=false;AK.creating=false;await onUser(u);msg('رقم موبايلك اتأكد ✓')}
+     else{const {fs,db}=await loadFB();const snap=await fs.getDoc(fs.doc(db,'users',u.uid));
+      if(snap.exists()){AK.creating=false;await onUser(u);msg('تم تسجيل دخولك ✓')}
+      else setM('name')}
+    }catch(e){console.error(e);AK.creating=false;gsay(gErr(e))}
+   }else if(gm==='name'){
+    if(name.length<2)return gsay('اسمك إيه؟ (حرفين على الأقل).');
+    const {au,fs,auth,db}=await loadFB();const u=auth.currentUser;
+    if(!u)return gsay('الجلسة انتهت. سجّل دخول تاني.');
+    AK.creating=true;
+    try{try{await au.updateProfile(u,{displayName:name})}catch(e){}
+     await fs.setDoc(fs.doc(db,'users',u.uid),{name,phone:otp.phone||u.phoneNumber||'',address:'',email:u.email||'',phoneVerified:true,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false});
+     AK.creating=false;await onUser(u);msg('حسابك اتعمل ✓')}catch(e){console.error(e);AK.creating=false;gsay(errMsg(e))}
+   }else{
+    const need=gm==='signup-email';
+    if(need){if(name.length<2)return gsay('اسمك إيه؟ (حرفين على الأقل).');
+     if(ph&&!validPhone(ph))return gsay('رقم الموبايل مش صح.')}
+    if(!email)return gsay('اكتب إيميلك.');if(!validEmail(email))return gsay('الإيميل غير صحيح.');
+    if(!pw)return gsay('اكتب الباسورد.');if(need&&pw.length<6)return gsay('الباسورد ضعيف — خليه 6 حروف على الأقل.');
+    if(need&&pw!==$i('gPass2').value)return gsay('الباسورد مش زي بعضه.');
+    const {au,fs,auth,db}=await loadFB();
+    if(need){AK.creating=true;
+     try{const c=await au.createUserWithEmailAndPassword(auth,email,pw);
+      try{await au.updateProfile(c.user,{displayName:name})}catch(e){}
+      let note='حسابك اتعمل ✓';
+      try{await fs.setDoc(fs.doc(db,'users',c.user.uid),{name,phone:ph,address:'',email:c.user.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false})}catch(e){console.error(e);note+=' (تعذر حفظ بياناتك: '+errMsg(e)+')'}
+      try{await au.sendEmailVerification(c.user);note+=' بعتنالك لينك تفعيل على إيميلك.'}catch(e){console.error(e)}
+      AK.creating=false;await onUser(c.user);msg(note)}finally{AK.creating=false}
+    }else{await au.signInWithEmailAndPassword(auth,email,pw)}
+    $i('gPass').value='';$i('gPass2').value=''}
+  }catch(e){console.error(e);gsay(errMsg(e))}finally{btnBusy(false)}
  });
  $i('gForgot').onclick=async()=>{const email=$i('gEmail').value.trim();if(!validEmail(email))return gsay('اكتب بريدك الأول وبعدين اضغط «نسيت الباسورد؟».');
   try{const {au,auth}=await loadFB();await au.sendPasswordResetEmail(auth,email);gsay('بعتنالك رابط إعادة تعيين الباسورد على بريدك (راجع الـ Spam كمان).',true)}catch(e){gsay(errMsg(e))}};
@@ -556,8 +623,8 @@ $i('pfSave').onclick=()=>{const name=$i('pfName').value.trim(),phone=$i('pfPhone
  run(async()=>{const {fs,db,au}=await loadFB();await fs.updateDoc(fs.doc(db,'users',AK.user.uid),{name,phone,address,updatedAt:fs.serverTimestamp()});try{await au.updateProfile(AK.user,{displayName:name})}catch(x){}
   AK.profile={...AK.profile,name,phone,address};showUser()},'بياناتك اتحفظت ✓')};
 $i('pfPw').onclick=()=>run(async()=>{const {au,auth}=await loadFB();await au.sendPasswordResetEmail(auth,AK.user.email)},'بعتنالك لينك تغيير الباسورد على إيميلك');
-$i('delAcc').onclick=()=>{const u=AK.user,isGoogle=(u?.providerData||[]).some(x=>x.providerId==='google.com'),pw=$i('delPw').value;if(!isGoogle&&!pw)return msg('اكتب الباسورد لتأكيد الحذف',false);if(!confirm('سيتم حذف حسابك وبياناتك نهائيًا. متأكد؟'))return;
- run(async()=>{const {au,fs,db,auth}=await loadFB(),cu=auth.currentUser;if(isGoogle){const provider=new au.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await au.reauthenticateWithPopup(cu,provider)}else{await au.reauthenticateWithCredential(cu,au.EmailAuthProvider.credential(cu.email,pw))}
+$i('delAcc').onclick=()=>{const u=AK.user,isGoogle=(u?.providerData||[]).some(x=>x.providerId==='google.com'),pw=$i('delPw').value;const isPhone=(u?.providerData||[]).some(x=>x.providerId==='phone');if(!isGoogle&&!isPhone&&!pw)return msg('اكتب الباسورد لتأكيد الحذف',false);if(!confirm('سيتم حذف حسابك وبياناتك نهائيًا. متأكد؟'))return;
+ run(async()=>{const {au,fs,db,auth}=await loadFB(),cu=auth.currentUser;if(isGoogle){const provider=new au.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await au.reauthenticateWithPopup(cu,provider)}else if(!isPhone){await au.reauthenticateWithCredential(cu,au.EmailAuthProvider.credential(cu.email,pw))}
   let _fail=false;const _del=async r=>{try{await fs.deleteDoc(r)}catch(e){console.warn('del',e);_fail=true}};
 for(const [col,key] of [['orders','uid'],['walletTx','uid']]){try{const q=await fs.getDocs(fs.query(fs.collection(db,col),fs.where(key,'==',cu.uid)));for(const d of q.docs)await _del(d.ref)}catch(e){console.warn(col,e);_fail=true}}
 try{const q=await fs.getDocs(fs.query(fs.collection(db,'supportChats'),fs.where('uid','==',cu.uid)));for(const c of q.docs){try{const m=await fs.getDocs(fs.collection(db,'supportChats',c.id,'messages'));for(const x of m.docs)await _del(x.ref)}catch(e){_fail=true}await _del(c.ref)}}catch(e){console.warn('chats',e);_fail=true}
@@ -1566,7 +1633,7 @@ const t0=setInterval(()=>{boot();if(booted)clearInterval(t0)},300);
   if(bn){
     var bs=bn.querySelectorAll('button');
     function mark(b){for(var i=0;i<bs.length;i++)bs[i].classList.toggle('ak-on',bs[i]===b)}
-    mark(bs[0]);
+    mark(bn.querySelector('.bn-home')||bs[0]);
     for(var i=0;i<bs.length;i++){
       (function(b){b.addEventListener('click',function(){mark(b)})})(bs[i]);
     }
@@ -1922,6 +1989,56 @@ window.__akPromo=showPromo;window.__akPromoClose=closePromo;
     document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#akPromo [data-x]'))mark()},true);
   }catch(e){console.warn('promo',e&&e.code)}
 })();
+</script>
+
+<style id="ak-bn-notch">
+/* bottom bar matching the reference mockup: height 25.6vw, logo circle 16vw centered on the top edge, wide S-notch */
+html .bn{
+  inset-inline:0;bottom:0;border:0;border-radius:0;box-shadow:none;
+  background-color:#fff;
+  background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAwIDI1NicgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PHBhdGggZD0nTTAsMCBMMzM5LjAsMCBMMzUwLjAsOC4wIEwzNTkuMiwxNi4wIEwzNjcuNCwyNC4wIEwzNzUuMSwzMi4wIEwzODIuOSw0MC4wIEwzOTEuNSw0OC4wIEw0MDEuNSw1Ni4wIEw0MTMuMyw2NC4wIEw0MjcuOCw3Mi4wIEw0NDUuNSw4MC4wIEw0NjYuOSw4OC4wIFE1MDAsMTA4IDUzMy4xLDg4IEw1NTQuNSw4MC4wIEw1NzIuMiw3Mi4wIEw1ODYuNyw2NC4wIEw1OTguNSw1Ni4wIEw2MDguNSw0OC4wIEw2MTcuMSw0MC4wIEw2MjQuOSwzMi4wIEw2MzIuNiwyNC4wIEw2NDAuOCwxNi4wIEw2NTAuMCw4LjAgTDY2MS4wLDAgTDEwMDAsMCBMMTAwMCwyNTYgTDAsMjU2IFonIGZpbGw9JyNmZmZmZmYnLz48L3N2Zz4=');
+  background-repeat:no-repeat;background-position:top center;background-size:100% 100%;
+  height:min(25.6vw,110px);
+  padding:0 0 env(safe-area-inset-bottom,0px);
+  justify-content:space-between;align-items:stretch;
+  filter:drop-shadow(0 -1.4vw 3vw rgba(26,10,6,.14));
+}
+html[data-theme=dark] .bn{
+  background-color:#1c1411;
+  background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAwIDI1NicgcHJlc2VydmVBc3BlY3RSYXRpbz0nbm9uZSc+PHBhdGggZD0nTTAsMCBMMzM5LjAsMCBMMzUwLjAsOC4wIEwzNTkuMiwxNi4wIEwzNjcuNCwyNC4wIEwzNzUuMSwzMi4wIEwzODIuOSw0MC4wIEwzOTEuNSw0OC4wIEw0MDEuNSw1Ni4wIEw0MTMuMyw2NC4wIEw0MjcuOCw3Mi4wIEw0NDUuNSw4MC4wIEw0NjYuOSw4OC4wIFE1MDAsMTA4IDUzMy4xLDg4IEw1NTQuNSw4MC4wIEw1NzIuMiw3Mi4wIEw1ODYuNyw2NC4wIEw1OTguNSw1Ni4wIEw2MDguNSw0OC4wIEw2MTcuMSw0MC4wIEw2MjQuOSwzMi4wIEw2MzIuNiwyNC4wIEw2NDAuOCwxNi4wIEw2NTAuMCw4LjAgTDY2MS4wLDAgTDEwMDAsMCBMMTAwMCwyNTYgTDAsMjU2IFonIGZpbGw9JyMxYzE0MTEnLz48L3N2Zz4=');
+}
+html main{padding-bottom:calc(min(25.6vw,110px) + min(9vw,42px))}
+.bn>button{flex:1 1 0;min-width:0;padding:min(3.9vw,18px) 0 0;gap:min(0.6vw,3px);font-size:min(3.5vw,15px);font-weight:700;color:var(--mu)}
+.bn .bn-gap{flex:1 1 0;pointer-events:none}
+.bn span.i{font-size:1em;line-height:1;position:relative}
+.bn span.i svg{width:min(5.2vw,26px);height:min(5.2vw,26px);display:block;margin:0 auto}
+.bn #cnt{top:min(-1.4vw,-6px);right:min(-2.6vw,-12px)}
+.bn button.ak-on{color:var(--red)}
+.bn .bn-home{
+  position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:20%;min-width:0;padding:0;background:none;border:0;
+  display:flex;flex-direction:column;align-items:center;
+  font-size:min(3.5vw,15px);font-weight:700;color:var(--mu);cursor:pointer;text-decoration:none;
+}
+.bn .bn-home .bn-logo{
+  width:min(16vw,72px);height:min(16vw,72px);border-radius:50%;background:#fff;
+  margin-top:max(-8vw,-36px);
+  box-shadow:0 1vw 3.2vw rgba(26,10,6,.25);
+  display:flex;align-items:center;justify-content:center;padding:5%;
+  transition:transform .18s ease;
+}
+.bn .bn-home .bn-logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.bn .bn-home .bn-home-t{margin-top:min(1.5vw,8px)}
+.bn .bn-home.ak-on{color:var(--red)}
+.bn .bn-home:active .bn-logo{transform:scale(.95)}
+html[data-theme=dark] .bn .bn-home{color:#c9b79f}
+html[data-theme=dark] .bn .bn-home .bn-logo{background:#241a15}
+html[data-theme=dark] .bn button.ak-on{color:#ff7a7a}
+html[data-theme=dark] .bn .bn-home.ak-on{color:#ff7a7a}
+</style>
+<script>
+/* raised button logo mirrors the header logo */
+(function(){var l=document.querySelector('#lg img'),b=document.getElementById('bnLogo');if(l&&b&&l.src)b.src=l.src})();
 </script>
 </body>
 </html>
