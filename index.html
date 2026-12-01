@@ -1025,7 +1025,7 @@ html[data-theme=dark] #sup .sup-img{background:#303947}
 <div id="nav"></div><div id="menu"></div>
 </main>
 
-<footer><b>أبو كريم الحاتي</b>مشويات وأكل بيتي<br>يوميًا من 11 الصبح لـ 2 بعد نص الليل — الجمعة أجازة<br>عندك مصنع أو شركة أو حفلة؟ عندنا عروض خاصة ليك — كلمنا<div class="soc" data-soc=""></div></footer>
+<footer><b>أبو كريم الحاتي</b>مشويات وأكل بيتي<br>يوميًا من 11 الصبح لـ 2 بعد نص الليل — الجمعة أجازة<br>عندك مصنع أو شركة أو حفلة؟ عندنا عروض خاصة ليك — كلمنا<div class="soc" data-soc=""></div><div style="margin-top:10px;font-size:.8rem;opacity:.8"><a href="/privacy" style="color:inherit">سياسة الخصوصية</a> · <a href="/terms" style="color:inherit">الشروط والأحكام</a> · <a href="/delete-account" style="color:inherit">حذف الحساب</a></div></footer>
 <div class="bn"><button onclick="scrollTo(0,0)"><span class="i">🏠</span>الرئيسية</button><button onclick="document.getElementById('q').scrollIntoView({behavior:'smooth',block:'center'})"><span class="i">☰</span>المنيو</button><button onclick="openS('cart')" class=""><span class="i">🛒</span><span id="cnt" style="display: none;">0</span>السلة</button></div>
 <div id="toast" class="">اللينك مش شغال دلوقتي</div>
 
@@ -1055,6 +1055,9 @@ html[data-theme=dark] #sup .sup-img{background:#303947}
 <button data-go="offers"><span>🏷️</span>العروض</button>
 <button data-go="menu"><span>📖</span>استكشاف القائمة</button>
 <button data-go="settings"><span>⚙️</span>إعدادات الحساب</button>
+<button type="button" onclick="location.href='/terms'"><span>📄</span>الشروط والأحكام</button>
+<button type="button" onclick="location.href='/privacy'"><span>🔒</span>سياسة الخصوصية</button>
+<button type="button" onclick="location.href='/delete-account'"><span>🗑️</span>طلب حذف الحساب</button>
 <button class="dr-sw" type="button"><span>📣</span>إشعارات التسويق<input type="checkbox" id="drMk" aria-label="إشعارات التسويق"></button>
 </nav>
 <button class="dr-adm" id="drAdm" hidden><span>🛡️</span>الدعم والتواصل (الإدارة)<em class="sup-bdg" id="drAdmN" hidden>0</em></button>
@@ -1476,7 +1479,10 @@ $i('pfSave').onclick=()=>{const name=$i('pfName').value.trim(),phone=$i('pfPhone
 $i('pfPw').onclick=()=>run(async()=>{const {au,auth}=await loadFB();await au.sendPasswordResetEmail(auth,AK.user.email)},'بعتنالك لينك تغيير الباسورد على إيميلك');
 $i('delAcc').onclick=()=>{const u=AK.user,isGoogle=(u?.providerData||[]).some(x=>x.providerId==='google.com'),pw=$i('delPw').value;if(!isGoogle&&!pw)return msg('اكتب الباسورد لتأكيد الحذف',false);if(!confirm('سيتم حذف حسابك وبياناتك نهائيًا. متأكد؟'))return;
  run(async()=>{const {au,fs,db,auth}=await loadFB(),cu=auth.currentUser;if(isGoogle){const provider=new au.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await au.reauthenticateWithPopup(cu,provider)}else{await au.reauthenticateWithCredential(cu,au.EmailAuthProvider.credential(cu.email,pw))}
-  try{await fs.deleteDoc(fs.doc(db,'users',cu.uid))}catch(e){console.warn(e)}await au.deleteUser(cu);$i('delPw').value='';closeS('account')},'تم حذف حسابك')};
+  let _fail=false;const _del=async r=>{try{await fs.deleteDoc(r)}catch(e){console.warn('del',e);_fail=true}};
+for(const [col,key] of [['orders','uid'],['walletTx','uid']]){try{const q=await fs.getDocs(fs.query(fs.collection(db,col),fs.where(key,'==',cu.uid)));for(const d of q.docs)await _del(d.ref)}catch(e){console.warn(col,e);_fail=true}}
+try{const q=await fs.getDocs(fs.query(fs.collection(db,'supportChats'),fs.where('uid','==',cu.uid)));for(const c of q.docs){try{const m=await fs.getDocs(fs.collection(db,'supportChats',c.id,'messages'));for(const x of m.docs)await _del(x.ref)}catch(e){_fail=true}await _del(c.ref)}}catch(e){console.warn('chats',e);_fail=true}
+await _del(fs.doc(db,'wallets',cu.uid));await _del(fs.doc(db,'users',cu.uid));await au.deleteUser(cu);if(_fail&&typeof toast==='function')toast('تم حذف حسابك. لو ظهرت بيانات قديمة ابعتلنا على الإيميل ونمسحها.');$i('delPw').value='';closeS('account')},'تم حذف حسابك')};
 async function loadMyOrders(){
  const box=$i('ordPane');box.innerHTML='<p class="empty">جارٍ التحميل…</p>';
  try{const {fs,db}=await loadFB();const s=await fs.getDocs(fs.query(fs.collection(db,'orders'),fs.where('uid','==',AK.user.uid)));
@@ -3257,7 +3263,7 @@ html.ak-navstuck #nav{box-shadow:0 8px 18px -10px #0000003b}
 #side.open .dr-links button:nth-child(5){animation-delay:.16s}
 #side.open .dr-links button:nth-child(6){animation-delay:.2s}
 #side.open .dr-links button:nth-child(7){animation-delay:.24s}
-#side.open .dr-links button:nth-child(8){animation-delay:.28s}
+#side.open .dr-links button:nth-child(8){animation-delay:.28s} #side.open .dr-links button:nth-child(9){animation-delay:.32s} #side.open .dr-links button:nth-child(10){animation-delay:.36s} #side.open .dr-links button:nth-child(11){animation-delay:.4s}
 @media(prefers-reduced-motion:reduce){#side.open .dr-links button{animation:none}}
 
 /* hero warm light when revealed */

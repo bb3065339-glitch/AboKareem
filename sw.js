@@ -1,7 +1,7 @@
 /* أبو كريم الحاتي — service worker بسيط وآمن.
    بيخزّن الصفحة الأساسية والأيقونات بس عشان تفتح حتى لو النت واقع.
    مفيش أي كاش لـ Firebase / Firestore / الأدمن / الطلبات: كل الطلبات الخارجية وغير GET بتعدّي على الشبكة مباشرة. */
-const V = 'ak-shell-v1';
+const V = 'ak-shell-v2';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (u.pathname.startsWith('/__/') || u.pathname.startsWith('/.well-known/')) return;
   if (r.mode === 'navigate') {                                              /* الصفحة: الشبكة الأول، والكاش لو offline */
     e.respondWith(fetch(r).then(res => {
-      if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put('/index.html', cp)); }
+      if (res.ok && (u.pathname === '/' || u.pathname === '/index.html')) { const cp = res.clone(); caches.open(V).then(c => c.put('/index.html', cp)); }
       return res;
     }).catch(() => caches.match('/index.html').then(x => x || caches.match('/'))));
     return;
