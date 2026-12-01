@@ -1875,5 +1875,53 @@ init();
   popped=id;closeS(id)});
 })();
 </script>
+<script type="module">
+/* بوب-أب العروض — بيقرا site/popup ويظهر لو مفعّل ومش منتهي */
+const V='11.0.2';
+const CFG={apiKey:"AIzaSyC7B8_Z00RDGGcnpmdV6WzsT_GtNRPt3Cs",authDomain:"ak12-bd123.firebaseapp.com",projectId:"ak12-bd123",storageBucket:"ak12-bd123.firebasestorage.app",messagingSenderId:"792429063365",appId:"1:792429063365:web:a3e36fb66b275cbd1dd4ac"};
+let fbP=null;
+const FP=()=>fbP||(fbP=(async()=>{const[a,fs]=await Promise.all(['app','firestore'].map(n=>import(`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`)));const app=a.getApps().length?a.getApp():a.initializeApp(CFG);return{fs,db:fs.getFirestore(app)}})());
+const escP=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function closePromo(){
+  const w=document.getElementById('akPromo');if(!w)return;
+  w.style.opacity='0';setTimeout(()=>w.remove(),260);
+}
+function showPromo(p){
+  if(document.getElementById('akPromo'))return;
+  const w=document.createElement('div');w.id='akPromo';w.setAttribute('style','position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s');
+  w.innerHTML='<div class="box" style="position:relative;text-align:center;background:#fff;color:#2b2018;border-radius:20px;padding:16px;width:100%;max-width:380px;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)">'
+    +'<button data-x type="button" aria-label="إغلاق" style="position:absolute;top:8px;left:8px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer">✕</button>'
+    +(p.img?'<img src="'+escP(p.img)+'" alt="" style="width:100%;max-height:46vh;object-fit:cover;border-radius:14px;margin-bottom:10px">':'')
+    +(p.title?'<h2 style="margin:4px 0 6px">'+escP(p.title)+'</h2>':'')
+    +(p.text?'<p style="margin:0 0 14px;color:#6b5d50;line-height:1.7">'+escP(p.text)+'</p>':'')
+    +(p.link?'<a href="'+escP(p.link)+'" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:8px;background:#b8862b;color:#fff;border-radius:12px;padding:11px;font-weight:800">اعرف أكتر</a>':'')
+    +'<button data-x type="button" style="width:100%;padding:11px;border-radius:12px;cursor:pointer;background:transparent;border:1px solid #ddd;color:#2b2018;font-weight:800">تمام</button>'
+    +'</div>';
+  document.body.appendChild(w);
+  requestAnimationFrame(()=>{w.style.opacity='1'});
+  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-x]'))closePromo()});
+}
+window.__akPromo=showPromo;window.__akPromoClose=closePromo;
+(async()=>{
+  try{
+    const {fs,db}=await FP();
+    const d=await fs.getDoc(fs.doc(db,'site','popup'));
+    if(!d.exists())return;
+    const p=d.data();
+    if(!p||!p.on)return;
+    let end=null;
+    try{ if(p.endsAt&&p.endsAt.toDate)end=p.endsAt.toDate(); else if(p.endsAt)end=new Date(p.endsAt); }catch(e){}
+    if(end&&!isNaN(end)&&end.getTime()<Date.now())return;
+    const sig=(p.title||'')+'|'+(p.img||'').slice(-24)+'|'+(p.text||'').slice(0,24);
+    try{
+      const seen=JSON.parse(localStorage.getItem('ak_promo_seen')||'{}');
+      if(seen.sig===sig&&seen.day===new Date().toISOString().slice(0,10))return;
+    }catch(e){}
+    const inApp=()=>{const g=document.getElementById('akGate');return !g||g.hidden};let tries=0;const iv=setInterval(()=>{if(inApp()){clearInterval(iv);setTimeout(()=>{if(inApp())showPromo(p)},1200)}else if(++tries>2400)clearInterval(iv)},500);
+    const mark=()=>{try{localStorage.setItem('ak_promo_seen',JSON.stringify({sig,day:new Date().toISOString().slice(0,10)}))}catch(e){}};
+    document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#akPromo [data-x]'))mark()},true);
+  }catch(e){console.warn('promo',e&&e.code)}
+})();
+</script>
 </body>
 </html>
