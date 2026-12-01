@@ -145,7 +145,6 @@ img{max-width:100%;display:block}
 .empty{padding:30px 16px;text-align:center;color:var(--mut);font-size:.86rem;font-weight:700}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .row.between{justify-content:space-between}
-.spacer{flex:1}
 .grid{display:grid;gap:12px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -227,6 +226,8 @@ img{max-width:100%;display:block}
 .drawer-card{width:min(560px,100%);height:100%;background:var(--bg);overflow-y:auto;box-shadow:var(--sh2);
   animation:slideIn .22s ease}
 @keyframes slideIn{from{transform:translateX(-30px);opacity:.6}to{transform:none;opacity:1}}
+.drawer-back{padding:12px 12px 0;display:flex}
+.drawer-back .btn{width:auto;display:inline-flex;align-items:center;gap:6px}
 .drawer-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 15px;
   background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .drawer-h h2{font-size:1rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -278,7 +279,6 @@ img{max-width:100%;display:block}
 .sep{height:1px;background:var(--line2);margin:14px 0}
 .status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .status-grid .btn{padding:9px 4px;font-size:.78rem}
-.mono{font-variant-numeric:tabular-nums}
 .nowrap{white-space:nowrap}
 .hide{display:none!important}
 
@@ -303,7 +303,7 @@ img{max-width:100%;display:block}
   .lrow{grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px}
   .lrow .s{grid-column:auto;text-align:start}
 }
-@media print{.side,.top,.no-print{display:none!important}}
+@media print{.side,.top{display:none!important}}
 </style>
 </head>
 <body>
@@ -375,8 +375,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nf=n=>{const v=+n||0;return v.toLocaleString('en-US')};
 const ms=t=>t&&t.toMillis?t.toMillis():(t instanceof Date?t.getTime():0);
 const fd=t=>{const v=ms(t);return v?new Date(v).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'—'};
-const fdShort=t=>{const v=ms(t);return v?new Date(v).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'}):'—'};
-const dayKey=t=>{const d=new Date(ms(t));return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
 const telHref=p=>'tel:'+String(p||'').replace(/[^0-9+]/g,'');
 const waHref=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);return 'https://wa.me/'+d};
 let tT;
@@ -384,10 +382,22 @@ function toast(m,bad){const e=$('#toast');e.textContent=(bad?'⚠ ':'✓ ')+m;e.
 const errText=e=>{const c=e&&e.code||'';const M={'permission-denied':'مفيش صلاحية للعملية دي. اتأكد إن حسابك مدير وإن قواعد Firestore منشورة.','unavailable':'مفيش اتصال بقاعدة البيانات. جرّب تاني.','failed-precondition':'القاعدة محتاجة فهرس أو غير جاهزة.','auth/requires-recent-login':'لأسباب أمنية سجّل خروج وادخل تاني.','auth/invalid-credential':'الإيميل أو الباسورد غلط.','auth/too-many-requests':'محاولات كتير. استنى شوية.','auth/network-request-failed':'النت قطع. جرّب تاني.'};return M[c]||('تعذر إكمال العملية ('+(c||e&&e.message||'خطأ')+')')};
 
 /* ---------- نوافذ ---------- */
-function openModal(html){const m=$('#modal');$('#modalCard').innerHTML=html;m.hidden=false;document.body.style.overflow='hidden';return $('#modalCard')}
-function closeModal(){const m=$('#modal');if(!m||m.hidden)return;m.hidden=true;document.body.style.overflow=''}
-function openDrawer(html){const d=$('#drawer');$('#drawerCard').innerHTML=html;d.hidden=false;document.body.style.overflow='hidden';return $('#drawerCard')}
-function closeDrawer(){const d=$('#drawer');if(!d||d.hidden)return;d.hidden=true;document.body.style.overflow='';S.detail=null}
+let _popping=false,_skipPop=false,_drPushed=false,_moPushed=false,_sidePushed=false;
+function _histPush(){try{history.pushState({ovl:1},'')}catch(e){}}
+function _histBack(){if(_popping)return;_skipPop=true;try{history.back()}catch(e){_skipPop=false}}
+window.addEventListener('popstate',()=>{
+  if(_skipPop){_skipPop=false;return}
+  _popping=true;
+  try{
+    if(!$('#modal').hidden)closeModal();
+    else if(!$('#drawer').hidden)closeDrawer();
+    else if($('#side').classList.contains('open'))closeSide();
+  }finally{_popping=false}
+});
+function openModal(html){const m=$('#modal');$('#modalCard').innerHTML=html;m.hidden=false;document.body.style.overflow='hidden';_histPush();_moPushed=true;return $('#modalCard')}
+function closeModal(){const m=$('#modal');if(!m||m.hidden)return;m.hidden=true;document.body.style.overflow='';if(_moPushed){_moPushed=false;_histBack()}}
+function openDrawer(html){const d=$('#drawer');$('#drawerCard').innerHTML='<div class="drawer-back"><button type="button" class="btn sm" id="drawerBackBtn">\u2192 رجوع</button></div>'+html;d.hidden=false;document.body.style.overflow='hidden';const _bb=$('#drawerBackBtn');if(_bb)_bb.onclick=()=>closeDrawer();_histPush();_drPushed=true;return $('#drawerCard')}
+function closeDrawer(){const d=$('#drawer');if(!d||d.hidden)return;d.hidden=true;document.body.style.overflow='';S.detail=null;if(_drPushed){_drPushed=false;_histBack()}}
 function ask(title,text,okLabel='تأكيد',danger){return new Promise(res=>{
   const c=openModal(`<div class="modal-h"><h3>${esc(title)}</h3><button class="icon-btn" data-close>✕</button></div>
   <div class="modal-b"><p style="font-weight:700;color:var(--ink2)">${text}</p></div>
@@ -497,8 +507,8 @@ function buildNav(){
 }
 function updBadges(){const map={new:countOf('new'),sup:(S.chats||[]).filter(c=>c.unreadAdmin).length};
   $$('[data-badge]').forEach(b=>{const n=map[b.dataset.badge]||0;b.textContent=n;b.hidden=!n})}
-const openSide=()=>{$('#side').classList.add('open');$('#scrim').classList.add('on')};
-const closeSide=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('on')};
+const openSide=()=>{if($('#side').classList.contains('open'))return;$('#side').classList.add('open');$('#scrim').classList.add('on');_histPush();_sidePushed=true};
+const closeSide=()=>{if(!$('#side').classList.contains('open'))return;$('#side').classList.remove('open');$('#scrim').classList.remove('on');if(_sidePushed){_sidePushed=false;_histBack()}};
 $('#burger').onclick=openSide;$('#scrim').onclick=closeSide;
 
 /* ---------- التوجيه ---------- */
@@ -512,14 +522,6 @@ async function go(tab){
   try{await VIEWS[tab]()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card"><div class="card-b"><div class="banner bad">${esc(errText(e))}</div><button class="btn" onclick="location.reload()">إعادة تحميل</button></div></div>`}
   updBadges();window.scrollTo({top:0});
 }
-/* رجوع: زرار في الهيدر + زرار رجوع الأندرويد */
-(function(){const g=go;let pushed=false,popping=false;
- go=function(t){const from=S.tab,r=g(t);if(t!=='dash'&&from==='dash'&&!popping){history.pushState({adm:1},'');pushed=true}return r};
- const b=document.createElement('button');b.className='icon-btn';b.id='backBtn';b.type='button';b.title='رجوع';b.setAttribute('aria-label','رجوع');b.textContent='→';
- const bu=document.getElementById('burger');if(bu&&bu.parentNode)bu.parentNode.insertBefore(b,bu.nextSibling);
- b.onclick=function(){if(S.tab!=='dash'){if(pushed)history.back();else go('dash')}else location.href='/'};
- addEventListener('popstate',function(){if(S.tab!=='dash'){popping=true;pushed=false;go('dash');popping=false}});
-})();
 $('#refreshBtn').onclick=async()=>{S.orders=null;S.users=null;S.admins=null;S.logs=null;S.cats=null;S.items=null;S.cfg=null;S.ui=null;S.wallets=null;toast('بنحدّث البيانات');go(S.tab)};
 window.addEventListener('online',()=>{const e=$('#netState');e.textContent='● متصل';e.classList.remove('off')});
 window.addEventListener('offline',()=>{const e=$('#netState');e.textContent='● مفيش نت';e.classList.add('off')});
@@ -658,10 +660,9 @@ function openOrder(id){
       <div class="row">
         ${st==='new'?`<button class="btn sm ok" data-act="accept">✓ قبول الطلب</button><button class="btn sm danger" data-act="reject">✕ رفض</button>`:''}
         <button class="btn sm" data-act="edit">✎ تعديل البيانات</button>
-        <button class="btn sm" data-act="print">🖨️ إيصال عميل</button>
-        <button class="btn sm" data-act="print-a4">📄 فاتورة A4</button>
-        <button class="btn sm" data-act="print-driver">🛵 بون الطيار</button>
+        <button class="btn sm" data-act="print">🧾 فاتورة العميل</button>
         <button class="btn sm" data-act="print-kitchen">🍳 بون التجهيز</button>
+        <button class="btn sm" data-act="print-a4">📄 فاتورة A4</button>
       </div>
       <div class="sep"></div>
       <div class="row">
@@ -683,7 +684,6 @@ function openOrder(id){
     if(a==='edit')return editOrder(o);
     if(a==='print')return printReceipt(o);
     if(a==='print-a4')return printA4(o);
-    if(a==='print-driver')return printDriver(o);
     if(a==='print-kitchen')return printKitchen(o);
     if(a==='arch-toggle'){const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{archived:!o.archived,archivedAt:fs.serverTimestamp()});o.archived=!o.archived;logAct((o.archived?'أرشفة':'استرجاع')+' الطلب #'+(o.no||o.id))},o.archived?'تم الاسترجاع':'تم الأرشفة');if(ok!==null){closeDrawer();go('orders')}return}
     if(a==='del'){if(!await ask('حذف الطلب','هيتحذف نهائيًا ومفيش رجوع. متأكد؟','حذف نهائي',true))return;
@@ -1184,11 +1184,11 @@ function pOrderDoc(o){
 }
 const P_RW=80;
 function pRcCss(){const w=P_RW,pw=w-8;
- return '@page{size:'+w+'mm auto;margin:0}'
+ return '@page{margin:0}'
  +'html,body{width:'+w+'mm;margin:0;padding:0;background:#fff!important;color:#000!important}'
  +'body{font-size:'+(w>=80?13:11.5)+'px;line-height:1.45;font-weight:600}'
  +'.rc{width:'+pw+'mm;margin:0 auto;padding:3mm 0 4mm}'
- +'.rc .c{text-align:center}.rc img.lg{width:'+(w>=80?24:18)+'mm;height:auto;display:block;margin:0 auto 2mm;filter:grayscale(1)}'
+ +'.rc .c{text-align:center}.rc img.lg{width:'+(w>=80?24:18)+'mm;aspect-ratio:26/21;height:auto;display:block;margin:0 auto 2mm;filter:grayscale(1)}'
  +'.rc h1{font-size:'+(w>=80?18:15)+'px;margin:0;font-weight:800;text-align:center}'
  +'.rc .sub{text-align:center;font-weight:700;font-size:12px;margin-bottom:2mm}'
  +'.rc hr{border:0;border-top:1px dashed #000;margin:2mm 0}.rc hr.s{border-top:2px solid #000}'
@@ -1200,16 +1200,24 @@ function pRcCss(){const w=P_RW,pw=w-8;
  +'.rc .t{display:flex;justify-content:space-between;gap:6px;margin:.8mm 0}'
  +'.rc .t.big{font-size:'+(w>=80?16:14)+'px;font-weight:800;border-top:2px solid #000;padding-top:1.5mm;margin-top:1.5mm}'
  +'.rc .ft{text-align:center;font-size:11px;margin-top:3mm;border:0;display:block;padding:0}'
+ +'.rc .it.kit{padding:1.6mm 0}'
+ +'.rc .it.kit .m{display:flex;align-items:center;gap:2mm}'
+ +'.rc .it.kit .qty{display:inline-block;min-width:7mm;text-align:center;background:#000;color:#fff;font-weight:800;font-size:'+(w>=80?15:13)+'px;border-radius:1.5mm;padding:.6mm 1.5mm}'
+ +'.rc .it.kit .n{font-size:'+(w>=80?15:13)+'px;font-weight:800}'
+ +'.rc .it.kit .x{font-size:'+(w>=80?12.5:11)+'px;font-weight:700;padding-right:9mm}'
+ +'.rc .kitmeta{text-align:center;font-weight:800;font-size:'+(w>=80?14:12.5)+'px;margin:1mm 0}'
+ +'.rc .kitnote{border:1.5px solid #000;border-radius:2mm;padding:2mm;margin-top:2mm;font-size:'+(w>=80?14:12.5)+'px;font-weight:700}'
  +'.bar{position:static}'
  +'@media print{html,body{width:'+w+'mm}.rc{padding:2mm 0 3mm}}'}
-function pReceiptDoc(o){
+function pFitJs(){return '<script>(function(){function fit(){try{var r=document.querySelector(".rc");if(!r)return;var mm=Math.ceil(r.getBoundingClientRect().height/3.7795)+6,s=document.getElementById("pgfit");if(!s){s=document.createElement("style");s.id="pgfit";document.head.appendChild(s)}s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}"}catch(e){}}fit();addEventListener("load",fit)})()<\/script>'}
+function pCustomerDoc(o){
   const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
-  const st=(ST[o.status||'new']||ST.new)[0],no=String(o.no||o.id||'—'),dt=pDate(o.createdAt);
-  const lg=pLogo();
+  const no=String(o.no||o.id||'—'),dt=pDate(o.createdAt),lg=pLogo();
+  const ph=(S.cfg&&S.cfg.phone)?String(S.cfg.phone):'';
   const rows=its.length?its.map(i=>{const p=+i.p||0,q=Math.max(1,Math.floor(+i.q||1));
-    return '<div class="it"><div class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'<div class="m"><span>'+q+' × '+p+'</span><b>'+(p*q)+' ج.م</b></div></div>'}).join(''):'<div class="it c">لا توجد أصناف</div>';
+    return '<div class="it"><div class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'<div class="m"><span>'+q+' × '+p+' ج.م</span><b>'+(p*q)+' ج.م</b></div></div>'}).join(''):'<div class="it c">لا توجد أصناف</div>';
   const body='<div class="rc">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')
-  +'<h1>'+esc(pBrand())+'</h1><div class="sub">فاتورة طلب</div><hr class="s">'
+  +'<h1>'+esc(pBrand())+'</h1><div class="sub">فاتورة</div><hr class="s">'
   +'<div class="no">طلب رقم '+esc(no)+'</div>'
   +'<span class="r"><b>التاريخ:</b> '+esc(dt.d)+'</span><span class="r"><b>الوقت:</b> '+esc(dt.t)+'</span>'
   +'<span class="r"><b>النوع:</b> '+(o.type==='d'?'دليفري':'استلام من المطعم')+'</span><hr>'
@@ -1218,13 +1226,11 @@ function pReceiptDoc(o){
   +'<span class="r"><b>العنوان:</b> '+esc(o.address||(o.type==='d'?'—':'استلام من المطعم'))+'</span><hr class="s">'
   +rows
   +'<div class="t" style="margin-top:2mm"><span>الحساب</span><b>'+sub+' ج.م</b></div>'
-  +'<div class="t"><span>التوصيل</span><b>'+(fe?fe+' ج.م':'مجاني / استلام')+'</b></div>'
+  +'<div class="t"><span>التوصيل</span><b>'+(fe?fe+' ج.م':'—')+'</b></div>'
   +'<div class="t big"><span>الإجمالي</span><span>'+tot+' ج.م</span></div>'
-  +'<hr><span class="r"><b>الحالة:</b> '+esc(st)+'</span>'
   +(o.notes?'<hr><span class="r"><b>ملاحظات:</b> '+esc(o.notes)+'</span>':'')
-  +'<hr><div class="ft">شكرًا لتعاملكم معنا<br>'+esc(pNow())+'</div></div>';
-  const fit='<script>addEventListener("load",function(){try{var r=document.querySelector(".rc").getBoundingClientRect(),mm=Math.ceil(r.height/3.7795)+4,s=document.createElement("style");s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}";document.head.appendChild(s)}catch(e){}})<\/script>';
-  return pDoc('فاتورة طلب '+no,body+fit,pRcCss());
+  +'<hr><div class="ft">شكرًا لطلبكم من '+esc(pBrand())+(ph?'<br>للتواصل: <span dir="ltr">'+esc(ph)+'</span>':'')+'<br>'+esc(pNow())+'</div></div>';
+  return pDoc('فاتورة '+no,body+pFitJs(),pRcCss());
 }
 function pListDoc(list){
   const rows=list.map(x=>{const dt=pDate(x.createdAt);const st=(ST[x.status||'new']||ST.new)[0];
@@ -1239,160 +1245,19 @@ function pListDoc(list){
   return pDoc('كشف الطلبات',body);
 }
 /* ---------- باركود CODE128-B ---------- */
-const C128P=[212222,222122,222221,121223,121322,131222,122213,122312,132212,221213,221312,231212,112232,122132,122231,113222,123122,123221,223211,221132,221231,213212,223112,312131,311222,321122,321221,312212,322112,322211,212123,212321,232121,111323,131123,131321,112313,132113,132311,211313,231113,231311,112133,112331,132131,113123,113321,133121,313121,211331,231131,213113,213311,213131,311123,311321,331121,312113,312311,332111,314111,221411,431111,111224,111422,121124,121421,141122,141221,112214,112412,122114,122411,142112,142211,241211,221114,413111,241112,134111,111242,121142,121241,114212,124112,124211,411212,421112,421211,212141,214121,412121,111143,111341,131141,114113,114311,411113,411311,113141,114131,311141,411131,211412,211214,211232,2331112];
-function barcodeSVG(txt,h=46){
-  const clean=String(txt||'').replace(/[^\x20-\x7E]/g,'');if(!clean)return '';
-  const codes=[104,...[...clean].map(c=>c.charCodeAt(0)-32)];
-  let sum=codes[0];codes.forEach((c,i)=>{if(i>0)sum+=c*i});
-  codes.push(sum%103,106);
-  let x=0,parts=[];
-  for(const c of codes){const p=String(C128P[c]);let bar=true;
-    for(const d of p){const w=+d*2;if(bar)parts.push('<rect x="'+x+'" y="0" width="'+w+'" height="'+h+'"/>');x+=w;bar=!bar}}
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+x+'" height="'+h+'" viewBox="0 0 '+x+' '+h+'" fill="#000" style="display:block;margin:0 auto">'+parts.join('')+'</svg>';
-}
-/* QR للاتصال بالعميل من فاتورة الطيار — مولّد QR مدمج بدون مكتبات */
-function telUri(ph){
-  let d=String(ph||'').replace(/\D/g,'');
-  if(!d)return '';
-  if(d.indexOf('00')===0)d=d.slice(2);
-  if(d.indexOf('0')===0&&d.length===11)d='20'+d.slice(1);
-  if(d.indexOf('20')!==0||d.length!==12)return '';
-  return 'tel:+'+d;
-}
-function pDriverScan(o,no){
-  const t=telUri(o.phone);
-  if(t){const q=qrSVG(t,4,26);if(q)return q+'<div style="font-size:10px;font-weight:800;margin-top:1.5mm">امسح الرمز للاتصال بالعميل</div><div style="font-size:11px;font-weight:800;letter-spacing:1px">'+esc(no)+'</div>'}
-  return barcodeSVG(no)+'<div style="font-size:11px;font-weight:800;letter-spacing:1px;margin-top:1mm">'+esc(no)+'</div>';
-}
-/* QR encoder: version 2 (25x25), ECC level L, byte mode — self-contained */
-const QR_V=2,QR_SIZE=25,QR_DATA=34,QR_EC=10;
-function qrPolyMul(p,q){const r=new Array(p.length+q.length-1).fill(0);
-  for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]^=gfMul(p[i],q[j]);return r}
-const GF_EXP=new Array(512),GF_LOG=new Array(256);
-(()=>{let x=1;for(let i=0;i<255;i++){GF_EXP[i]=x;GF_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D}
-  for(let i=255;i<512;i++)GF_EXP[i]=GF_EXP[i-255]})();
-function gfMul(a,b){return a&&b?GF_EXP[GF_LOG[a]+GF_LOG[b]]:0}
-function rsGenPoly(deg){const r=new Array(deg-1).fill(0);r.push(1);
-  let root=1;
-  for(let i=0;i<deg;i++){
-    for(let j=0;j<r.length;j++){r[j]=gfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}
-    root=gfMul(root,2)}
-  return r}
-function rsRem(data,gen){const r=new Array(gen.length).fill(0);
-  for(const d of data){const f=d^r.shift();r.push(0);
-    for(let i=0;i<r.length;i++)r[i]^=gfMul(gen[i],f)}return r}
-function qrFormatBits(mask){let d=(0b01<<3)|mask,rem=d;
-  for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>9)&1)?0b10100110111:0);
-  return ((d<<10)|(rem&0x3FF))^0b101010000010010}
-function qrMatrix(text,mask){
-  const bytes=[...new TextEncoder().encode(text)];
-  if(bytes.length>QR_DATA-2)return null;
-  const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
-  push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));
-  const cap=QR_DATA*8;push(0,Math.min(4,cap-bits.length));
-  while(bits.length%8)bits.push(0);
-  const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
-  for(let i=0;data.length<QR_DATA;i++)data.push(i%2?0x11:0xEC);
-  const cw=data.concat(rsRem(data,rsGenPoly(QR_EC)));
-  const stream=[];cw.forEach(c=>{for(let i=7;i>=0;i--)stream.push((c>>i)&1)});
-  const S=QR_SIZE,m=Array.from({length:S},()=>Array(S).fill(null));
-  const isData=Array.from({length:S},()=>Array(S).fill(false));
-  const set=(r,c,v,fn)=>{m[r][c]=v;isData[r][c]=!fn};
-  const finder=(r0,c0)=>{for(let r=-1;r<8;r++)for(let c=-1;c<8;c++){
-    const rr=r0+r,cc=c0+c;if(rr<0||rr>=S||cc<0||cc>=S)continue;
-    const on=(r>=0&&r<7&&c>=0&&c<7)&&(r%6===0||c%6===0||(r>=2&&r<=4&&c>=2&&c<=4));
-    set(rr,cc,on?1:0,true)}};
-  finder(0,0);finder(0,S-7);finder(S-7,0);
-  for(let i=8;i<S-8;i++){set(6,i,i%2===0?1:0,true);set(i,6,i%2===0?1:0,true)}
-  for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++)
-    set(18+r,18+c,Math.max(Math.abs(r),Math.abs(c))!==1?1:0,true);
-  // reserve format areas
-  const fmtCells=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],
-    [S-8,8],[S-1,8],[S-2,8],[S-3,8],[S-4,8],[S-5,8],[S-6,8],[S-7,8],
-    [8,S-8],[8,S-7],[8,S-6],[8,S-5],[8,S-4],[8,S-3],[8,S-2],[8,S-1]];
-  fmtCells.forEach(([r,c])=>{if(m[r][c]===null)set(r,c,0,true)});
-  // place data
-  let i=0,up=true;
-  for(let col=S-1;col>0;col-=2){
-    if(col===6)col=5;
-    for(let row=0;row<S;row++){
-      const r=up?S-1-row:row;
-      for(let c=0;c<2;c++){const cc=col-c;
-        if(m[r][cc]===null){set(r,cc,i<stream.length?stream[i]:0,false);i++}}
-    }
-    up=!up;
-  }
-  // mask data modules
-  const masks=[
-    (r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,
-    (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,
-    (r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r+c)%2+(r*c)%3)%2===0];
-  for(let r=0;r<S;r++)for(let c=0;c<S;c++)if(isData[r][c]&&masks[mask](r,c))m[r][c]^=1;
-  // format bits
-  const fb=qrFormatBits(mask),bit=i2=>(fb>>i2)&1;
-  for(let k=0;k<=5;k++)m[k][8]=bit(k);
-  m[7][8]=bit(6);m[8][8]=bit(7);m[8][7]=bit(8);
-  for(let k=9;k<15;k++)m[8][14-k]=bit(k);
-  for(let k=0;k<8;k++)m[8][S-1-k]=bit(k);
-  for(let k=8;k<15;k++)m[S-15+k][8]=bit(k);
-  m[S-8][8]=1;
-  return m;
-}
-function qrPenalty(m){const S=m.length;let pen=0;
-  for(let r=0;r<S;r++)for(let c=0;c<S;c++){
-    if(c+4<S&&m[r][c]===m[r][c+1]&&m[r][c]===m[r][c+2]&&m[r][c]===m[r][c+3]&&m[r][c]===m[r][c+4])pen+=3;
-    if(r+4<S&&m[r][c]===m[r+1][c]&&m[r][c]===m[r+2][c]&&m[r][c]===m[r+3][c]&&m[r][c]===m[r+4][c])pen+=3;
-    if(c+1<S&&r+1<S&&m[r][c]===m[r][c+1]&&m[r][c]===m[r+1][c]&&m[r][c]===m[r+1][c+1])pen+=3;
-  }
-  return pen}
-function qrBest(text){let best=null,bp=1e9,bm=0;
-  for(let k=0;k<8;k++){const m=qrMatrix(text,k);if(!m)return null;const p=qrPenalty(m);
-    if(p<bp){bp=p;best=m;bm=k}}
-  return{m:best,mask:bm}}
-function qrSVG(text,mod=4,mm=32){
-  const q=qrBest(text);if(!q)return '';
-  const S=QR_SIZE,quiet=4,W=(S+quiet*2)*mod;
-  let rects=['<rect x="0" y="0" width="'+W+'" height="'+W+'" fill="#fff"/>'];
-  for(let r=0;r<S;r++)for(let c=0;c<S;c++)
-    if(q.m[r][c])rects.push('<rect x="'+((c+quiet)*mod)+'" y="'+((r+quiet)*mod)+'" width="'+mod+'" height="'+mod+'" fill="#000"/>');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+W+'" viewBox="0 0 '+W+' '+W+'" style="display:block;margin:0 auto;width:'+mm+'mm;height:'+mm+'mm">'+rects.join('')+'</svg>';
-}
-function pDriverDoc(o){
-  const its=o.items||[],fe=+o.fee||0,tot=+o.total||((+o.subtotal||0)+fe);
-  const no=String(o.no||o.id||'—'),dt=pDate(o.createdAt),lg=pLogo();
-  const rows=its.length?its.map(i=>'<div class="it"><div class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'</div><div class="m"><span>الكمية</span><b>'+Math.max(1,Math.floor(+i.q||1))+'</b></div></div>').join(''):'<div class="it c">لا توجد أصناف</div>';
-  const body='<div class="rc">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')
-  +'<h1>'+esc(pBrand())+'</h1><div class="sub">فاتورة طيار — توصيل</div><hr class="s">'
-  +'<div class="no">طلب رقم '+esc(no)+'</div>'
-  +'<span class="r"><b>التاريخ:</b> '+esc(dt.d)+'</span><span class="r"><b>الوقت:</b> '+esc(dt.t)+'</span><hr>'
-  +'<span class="r"><b>العميل:</b> '+esc(o.name||'—')+'</span>'
-  +'<span class="r"><b>الهاتف:</b> <span dir="ltr" style="font-size:15px;font-weight:800">'+esc(o.phone||'—')+'</span></span>'
-  +'<span class="r"><b>العنوان:</b> '+esc(o.address||(o.type==='d'?'—':'استلام من المطعم'))+'</span><hr class="s">'
-  +rows
-  +'<div class="t big" style="margin-top:2mm"><span>المطلوب تحصيله</span><span>'+tot+' ج.م</span></div>'
-  +'<div class="t"><span>الدفع</span><b>عند الاستلام</b></div>'
-  +(o.notes?'<hr><span class="r"><b>ملاحظات:</b> '+esc(o.notes)+'</span>':'')
-  +'<hr><div class="c" style="text-align:center;margin-top:3mm">'+pDriverScan(o,no)+'</div>'
-  +'<hr><div class="ft">فاتورة الطيار — تُسلّم مع الطلب<br>'+esc(pNow())+'</div></div>';
-  const fit='<script>addEventListener("load",function(){try{var r=document.querySelector(".rc").getBoundingClientRect(),mm=Math.ceil(r.height/3.7795)+4,s=document.createElement("style");s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}";document.head.appendChild(s)}catch(e){}})<\/script>';
-  return pDoc('فاتورة طيار '+no,body+fit,pRcCss());
-}
 function pKitchenDoc(o){
   const its=o.items||[],no=String(o.no||o.id||'—'),dt=pDate(o.createdAt),lg=pLogo();
-  const rows=its.length?its.map(i=>'<div class="it"><div class="m"><b>'+Math.max(1,Math.floor(+i.q||1))+' ×</b><span class="n" style="flex:1">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</span></div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'</div>').join(''):'<div class="it c">لا توجد أصناف</div>';
+  const rows=its.length?its.map(i=>'<div class="it kit"><div class="m"><span class="qty">'+Math.max(1,Math.floor(+i.q||1))+'</span><span class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</span></div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'</div>').join(''):'<div class="it c">لا توجد أصناف</div>';
   const body='<div class="rc">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')+'<h1>'+esc(pBrand())+'</h1><div class="sub">بون التجهيز — المطبخ</div><hr class="s">'
-  +'<div class="no" style="font-size:20px">طلب رقم '+esc(no)+'</div>'
-  +'<div class="c" style="text-align:center;font-weight:800;font-size:14px">'+(o.type==='d'?'🛵 دليفري':'🛍️ استلام من المطعم')+'</div>'
-  +'<span class="r"><b>الوقت:</b> '+esc(dt.t)+'</span><hr class="s">'
+  +'<div class="no" style="font-size:24px">طلب رقم '+esc(no)+'</div>'
+  +'<div class="kitmeta">'+(o.type==='d'?'دليفري':'استلام من المطعم')+' — '+esc(dt.t)+'</div><hr class="s">'
   +rows
-  +(o.notes?'<hr><span class="r" style="font-size:14px"><b>ملاحظات العميل:</b><br>'+esc(o.notes)+'</span>':'')
+  +(o.notes?'<div class="kitnote"><b>ملاحظات العميل:</b><br>'+esc(o.notes)+'</div>':'')
   +'<hr><div class="ft">بون داخلي للتجهيز — بدون أسعار<br>'+esc(pNow())+'</div></div>';
-  const fit='<script>addEventListener("load",function(){try{var r=document.querySelector(".rc").getBoundingClientRect(),mm=Math.ceil(r.height/3.7795)+4,s=document.createElement("style");s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}";document.head.appendChild(s)}catch(e){}})<\/script>';
-  return pDoc('بون تجهيز '+no,body+fit,pRcCss());
+  return pDoc('بون تجهيز '+no,body+pFitJs(),pRcCss());
 }
-function printDriver(o){pOpen(pDriverDoc(o),P_RW)}
+function printReceipt(o){pOpen(pCustomerDoc(o),P_RW)}
 function printKitchen(o){pOpen(pKitchenDoc(o),P_RW)}
-function printReceipt(o){pOpen(pReceiptDoc(o),P_RW)}
 function printA4(o){pOpen(pOrderDoc(o))}
 function printList(list){if(!list.length)return toast('مفيش طلبات في القائمة',true);pOpen(pListDoc(list))}
 
