@@ -512,6 +512,14 @@ async function go(tab){
   try{await VIEWS[tab]()}catch(e){console.error(e);$('#main').innerHTML=`<div class="card"><div class="card-b"><div class="banner bad">${esc(errText(e))}</div><button class="btn" onclick="location.reload()">إعادة تحميل</button></div></div>`}
   updBadges();window.scrollTo({top:0});
 }
+/* رجوع: زرار في الهيدر + زرار رجوع الأندرويد */
+(function(){const g=go;let pushed=false,popping=false;
+ go=function(t){const from=S.tab,r=g(t);if(t!=='dash'&&from==='dash'&&!popping){history.pushState({adm:1},'');pushed=true}return r};
+ const b=document.createElement('button');b.className='icon-btn';b.id='backBtn';b.type='button';b.title='رجوع';b.setAttribute('aria-label','رجوع');b.textContent='→';
+ const bu=document.getElementById('burger');if(bu&&bu.parentNode)bu.parentNode.insertBefore(b,bu.nextSibling);
+ b.onclick=function(){if(S.tab!=='dash'){if(pushed)history.back();else go('dash')}else location.href='/'};
+ addEventListener('popstate',function(){if(S.tab!=='dash'){popping=true;pushed=false;go('dash');popping=false}});
+})();
 $('#refreshBtn').onclick=async()=>{S.orders=null;S.users=null;S.admins=null;S.logs=null;S.cats=null;S.items=null;S.cfg=null;S.ui=null;S.wallets=null;toast('بنحدّث البيانات');go(S.tab)};
 window.addEventListener('online',()=>{const e=$('#netState');e.textContent='● متصل';e.classList.remove('off')});
 window.addEventListener('offline',()=>{const e=$('#netState');e.textContent='● مفيش نت';e.classList.add('off')});
