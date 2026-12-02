@@ -506,7 +506,7 @@ const NAV=[
  {cap:'الرئيسية',items:[{id:'dash',ic:'📊',t:'لوحة التحكم'}]},
  {cap:'العمليات',items:[{id:'orders',ic:'🧾',t:'الطلبات',badge:'new'},{id:'menu',ic:'🍽️',t:'المنيو والأصناف'},{id:'cats',ic:'🗂️',t:'الأقسام'}]},
  {cap:'العملاء',items:[{id:'users',ic:'👥',t:'العملاء'},{id:'wallet',ic:'💰',t:'النقاط والمحافظ'}]},
- {cap:'المحتوى',items:[{id:'offers',ic:'🎁',t:'العروض والبوب-أب'},{id:'media',ic:'🖼️',t:'صور الموقع'},{id:'texts',ic:'✍️',t:'النصوص'}]},
+ {cap:'المحتوى',items:[{id:'offers',ic:'🎁',t:'العروض والبوب-أب'},{id:'ratings',ic:'⭐',t:'التقييمات'},{id:'notifs',ic:'🔔',t:'الإشعارات'},{id:'media',ic:'🖼️',t:'صور الموقع'},{id:'texts',ic:'✍️',t:'النصوص'}]},
  {cap:'التشغيل',items:[{id:'support',ic:'💬',t:'الدعم والشات',badge:'sup'},{id:'pay',ic:'💳',t:'طرق الدفع'},{id:'addr',ic:'📍',t:'العناوين والفروع'}]},
  {cap:'الإعدادات',items:[{id:'settings',ic:'⚙️',t:'الموقع والتواصل'},{id:'roles',ic:'🛡️',t:'الموظفين والصلاحيات'},{id:'logs',ic:'📜',t:'سجل النشاطات'}]}
 ];
@@ -525,7 +525,7 @@ const closeSide=()=>{if(!$('#side').classList.contains('open'))return;$('#side')
 $('#burger').onclick=openSide;$('#scrim').onclick=closeSide;
 
 /* ---------- التوجيه ---------- */
-const TITLES={dash:['لوحة التحكم','نظرة عامة'],orders:['العمليات','الطلبات'],menu:['العمليات','المنيو والأصناف'],cats:['العمليات','الأقسام'],users:['العملاء','العملاء'],wallet:['العملاء','النقاط والمحافظ'],settings:['الإعدادات','الموقع والتواصل'],offers:['المحتوى','العروض والبوب-أب'],media:['المحتوى','صور الموقع'],texts:['المحتوى','النصوص'],support:['التشغيل','الدعم والشات'],pay:['التشغيل','طرق الدفع'],addr:['التشغيل','العناوين والفروع'],roles:['الإعدادات','الموظفين والصلاحيات'],logs:['الإعدادات','سجل النشاطات']};
+const TITLES={dash:['لوحة التحكم','نظرة عامة'],orders:['العمليات','الطلبات'],menu:['العمليات','المنيو والأصناف'],cats:['العمليات','الأقسام'],users:['العملاء','العملاء'],wallet:['العملاء','النقاط والمحافظ'],settings:['الإعدادات','الموقع والتواصل'],offers:['المحتوى','العروض والبوب-أب'],ratings:['المحتوى','التقييمات'],notifs:['المحتوى','الإشعارات'],media:['المحتوى','صور الموقع'],texts:['المحتوى','النصوص'],support:['التشغيل','الدعم والشات'],pay:['التشغيل','طرق الدفع'],addr:['التشغيل','العناوين والفروع'],roles:['الإعدادات','الموظفين والصلاحيات'],logs:['الإعدادات','سجل النشاطات']};
 const VIEWS={};
 async function go(tab){
   if(!VIEWS[tab])return;S.tab=tab;closeDrawer();
@@ -686,7 +686,7 @@ function openOrder(id){
   </div>`);
   const setStatus=async v=>{
     const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;logAct('تغيير حالة الطلب #'+(o.no||o.id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
-    if(ok!==null){openOrder(o.id);if(S.tab!=='orders')go(S.tab)}
+    if(ok!==null){openOrder(o.id);if(S.tab!=='orders')go(S.tab);try{aknOrderNtf(o,v)}catch(e){console.warn(e)}}
   };
   c.querySelector('[data-x="close"]').onclick=closeDrawer;
   c.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setStatus(b.dataset.set));
@@ -1263,7 +1263,8 @@ function pKitchenDoc(o){
   const rows=its.length?its.map(i=>'<div class="it kit"><div class="m"><span class="qty">'+Math.max(1,Math.floor(+i.q||1))+'</span><span class="n">'+esc(i.n||'—')+(i.v?' — '+esc(i.v):'')+'</span></div>'+(i.x?'<div class="x">'+esc(i.x)+'</div>':'')+'</div>').join(''):'<div class="it c">لا توجد أصناف</div>';
   const body='<div class="rc">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')+'<h1>'+esc(pBrand())+'</h1><div class="sub">بون التجهيز — المطبخ</div><hr class="s">'
   +'<div class="no" style="font-size:24px">طلب رقم '+esc(no)+'</div>'
-  +'<div class="kitmeta">'+(o.type==='d'?'دليفري':'استلام من المطعم')+' — '+esc(dt.t)+'</div><hr class="s">'
+  +'<div class="kitmeta">'+(o.type==='d'?'دليفري':'استلام من المطعم')+' — '+esc(dt.t)+'</div>'
+  +'<div class="kitcust" style="border:1.5px dashed #999;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px;line-height:1.7;text-align:right">'+'<b>العميل:</b> '+esc(o.name||'—')+'<br><b>الهاتف:</b> <span dir="ltr">'+esc(o.phone||'—')+'</span>'+(o.type==='d'&&o.address?'<br><b>العنوان:</b> '+esc(o.address):'')+'</div>'+'<hr class="s">'
   +rows
   +(o.notes?'<div class="kitnote"><b>ملاحظات العميل:</b><br>'+esc(o.notes)+'</div>':'')
   +'<hr><div class="ft">بون داخلي للتجهيز — بدون أسعار<br>'+esc(pNow())+' · '+esc(BUILD)+'</div></div>';
@@ -1329,6 +1330,7 @@ VIEWS.offers=async function(){
     <label class="field"><span>النص</span><textarea id="ppText" rows="3" maxlength="220" placeholder="خصم 20% على كل المشويات">${esc(pop.text||'')}</textarea></label>
     <label class="field"><span>اللينك (اختياري)</span><input id="ppLink" dir="ltr" value="${esc(pop.link||'')}" placeholder="https://..."></label>
     <label class="field"><span>ينتهي في</span><input id="ppEnd" type="date" value="${end}"><em class="hint">بعد التاريخ ده البوب-أب بيقف لوحده</em></label>
+    <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px;cursor:pointer"><input type="checkbox" id="ppBcast"> 📢 ابعت إشعار بالعرض لكل العملاء بعد الحفظ</label>
     <button class="btn gold block" id="ppSave">💾 حفظ البوب-أب</button>
   </div></section>
   <section class="card sect"><div class="card-h"><h3>🏷️ كوبونات الخصم</h3></div>
@@ -1341,9 +1343,10 @@ VIEWS.offers=async function(){
     const v={title:$('#ppTitle').value.trim(),text:$('#ppText').value.trim(),link:$('#ppLink').value.trim(),on:$('#ppOn').checked};
     const d=$('#ppEnd').value;
     if(v.link&&!/^https?:\/\//i.test(v.link))return toast('اللينك لازم يبدأ بـ https://',true);
-    await guard(async()=>{
+    const okPp=await guard(async()=>{
       await setSite('popup',{...v,endsAt:d?new Date(d+'T23:59:59'):null});
       logAct('حفظ البوب-أب الترويجي')},'تم حفظ البوب-أب — هيظهر مع تحديث الموقع');
+    if(okPp!==null){try{const cb=$('#ppBcast');if(cb&&cb.checked){const pp=await getSite('popup');await aknSendNtf({title:v.title||'عرض جديد 🎁',body:v.text||'',img:(pp&&pp.img)||'',linkType:'offer',targets:['all'],kind:'offer'})}}catch(e){console.warn(e)}}
   };
 };
 
@@ -1505,7 +1508,7 @@ async function openThread(id){
       const u={lastMsg:t.slice(0,80),lastBy:'admin',updatedAt:fs.serverTimestamp(),unreadUser:true,unreadAdmin:false,aiPaused:true};
       if(c.status==='open'||c.status==='review'||!c.status)u.status='replied';
       await fs.updateDoc(fs.doc(db,'supportChats',id),u);
-      c.status=u.status||c.status;c.lastMsg=t.slice(0,80);
+      c.status=u.status||c.status;c.lastMsg=t.slice(0,80);try{aknSupportNtf(c)}catch(e){console.warn(e)}
       logAct('رد على محادثة دعم')},null);
   };
   $('#thTx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();$('#thSend').click()}};
@@ -1596,6 +1599,197 @@ setTimeout(showLoginFallback,8000);
     au.onAuthStateChanged(auth,u=>{authDone=true;onUser(u).catch(e=>{console.error(e);showLogin(errText(e))})});
   }catch(e){console.error(e);authDone=true;showLogin('تعذر تحميل خدمة Firebase. اتأكد من الإنترنت وحدّث الصفحة.')}
 })();
+
+/* ============================ الإشعارات والتقييمات (إضافة) ============================ */
+async function aknSendNtf(o){try{const {fs,db}=await loadFB();
+ await fs.addDoc(fs.collection(db,'notifications'),{
+  title:String(o.title||''),body:String(o.body||''),img:String(o.img||''),
+  linkType:String(o.linkType||'none'),linkId:String(o.linkId||''),
+  targets:o.targets&&o.targets.length?o.targets:['all'],
+  sendAt:o.sendAt||fs.serverTimestamp(),createdAt:fs.serverTimestamp(),
+  readBy:[],createdBy:(S.user&&S.user.email)||'',kind:String(o.kind||'admin')});
+ return true}catch(e){console.warn('ntf-send',e);toast('الإشعار مااتبعتش: '+errText(e),true);return false}}
+
+function aknOrderNtf(o,v){if(!o||!o.uid)return;const no=String(o.no||o.id);
+ const M={prep:['طلبك اتأكد ✅','طلب #'+no+' دخل التجهيز وبنحضّره دلوقتي'],
+  ready:o.type==='d'?['طلبك خرج مع الكابتن 🛵','طلب #'+no+' في الطريق ليك، جهّز مكانك']:['طلبك جاهز 🎉','طلب #'+no+' جاهز، تفضل استلمه من المطعم'],
+  done:['طلبك اتسلّم ✓','يارب يكون عجبك! قيّم طلبك #'+no+' من صفحة طلباتك وقولنا رأيك'],
+  cancel:['طلبك اتلغى','للأسف طلب #'+no+' اتلغى. لو عندك استفسار كلمنا من الدعم']};
+ const m=M[v];if(!m)return;
+ aknSendNtf({title:m[0],body:m[1],linkType:'order',linkId:no,targets:[o.uid],kind:'order'})}
+function aknSupportNtf(c){const uid=c&&(c.uid||(c.data&&c.data().uid));if(!uid)return;
+ aknSendNtf({title:'رد على استفسارك 💬',body:'الإدارة ردت على رسالتك في الدعم، افتح المحادثة وشوف الرد',linkType:'support',targets:[uid],kind:'support'})}
+function aknRatingReplyNtf(r){if(!r||!r.uid)return;
+ aknSendNtf({title:'الإدارة ردت على تقييمك ⭐',body:'شوف ردنا على تقييمك لـ "'+(r.itemName||'')+'"',linkType:'product',linkId:r.itemName||'',targets:[r.uid],kind:'rating-reply'})}
+
+/* ============================ صفحة التقييمات ============================ */
+VIEWS.ratings=async function(){
+ const {fs,db}=await loadFB();
+ const snap=await fs.getDocs(fs.collection(db,'ratings'));
+ let R=snap.docs.map(d=>({id:d.id,...d.data()}));
+ const shown=R.filter(r=>r.status==='shown');
+ const avg=shown.length?shown.reduce((a,r)=>a+(+r.stars||0),0)/shown.length:0;
+ const pos=shown.filter(r=>+r.stars>=4).length,neg=shown.filter(r=>+r.stars<=2).length;
+ const pend=R.filter(r=>r.status==='pending').length,repd=R.filter(r=>(r.reports||[]).length).length;
+ const f=S.rateF||'all',st=S.rateS||'new';
+ let list=R.slice();
+ if(f==='pending')list=list.filter(r=>r.status==='pending');
+ if(f==='shown')list=list.filter(r=>r.status==='shown');
+ if(f==='hidden')list=list.filter(r=>r.status==='hidden');
+ if(f==='neg')list=list.filter(r=>+r.stars<=2);
+ if(f==='rep')list=list.filter(r=>(r.reports||[]).length);
+ if(st==='new')list.sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
+ if(st==='stars-h')list.sort((a,b)=>(+b.stars||0)-(+a.stars||0));
+ if(st==='stars-l')list.sort((a,b)=>(+a.stars||0)-(+b.stars||0));
+ const stName={pending:'تحت المراجعة',shown:'منشور',hidden:'مخفي'};
+ const stCol={pending:'#b8860b',shown:'#1a8f3c',hidden:'#999'};
+ const stars=n=>{let h='';for(let k=1;k<=5;k++)h+='<span style="color:'+(k<=+n?'#c9a227':'#ddd')+'">★</span>';return h};
+ $('#main').innerHTML=`
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+  <div class="chip" style="cursor:default">⭐ متوسط المطعم: <b>${avg?avg.toFixed(1):'—'}</b> (${shown.length})</div>
+  <div class="chip" style="cursor:default">👍 إيجابي: ${pos}</div>
+  <div class="chip" style="cursor:default">👎 سلبي: ${neg}</div>
+  <div class="chip" style="cursor:default">⏳ مراجعة: ${pend}</div>
+  <div class="chip" style="cursor:default">🚩 بلاغات: ${repd}</div></div>
+ <div class="row" style="margin-bottom:12px;gap:8px;flex-wrap:wrap">
+  <select id="rfF" style="padding:8px;border-radius:10px;border:1px solid var(--line)">
+   <option value="all">كل التقييمات (${R.length})</option><option value="pending">تحت المراجعة (${pend})</option>
+   <option value="shown">المنشورة</option><option value="hidden">المخفية</option>
+   <option value="neg">السلبية (نجمتين أو أقل)</option><option value="rep">عليها بلاغات</option></select>
+  <select id="rfS" style="padding:8px;border-radius:10px;border:1px solid var(--line)">
+   <option value="new">الأحدث أولًا</option><option value="stars-h">الأعلى نجوم</option><option value="stars-l">الأقل نجوم</option></select></div>
+ <section class="card"><div class="list">${list.length?list.map(r=>`<div class="lrow" style="display:block">
+   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>${esc(r.itemName||'—')}</b>${r.itemVariant?`<small style="color:var(--mu)">(${esc(r.itemVariant)})</small>`:''}
+    <span>${stars(r.stars)}</span>
+    <span class="n-badge" style="position:static;background:${stCol[r.status]||'#999'}">${stName[r.status]||r.status||'—'}</span>
+    ${(r.reports||[]).length?`<span class="n-badge" style="position:static;background:#e32636">🚩 ${r.reports.length}</span>`:''}
+    <small style="color:var(--mu);margin-inline-start:auto">${fd(r.createdAt)}</small></div>
+   <div style="font-size:13px;color:var(--mu);margin-top:4px">${esc(r.userName||'عميل')} · طلب #${esc(r.orderNo||'')}</div>
+   ${r.comment?`<div style="margin-top:6px;font-size:14px;white-space:pre-wrap">${esc(r.comment)}</div>`:''}
+   ${(r.photos||[]).length?`<div style="display:flex;gap:6px;margin-top:6px">${r.photos.map(p=>`<img src="${p}" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`:''}
+   ${r.adminReply?`<div style="margin-top:6px;padding:8px;border-radius:8px;background:#c9a22718;font-size:13px"><b>ردك:</b> ${esc(r.adminReply)}</div>`:''}
+   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+    ${r.status!=='shown'?`<button class="btn sm gold2" data-act="show" data-id="${r.id}">✓ اعتماد ونشر</button>`:`<button class="btn sm" data-act="hide" data-id="${r.id}">إخفاء</button>`}
+    <button class="btn sm" data-act="reply" data-id="${r.id}">رد رسمي</button>
+    <button class="btn sm danger" data-act="del" data-id="${r.id}">حذف</button></div>
+  </div>`).join(''):'<div class="empty">مفيش تقييمات هنا</div>'}</div></section>`;
+ $('#rfF').value=f;$('#rfS').value=st;
+ $('#rfF').onchange=e=>{S.rateF=e.target.value;go('ratings')};
+ $('#rfS').onchange=e=>{S.rateS=e.target.value;go('ratings')};
+ $$('#main [data-act]').forEach(b=>b.onclick=async()=>{
+  const r=R.find(x=>x.id===b.dataset.id);if(!r)return;const a=b.dataset.act;
+  if(a==='show'||a==='hide'){const ns=a==='show'?'shown':'hidden';
+   const ok=await guard(async()=>{await fs.updateDoc(fs.doc(db,'ratings',r.id),{status:ns,moderatedAt:fs.serverTimestamp(),moderatedBy:(S.user&&S.user.email)||''});logAct((a==='show'?'اعتماد':'إخفاء')+' تقييم '+(r.itemName||''))},a==='show'?'التقييم اتنشر':'التقييم اتخفى');
+   if(ok!==null)go('ratings');return}
+  if(a==='reply'){const t=await askText('رد رسمي على التقييم','اكتب رد المطعم (هيظهر للعميل وتحت التقييم)',r.adminReply||'');
+   if(t===null||t===undefined)return;
+   const ok=await guard(async()=>{await fs.updateDoc(fs.doc(db,'ratings',r.id),{adminReply:t.trim(),adminReplyAt:fs.serverTimestamp()});logAct('رد على تقييم '+(r.itemName||''))},'تم حفظ الرد');
+   if(ok!==null){aknRatingReplyNtf(r);go('ratings')}return}
+  if(a==='del'){if(!await ask('حذف التقييم','التقييم هيتحذف نهائيًا. متأكد؟','حذف نهائي',true))return;
+   const ok=await guard(async()=>{await fs.deleteDoc(fs.doc(db,'ratings',r.id));logAct('حذف تقييم '+(r.itemName||''))},'اتحذف');
+   if(ok!==null)go('ratings')}});
+};
+
+/* ============================ صفحة الإشعارات ============================ */
+VIEWS.notifs=async function(){
+ const {fs,db}=await loadFB();
+ const [ns,users]=await Promise.all([
+  fs.getDocs(fs.query(fs.collection(db,'notifications'),fs.orderBy('createdAt','desc'),fs.limit(100))),
+  loadUsers()]);
+ const N=ns.docs.map(d=>({id:d.id,...d.data()}));
+ const kindName={order:'حالة طلب',support:'دعم','rating-reply':'رد على تقييم',offer:'عرض',admin:'يدوي'};
+ $('#main').innerHTML=`
+ <div class="banner info">الإشعارات بتظهر جوه الموقع عند الجرس 🔔. المجدول منها بيوصل أول ما العميل يفتح الموقع بعد معاده (مفيش سيرفر على الخطة المجانية).</div>
+ <section class="card sect"><div class="card-h"><h3>📢 ابعت إشعار</h3></div>
+ <div class="card-b" style="display:flex;flex-direction:column;gap:8px">
+  <input id="nfTitle" placeholder="عنوان الإشعار *" style="padding:10px;border-radius:10px;border:1px solid var(--line)">
+  <textarea id="nfBody" rows="2" placeholder="نص الإشعار (اختياري)" style="padding:10px;border-radius:10px;border:1px solid var(--line)"></textarea>
+  <div class="row" style="gap:8px;flex-wrap:wrap">
+   <select id="nfAud" style="padding:8px;border-radius:10px;border:1px solid var(--line)">
+    <option value="all">كل العملاء</option><option value="user">عميل محدد</option><option value="recent">اللي طلبوا آخر ٣٠ يوم</option></select>
+   <select id="nfUser" hidden style="padding:8px;border-radius:10px;border:1px solid var(--line);max-width:100%">
+    <option value="">اختار العميل…</option>${users.map(u=>`<option value="${u.id}">${esc(u.name||'بدون اسم')} — ${esc(u.phone||'')}</option>`).join('')}</select>
+   <input id="nfWhen" type="datetime-local" title="معاد الإرسال (اختياري)" style="padding:8px;border-radius:10px;border:1px solid var(--line)"></div>
+  <div class="row" style="gap:8px;align-items:center">
+   <label class="btn sm" style="cursor:pointer">🖼️ صورة (اختياري)<input id="nfImg" type="file" accept="image/*" hidden></label>
+   <img id="nfPrev" style="width:44px;height:44px;border-radius:8px;object-fit:cover" hidden></div>
+  <button class="btn gold block" id="nfSend">إرسال الإشعار</button>
+ </div></section>
+ <section class="card"><div class="card-h"><h3>📜 سجل الإشعارات</h3><small>${N.length}</small></div>
+ <div class="list">${N.length?N.map(n=>{const sch=n.sendAt&&ms(n.sendAt)>Date.now();const tg=(n.targets||[]);
+  return `<div class="lrow" style="display:block">
+   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <b>${esc(n.title||'—')}</b>
+    <span class="n-badge" style="position:static;background:${sch?'#b8860b':'#1a8f3c'}">${sch?'⏰ مجدول':'اتبعت'}</span>
+    <span class="n-badge" style="position:static;background:#555">${kindName[n.kind]||'يدوي'}</span>
+    <small style="color:var(--mu);margin-inline-start:auto">${fd(n.sendAt||n.createdAt)}</small></div>
+   ${n.body?`<div style="font-size:13px;margin-top:4px;color:var(--mu)">${esc(n.body)}</div>`:''}
+   <div style="font-size:12px;margin-top:6px;color:var(--mu)">الجمهور: ${tg.indexOf('all')>=0?'كل العملاء':tg.length+' عميل'} · قرأه: ${(n.readBy||[]).length}${n.createdBy?' · بواسطة: '+esc(n.createdBy):''}</div>
+   <div style="margin-top:6px"><button class="btn sm danger" data-del="${n.id}">حذف</button></div></div>`}).join(''):'<div class="empty">مفيش إشعارات لسه</div>'}</div></section>`;
+ let imgData='';
+ $('#nfAud').onchange=e=>{$('#nfUser').hidden=e.target.value!=='user'};
+ $('#nfImg').onchange=async e=>{const f=e.target.files[0];if(!f){imgData='';$('#nfPrev').hidden=true;return}
+  imgData=await packImg(f,90000,600);const p=$('#nfPrev');p.src=imgData;p.hidden=false};
+ $('#nfSend').onclick=async()=>{
+  const title=$('#nfTitle').value.trim(),body=$('#nfBody').value.trim();
+  if(!title)return toast('اكتب عنوان الإشعار',true);
+  const aud=$('#nfAud').value;let targets=['all'];
+  if(aud==='user'){const u=$('#nfUser').value;if(!u)return toast('اختار العميل',true);targets=[u]}
+  if(aud==='recent'){try{const since=new Date(Date.now()-30*864e5);
+   const os=await fs.getDocs(fs.query(fs.collection(db,'orders'),fs.where('createdAt','>=',fs.Timestamp.fromDate(since))));
+   const set2=new Set();os.docs.forEach(d=>{const u=d.data().uid;u&&set2.add(u)});targets=[...set2];
+   if(!targets.length)return toast('مفيش عملاء طلبوا في الفترة دي',true)}catch(e){return toast('مشكلة في تحديد العملاء',true)}}
+  const w=$('#nfWhen').value;let sendAt=null;
+  if(w){const d=new Date(w);if(d.getTime()<Date.now()-60000)return toast('المعاد لازم يكون في المستقبل',true);sendAt=fs.Timestamp.fromDate(d)}
+  const ok=await aknSendNtf({title,body,img:imgData,targets,sendAt,kind:'admin'});
+  if(ok){logAct('إرسال إشعار: '+title);toast('الإشعار اتسجل ✓');go('notifs')}};
+ $$('#main [data-del]').forEach(b=>b.onclick=async()=>{
+  if(!await ask('حذف الإشعار','هيتشال من سجل الإشعارات ومن عند العملاء. متأكد؟','حذف',true))return;
+  const ok=await guard(async()=>{await fs.deleteDoc(fs.doc(db,'notifications',b.dataset.del));logAct('حذف إشعار')},'اتحذف');
+  if(ok!==null)go('notifs')});
+};
+
+/* ---------- وضع العرض للقطات الشاشة (#demo=ratings|notifs|kitchen) — لا يعمل بدون الهاش ---------- */
+if(location.hash.indexOf('demo')>=0){(function(){
+ const _T=n=>({toMillis:()=>n,toDate:()=>new Date(n)});
+ const _snap=list=>({docs:list.map(d=>({id:d.id,data:()=>d}))});
+ const _svg=(c,t)=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="8" fill="'+c+'"/><text x="32" y="40" font-size="26" text-anchor="middle">'+t+'</text></svg>');
+ const now=Date.now();
+ const DEMO_R=[
+  {id:'R_a_1',orderId:'a',orderNo:'1038',uid:'u1',userName:'محمد أحمد',itemName:'سندوتش كبدة اسكندراني',itemVariant:'',stars:5,comment:'الكبدة طازة والتتبيلة تحفة، هطلب تاني أكيد',photos:[_svg('#c9a227','🍖')],status:'shown',createdAt:_T(now-2*36e5),reports:[],adminReply:'متشكرين يا محمد، دايمًا في خدمتك ❤️'},
+  {id:'R_b_1',orderId:'b',orderNo:'1040',uid:'u2',userName:'سارة علي',itemName:'طاجن كبدة بالطماطم',itemVariant:'',stars:4,comment:'حلو جدًا بس العيش وصل سخن شوية',photos:[],status:'pending',createdAt:_T(now-5*36e5),reports:[]},
+  {id:'R_c_1',orderId:'c',orderNo:'1035',uid:'u3',userName:'كريم سيد',itemName:'سندوتش كفتة حاتي',itemVariant:'',stars:2,comment:'الطلب اتأخر ساعة عن المعاد',photos:[],status:'hidden',createdAt:_T(now-864e5),reports:['u9','u10']},
+  {id:'R_d_1',orderId:'d',orderNo:'1041',uid:'u4',userName:'منى حسن',itemName:'سندوتش كفتة حاتي',itemVariant:'',stars:5,comment:'أحلى كفتة في المنطقة',photos:[],status:'shown',createdAt:_T(now-60000),reports:[]}];
+ const DEMO_N=[
+  {id:'n1',title:'عرض جديد: خصم 20%',body:'على كل الطواجن النهاردة بس',targets:['all'],sendAt:_T(now-36e5),createdAt:_T(now-36e5),readBy:['u1','u2','u3'],createdBy:'bb3065339@gmail.com',kind:'offer',linkType:'offer'},
+  {id:'n2',title:'طلبك بقى جاهز 🎉',body:'طلب #1042 جاهز وعلى الطريق ليك',targets:['u1'],sendAt:_T(now-72e5),createdAt:_T(now-72e5),readBy:['u1'],createdBy:'bb3065339@gmail.com',kind:'order',linkType:'order',linkId:'1042'},
+  {id:'n3',title:'رد على استفسارك 💬',body:'الإدارة ردت على رسالتك في الدعم',targets:['u2'],sendAt:_T(now-9e5),createdAt:_T(now-9e5),readBy:[],createdBy:'bb3065339@gmail.com',kind:'support',linkType:'support'},
+  {id:'n4',title:'تذكير: عرض نهاية الأسبوع',body:'خصم 15% من الجمعة للحد',targets:['all'],sendAt:_T(now+2*864e5),createdAt:_T(now-60000),readBy:[],createdBy:'bb3065339@gmail.com',kind:'admin'}];
+ const DEMO_U=[
+  {id:'u1',name:'محمد أحمد',phone:'01012345678',createdAt:_T(now-30*864e5)},
+  {id:'u2',name:'سارة علي',phone:'01123456789',createdAt:_T(now-20*864e5)},
+  {id:'u3',name:'كريم سيد',phone:'01234567890',createdAt:_T(now-10*864e5)}];
+ const mockFs={
+  collection:(db,...p)=>({path:p.join('/')}),doc:(db,...p)=>({path:p.join('/')}),
+  query:(c,...x)=>c,where:(...a)=>a,orderBy:(...a)=>a,limit:n=>n,
+  serverTimestamp:()=>_T(now),Timestamp:{fromDate:d=>({toMillis:()=>d.getTime(),toDate:()=>d})},
+  getDocs:async c=>{const P=c.path;
+   if(P==='ratings')return _snap(DEMO_R);if(P==='notifications')return _snap(DEMO_N);
+   if(P==='users')return _snap(DEMO_U);return _snap([])},
+  getDoc:async d=>({exists:()=>false,data:()=>({})}),
+  addDoc:async()=>({id:'demo'}),setDoc:async()=>{},updateDoc:async()=>{},deleteDoc:async()=>{},arrayUnion:x=>x};
+ loadFB=async()=>({fs:mockFs,db:{},au:{},auth:{}});
+ {const st=document.createElement('style');st.textContent='#login,#boot{display:none!important}#app[hidden]{display:block!important}';document.head.appendChild(st)}
+ const w=(location.hash.split('demo=')[1]||'ratings').split('&')[0]||'ratings';
+ const vis=()=>{try{$('#boot').hidden=true;$('#login').hidden=true;$('#app').hidden=false}catch(e){}};
+ if(w==='kitchen'){try{const o={id:'demo1',no:'1042',type:'d',name:'محمد أحمد',phone:'01012345678',address:'15 شارع النصر، مدينة نصر، القاهرة',createdAt:_T(now),notes:'من غير بصل، والعيش يكون بلدي',items:[{n:'سندوتش كبدة اسكندراني',v:'',q:2},{n:'طاجن كبدة بالطماطم',v:'',q:1},{n:'سندوتش كفتة حاتي',v:'',q:1}]};
+  document.open();document.write(pKitchenDoc(o));document.close()}catch(e){document.body.innerHTML='<pre>kitchen demo error: '+esc(String(e))+'</pre>'}return}
+ S.user={uid:'demo-admin',email:'bb3065339@gmail.com',role:'manager'};S.orders=[];S.chats=[];
+ const run=()=>{vis();go(w==='notifs'?'notifs':'ratings')};
+ setTimeout(run,600);setTimeout(vis,1500);setTimeout(vis,3000);
+})();}
+
 </script>
 </body>
 </html>
