@@ -138,7 +138,7 @@ body.ak-go .bn{animation:akRise .6s .5s cubic-bezier(.2,.8,.2,1) both}
 
 }
 </style>
-</head>
+<style id="ak-fix">#account .ak-section-title{color:#241a16!important}#account .ak-card h3,#account .ak-card b,#account .ak-card.ak-points b{color:#241a16!important}#account .ak-card p{color:#6f6258}</style></head>
 <body>
 <div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
 <div class="gsp" id="gSplash"><img class="glogo" alt="" ><i id="gSpin"></i><div id="gSplTx">لحظة واحدة…</div><button class="gbtn" id="gRetry" type="button" hidden>إعادة المحاولة</button></div>
@@ -452,6 +452,7 @@ const SOURCES=[
  ['app','auth','firestore','functions'].map(n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`),
  ['app','auth','firestore','functions'].map(n=>`https://cdn.jsdelivr.net/npm/firebase@${V}/${n}/+esm`)
 ];
+window.akLoadFB=loadFB;
 const SET_KEYS=['phone','fee','phones','pw','fb','ig','tt','addr','map','note'];
 const DEF=JSON.parse(JSON.stringify(D));            // المنيو والإعدادات الافتراضية المدمجة في الملف
 const AK=window.AK={user:null,profile:null,isAdmin:false,isMain:false,seeded:false,creating:false};
@@ -1994,5 +1995,102 @@ window.__akPromo=showPromo;window.__akPromoClose=closePromo;
 <script>(function(){try{var b=document.body,go=function(){if(b.classList.contains('ak-go'))return;b.classList.add('ak-go');setTimeout(function(){b.classList.remove('ak-go')},1800)};
 if(!b.classList.contains('ak-gated'))go();else{var o=new MutationObserver(function(){if(!b.classList.contains('ak-gated')){o.disconnect();go()}});o.observe(b,{attributes:true,attributeFilter:['class']})}
 var c=document.getElementById('cnt');if(c&&window.MutationObserver){new MutationObserver(function(){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}).observe(c,{childList:true,characterData:true,subtree:true})}}catch(e){}})()</script>
+<style id="ak-feat">
+#akOpen.open{background:linear-gradient(90deg,#14803c,#1fa24f)!important;color:#fff!important}
+#akOpen.shut{background:linear-gradient(90deg,#9e1b22,#d12b33)!important;color:#fff!important}
+#drBell{display:none!important}
+#akBell{position:relative}
+#akBell i{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#ff3b3b;border:2px solid #140d0b}
+#akBell i[hidden]{display:none}
+#akNotif .box,#akRate .box{background:#fff;color:#2a211c;border:1px solid #e6dccf}
+#akNotif h2,#akRate h2{color:#8a1519;margin:0 0 10px}
+.akn-i{display:grid;gap:4px;padding:11px 12px;margin:8px 0;border:1px solid #efe4d2;border-radius:14px;background:#fffaf2}
+.akn-i.new{border-color:#d4a63a;background:#fff3d6}
+.akn-i b{font-size:.98rem;color:#2a211c}
+.akn-i small{color:#7a6d63}
+.akn-i button{justify-self:start;background:#b3202a;color:#fff;border:0;border-radius:10px;padding:7px 14px;font-weight:800;cursor:pointer}
+.akn-e{text-align:center;color:#7a6d63;padding:26px 8px}
+.akn-acts{display:flex;gap:8px;margin-top:10px}
+.akn-acts button{flex:1;border-radius:12px;padding:11px;font-weight:800;cursor:pointer;border:1px solid #e6dccf;background:#fff;color:#2a211c}
+.akr-st{display:flex;justify-content:center;gap:6px;direction:ltr;margin:14px 0 6px}
+.akr-st button{background:none;border:0;font-size:2.4rem;line-height:1;color:#d9cfc2;cursor:pointer;padding:2px;transition:transform .15s,color .15s}
+.akr-st button.on{color:#e0a82e}
+.akr-lbl{text-align:center;min-height:1.4em;font-weight:800;color:#8a1519;margin-bottom:8px}
+#akRate textarea{width:100%;min-height:80px;resize:none;border:1px solid #e6dccf;border-radius:12px;padding:10px;background:#faf6ee;color:#2a211c;font:inherit}
+#akRate .err{min-height:1.2em}
+#akRate .btn{width:100%;margin-top:10px}
+#akRate .akr-later{background:none;border:0;color:#7a6d63;width:100%;margin-top:6px;padding:8px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.akr-st button.on{animation:akStar .35s}@keyframes akStar{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}}
+</style>
+<div class="sheet" id="akNotif" role="dialog" aria-label="الإشعارات"><div class="box"><button class="x" onclick="closeS('akNotif')" aria-label="إغلاق">✕</button><h2>🔔 الإشعارات</h2><div id="akNL"></div><div class="akn-acts"><button type="button" id="akNClear">مسح الكل</button><button type="button" id="akNSup">🎧 الدعم</button></div></div></div>
+<div class="sheet" id="akRate" role="dialog" aria-label="قيّم طلبك"><div class="box"><button class="x" onclick="closeS('akRate')" aria-label="إغلاق">✕</button><h2 id="akRT">قيّم طلبك</h2><div class="akr-st" id="akRS"><button type="button" data-v="1" aria-label="نجمة">★</button><button type="button" data-v="2" aria-label="نجمتين">★</button><button type="button" data-v="3" aria-label="3 نجوم">★</button><button type="button" data-v="4" aria-label="4 نجوم">★</button><button type="button" data-v="5" aria-label="5 نجوم">★</button></div><div class="akr-lbl" id="akRL"></div><textarea id="akRC" maxlength="300" placeholder="تعليق (اختياري)"></textarea><div class="err" id="akRE"></div><button class="btn" id="akRB" type="button" disabled>ابعت التقييم</button><button class="akr-later" id="akRX" type="button">مش دلوقتي</button></div></div>
+<script id="ak-feat-js">
+(function(){try{
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var uid=null,unsub=null,S={},R={},N=[],inited=false,rateOrder=null,stars=0,sending=false;
+var LBL=['','وحش','مش حلو','كويس','حلو','ممتاز'];
+var kN=function(){return 'ak_n_'+uid},kS=function(){return 'ak_s_'+uid},kR=function(){return 'ak_r_'+uid};
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function say(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}
+function ago(ts){var d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000);if(m<1)return 'دلوقتي';if(m<60)return 'من '+m+' دقيقة';var h=Math.floor(m/60);if(h<24)return 'من '+h+' ساعة';return 'من '+Math.floor(h/24)+' يوم'}
+function text(o,st){var n='#'+esc(o.no||String(o.id).slice(0,6));
+ if(st==='prep')return 'طلبك '+n+' بيتحضّر دلوقتي 👨‍🍳';
+ if(st==='ready')return o.type==='d'?'طلبك '+n+' جاهز وهيخرج لك دلوقتي 🛵':'طلبك '+n+' جاهز للاستلام ✅';
+ if(st==='done')return 'طلبك '+n+' وصل. بالهنا والشفا 🍽️';
+ if(st==='cancel')return 'طلبك '+n+' اتلغى';
+ return null}
+function dot(){var u=N.filter(function(x){return !x.r}).length;var d=$('#akBell i');if(d)d.hidden=!u}
+function addN(o,st){var t=text(o,st);if(!t)return false;var id=o.id+':'+st;if(N.some(function(x){return x.id===id}))return false;
+ N.unshift({id:id,o:o.id,s:st,t:t,ts:Date.now(),r:0});N=N.slice(0,30);sv(kN(),N);return true}
+function render(){var b=$('#akNL');if(!b)return;
+ b.innerHTML=N.length?N.map(function(x,i){var can=x.s==='done'&&!R[x.o];
+  return '<div class="akn-i'+(x.r?'':' new')+'"><b>'+x.t.replace(/#([^ ]+)/,function(m,a){return '#'+a})+'</b><small>'+ago(x.ts)+'</small>'+(can?'<button type="button" data-o="'+esc(x.o)+'">قيّم الطلب ⭐</button>':'')+'</div>'}).join(''):'<div class="akn-e">مفيش إشعارات لسه 🔔<br><small>هنبلغك هنا أول ما حالة طلبك تتغيّر.</small></div>'}
+function process(list){
+ var changed=false,fresh=[],doneNew=null;
+ list.forEach(function(o){var st=String(o.status||'new').toLowerCase(),prev=S[o.id];
+  if(prev===undefined){S[o.id]=st;changed=true;
+   if(inited&&st!=='new'){if(addN(o,st))fresh.push(o)}
+   if(st==='done'&&!R[o.id]&&!R['p_'+o.id]){var c=o.createdAt&&o.createdAt.toMillis?o.createdAt.toMillis():0;if(inited||(c&&Date.now()-c<3*864e5))doneNew=o}}
+  else if(prev!==st){S[o.id]=st;changed=true;if(addN(o,st))fresh.push(o);if(st==='done'&&!R[o.id]&&!R['p_'+o.id])doneNew=o}});
+ if(changed)sv(kS(),S);
+ inited=true;dot();
+ if(fresh.length){var f=fresh[fresh.length-1];say('🔔 '+text(f,String(f.status||'').toLowerCase()).replace(/&#39;/g,"'"));}
+ if(doneNew)askRate(doneNew)}
+function busy(){if(document.body.classList.contains('ak-gated'))return true;return !!document.querySelector('.sheet.open')}
+function askRate(o,force){var tries=0;(function go(){if(!force&&busy()&&tries++<40)return setTimeout(go,4000);if(R[o.id])return;openRate(o)})()}
+function openRate(o){rateOrder=o;stars=0;setStars(0);$('#akRC').value='';$('#akRE').textContent='';$('#akRT').textContent='قيّم طلبك #'+(o.no||String(o.id).slice(0,6));$('#akRB').disabled=true;R['p_'+o.id]=1;sv(kR(),R);openS('akRate')}
+function setStars(n){stars=n;[].forEach.call(document.querySelectorAll('#akRS button'),function(b){b.classList.toggle('on',+b.dataset.v<=n)});$('#akRL').textContent=LBL[n]||'';$('#akRB').disabled=!n}
+function sub(){var f=window.akLoadFB;if(!f||!uid)return;
+ if(unsub){try{unsub()}catch(e){}unsub=null}
+ f().then(function(x){var q=x.fs.query(x.fs.collection(x.db,'orders'),x.fs.where('uid','==',uid));
+  unsub=x.fs.onSnapshot(q,function(s){process(s.docs.map(function(d){var v=d.data();v.id=d.id;return v}))},function(e){console.warn('ak-notif',e&&e.code)})}).catch(function(e){console.warn('ak-notif',e)})}
+function who(){var u=window.AK&&window.AK.user;return u&&u.uid||null}
+function tick(){var u=who();if(u===uid)return;
+ if(unsub){try{unsub()}catch(e){}unsub=null}
+ uid=u;S={};R={};N=[];inited=false;
+ if(uid){S=ld(kS(),{});R=ld(kR(),{});N=ld(kN(),[]);inited=Object.keys(S).length>0;sub()}
+ dot()}
+function install(){
+ var old=$('#drBell');if(!old||$('#akBell'))return;
+ var b=document.createElement('button');b.className='dr-bell';b.id='akBell';b.type='button';b.setAttribute('aria-label','الإشعارات');b.innerHTML='🔔<i hidden></i>';
+ old.parentNode.insertBefore(b,old);
+ b.onclick=function(){closeS('side');N.forEach(function(x){x.r=1});render();openS('akNotif');setTimeout(function(){sv(kN(),N);dot()},250)};
+ $('#akNL').addEventListener('click',function(e){var t=e.target.closest('button[data-o]');if(!t)return;var id=t.dataset.o;closeS('akNotif');
+  var o={id:id,no:''};N.forEach(function(x){if(x.o===id){var m=x.t.match(/#([^ ]+)/);if(m)o.no=m[1]}});setTimeout(function(){openRate(o)},250)});
+ $('#akNClear').onclick=function(){N=[];sv(kN(),N);render();dot()};
+ $('#akNSup').onclick=function(){closeS('akNotif');setTimeout(function(){if(typeof openSup==='function')openSup('u');else{var s=$('#drSup');if(s)s.click()}},200)};
+ $('#akRS').addEventListener('click',function(e){var t=e.target.closest('button[data-v]');if(t)setStars(+t.dataset.v)});
+ $('#akRX').onclick=function(){closeS('akRate')};
+ $('#akRB').onclick=function(){if(sending||!stars||!rateOrder||!uid)return;sending=true;$('#akRB').disabled=true;$('#akRE').textContent='';
+  var o=rateOrder,u=window.AK&&window.AK.user,p=(window.AK&&window.AK.profile)||{};
+  window.akLoadFB().then(function(x){return x.fs.setDoc(x.fs.doc(x.db,'ratings',o.id),{orderId:o.id,orderNo:String(o.no||'').slice(0,40),uid:uid,userName:String(p.name||(u&&u.displayName)||o.name||'عميل').slice(0,80),itemName:'تقييم الطلب',stars:stars,comment:$('#akRC').value.trim().slice(0,300),status:'pending',reports:[],createdAt:x.fs.serverTimestamp()})})
+  .then(function(){R[o.id]=1;sv(kR(),R);sending=false;closeS('akRate');say('شكرًا على تقييمك ⭐');render()})
+  .catch(function(e){console.warn('ak-rate',e&&e.code);sending=false;$('#akRB').disabled=false;$('#akRE').textContent='تعذر حفظ التقييم دلوقتي. جرب تاني بعد شوية.'})}}
+install();tick();setInterval(tick,3000);
+window.akFeat={process:process,state:function(){return{uid:uid,N:N,R:R,S:S}}};
+}catch(e){console.warn('ak-feat',e)}})();
+</script>
 </body>
 </html>
