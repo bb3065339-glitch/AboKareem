@@ -69,7 +69,75 @@
 
 <style id="ak-v11">#admc .order-tools .prt-all{grid-column:1/-1}</style>
 <style id="ak-gate-css">#akGate{position:fixed;inset:0;z-index:9000;background:#0d0807;color:#f4ebdd;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:inherit;direction:rtl} #akGate[hidden],#akGate [hidden]{display:none!important} body.ak-gated{overflow:hidden} #akGate .gh{position:relative;min-height:250px;background:linear-gradient(180deg,#0d080799 0%,#0d080755 40%,#0d0807 100%),var(--ph-hero) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 24px) 18px 14px;text-align:center} #akGate .gh img{width:84px;height:84px;border-radius:50%;border:2.5px solid #d4a63a;background:#fff;box-shadow:0 6px 22px #000a} #akGate .gh h1{margin:12px 0 2px;font-size:1.3rem;font-weight:800;color:#fff;text-shadow:0 2px 8px #000} #akGate .gh p{margin:0;font-size:.95rem;color:#f0cd7a;font-weight:700} #akGate .gf{display:flex;justify-content:space-around;gap:6px;padding:12px 10px 4px} #akGate .gf div{flex:1;text-align:center;font-size:.78rem;font-weight:700;color:#f4ebdd;line-height:1.35} #akGate .gf i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(145deg,#c9262f,#8a1519);border:1px solid #d4a63a88;box-shadow:0 6px 16px #b3202a55,inset 0 1px 0 #ffffff33;font-style:normal} #akGate .gc{margin:14px 14px 14px;background:#fffaf2;color:#2a211c;border-radius:20px;padding:18px 16px 16px;border:1.5px solid #d4a63a;box-shadow:0 10px 30px #0008} #akGate .gc h2{margin:0 0 12px;font-size:1.1rem;font-weight:800;color:#8a1519;text-align:center} #akGate label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 4px;color:#4a3b32} #akGate input,#akGate textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #e6dccf;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#2a211c} #akGate textarea{resize:none;height:64px} #akGate input:focus,#akGate textarea:focus{outline:0;border-color:#d4a63a;box-shadow:0 0 0 3px #d4a84433} #akGate .pw{position:relative}#akGate .pw input{padding-left:42px}#akGate .pw button{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:1.1rem;cursor:pointer} #akGate .gerr{min-height:20px;margin:10px 0 0;color:#c0392b;font-size:.85rem;font-weight:700;text-align:center} #akGate .gerr.ok{color:#1f8a4c} #akGate .gbtn{width:100%;margin-top:8px;padding:14px;border:0;border-radius:14px;background:#b3202a;color:#fff;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer} #akGate .gbtn:disabled{opacity:.6} #akGate .gg{width:100%;margin-top:10px;padding:12px;border:1px solid #e6dccf;border-radius:14px;background:#fff;color:#2a211c;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px} #akGate .gor{text-align:center;color:#7a6d63;font-size:.8rem;margin:12px 0 0} #akGate .gsw{display:block;width:100%;margin-top:12px;background:none;border:0;color:#8a1519;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:6px} #akGate .gsp{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px} #akGate .gsp img{width:96px;height:96px;border-radius:50%;border:2.5px solid #d4a63a;background:#fff} #akGate .gsp i{width:36px;height:36px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#d4a63a;animation:akspin .8s linear infinite} #akGate .gsp .gbtn{width:auto;padding:12px 28px} html #toast{z-index:9100!important} #akGate .gl{text-align:center;font-size:.74rem;opacity:.8;margin:0 14px calc(env(safe-area-inset-bottom,0px) + 22px);padding-top:0} #akGate .gl a{color:inherit;text-decoration:underline} @keyframes akspin{to{transform:rotate(360deg)}}</style>
+<style id="ak-gate-v2">
+#akGate{background:#fbf1de}
+#akGate .gsp{background:radial-gradient(circle at 50% 38%,#fff 0,#fbf1de 70%);color:#8a1519;font-weight:800}
+#akGate .gsp img{width:120px;height:120px;box-shadow:0 10px 30px #b3202a33;animation:akpop 1.4s ease-in-out infinite alternate}
+#akGate .gsp i{border-color:#d4a63a44;border-top-color:#b3202a}
+@keyframes akpop{from{transform:scale(.94)}to{transform:scale(1.04)}}
+#akGate .gh{min-height:230px;background:linear-gradient(180deg,#fbf1de00 30%,#fbf1de 100%),linear-gradient(180deg,#0d080755,#0d080733),var(--ph-hero) center/cover;padding-bottom:46px}
+#akGate .gh h1{color:#fff;font-size:1.35rem}
+#akGate .gh p{color:#fff;text-shadow:0 2px 8px #000}
+#akGate .gf{display:none}
+#akGate .gc{margin:-34px 0 0;border:0;border-radius:30px 30px 0 0;background:#fff;box-shadow:0 -10px 30px #0000001f;padding:22px 20px 18px;position:relative;animation:akup .5s ease-out}
+@keyframes akup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#akGate .gc h2{text-align:right;font-size:1.35rem;color:#2a211c;margin-bottom:6px}
+#akGate input{background:#faf6ee;border:1.5px solid #efe4d2;border-radius:14px;padding:14px}
+#akGate input:focus{border-color:#b3202a;box-shadow:0 0 0 3px #b3202a22;background:#fff}
+#akGate .gbtn{background:linear-gradient(135deg,#d93a2b,#b3202a);border-radius:16px;padding:15px;box-shadow:0 8px 18px #b3202a44;margin-top:14px}
+#akGate .gg{border-radius:16px;padding:13px}
+#akGate .gsw{color:#b3202a}
+#akGate #gSwitch{text-decoration:none;background:#fbf1de;border-radius:14px;color:#8a1519}
+#akGate .gl{background:#fff;margin:0;padding:6px 14px calc(env(safe-area-inset-bottom,0px) + 18px);color:#7a6d63}
+#akGate #gMain{background:#fbf1de;min-height:100vh;display:flex;flex-direction:column}
+#akGate #gMain .gc{flex:1 0 auto}#akGate .gerr{min-height:12px;margin-top:6px}
+</style>
 <style id="ak-back-css">.ak-back{float:right;display:flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 10px;border:0;border-radius:17px;background:rgba(128,128,128,.18);color:inherit;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}.ak-back svg{width:16px;height:16px}#account .ak-back{position:absolute;top:16px;left:58px;float:none;margin:0;z-index:9;background:#252d39;color:#fff}#account .account-box{position:relative}#account .ak-top-icons{display:none}</style>
+<style id="ak-motion">
+@media (prefers-reduced-motion:no-preference){
+@keyframes akDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes akRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes akSheet{from{opacity:0;transform:translateY(46px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes akFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes akBump{0%{transform:scale(1)}35%{transform:scale(1.5)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes akGlow{0%,100%{box-shadow:0 0 0 0 #d4a63a00}50%{box-shadow:0 0 18px 2px #d4a63a66}}
+@keyframes akSheen{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+body.ak-go header{animation:akDown .55s cubic-bezier(.2,.8,.2,1) both}
+body.ak-go #note{animation:akDown .5s .05s cubic-bezier(.2,.8,.2,1) both}
+body.ak-go .srch{animation:akRise .6s .25s cubic-bezier(.2,.8,.2,1) both}
+body.ak-go #offers{animation:akRise .65s .32s cubic-bezier(.2,.8,.2,1) both}
+body.ak-go #nav{animation:akRise .6s .4s cubic-bezier(.2,.8,.2,1) both}
+body.ak-go .bn{animation:akRise .6s .5s cubic-bezier(.2,.8,.2,1) both}
+
+.grid .card{animation:akRise .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.grid .card:nth-child(1){animation-delay:.03s}.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.13s}.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.22s}.grid .card:nth-child(6){animation-delay:.26s}.grid .card:nth-child(n+7){animation-delay:.3s}
+.grid .card:active{transform:scale(.97)}
+@media(hover:hover){.grid .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0006;border-color:#d4a63a88}.grid .card:hover .im img{transform:scale(1.07)}}
+.im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.chip{transition:transform .15s,background .2s,border-color .2s}
+.chip:active{transform:scale(.92)}
+#nav a{transition:background .25s,color .25s,border-color .25s,transform .15s}
+#nav a.on{animation:akFadeIn .3s both}
+.btn:not(:disabled){transition:transform .15s,box-shadow .25s,filter .2s}
+.btn:not(:disabled):active{transform:scale(.95);filter:brightness(1.1)}
+.ha .btn,.of button{position:relative;overflow:hidden}
+.ha .btn::after,.of button::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,#ffffff40,transparent);animation:akSheen 3.4s ease-in-out infinite;pointer-events:none}
+.bn button,.bn a{transition:transform .15s,color .2s}
+.bn span.i{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bn button:active span.i,.bn a:active span.i{transform:translateY(-4px) scale(1.2)}
+#cnt.bump{animation:akBump .5s}
+.sheet.open:not(#adm):not(#account){animation:akFadeIn .22s both}
+.sheet:not(#adm):not(#account):not(#side) .box{animation:akSheet .4s cubic-bezier(.2,.9,.25,1.02) both}
+#toast{transform:translate(-50%,-18px);transition:opacity .25s,transform .4s cubic-bezier(.2,1.2,.4,1)}
+#toast.on{transform:translate(-50%,0)}
+.v2-tile{animation:akRise .55s cubic-bezier(.2,.8,.2,1) both}
+.v2-tile:nth-child(1){animation-delay:.05s}.v2-tile:nth-child(2){animation-delay:.1s}.v2-tile:nth-child(3){animation-delay:.15s}.v2-tile:nth-child(4){animation-delay:.2s}.v2-tile:nth-child(5){animation-delay:.25s}.v2-tile:nth-child(n+6){animation-delay:.3s}
+.v2-tile img,.v2-tile span{transition:transform .3s}
+@media(hover:hover){.v2-tile:hover span{transform:translateY(-3px)}}
+.ak-card{animation:akRise .5s cubic-bezier(.2,.8,.2,1) both}
+
+}
+</style>
 </head>
 <body>
 <div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
@@ -1923,5 +1991,8 @@ window.__akPromo=showPromo;window.__akPromoClose=closePromo;
   }catch(e){console.warn('promo',e&&e.code)}
 })();
 </script>
+<script>(function(){try{var b=document.body,go=function(){if(b.classList.contains('ak-go'))return;b.classList.add('ak-go');setTimeout(function(){b.classList.remove('ak-go')},1800)};
+if(!b.classList.contains('ak-gated'))go();else{var o=new MutationObserver(function(){if(!b.classList.contains('ak-gated')){o.disconnect();go()}});o.observe(b,{attributes:true,attributeFilter:['class']})}
+var c=document.getElementById('cnt');if(c&&window.MutationObserver){new MutationObserver(function(){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}).observe(c,{childList:true,characterData:true,subtree:true})}}catch(e){}})()</script>
 </body>
 </html>
