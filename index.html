@@ -169,7 +169,7 @@ body.ak-go .bn{animation:akRise .6s .5s cubic-bezier(.2,.8,.2,1) both}
 <div class="hero rv in"><h1>أهلاً بيك عند أبو كريم 👋</h1><p>مشويات وأكل بيتي زي ما بتحبها — اختار وجبتك وابعتلنا الطلب على واتساب</p><div class="soc hero-soc" data-soc=""></div></div>
 <div class="sec">🔥 عروض النهاردة</div><div id="offers"></div><div id="dots"></div>
 <div class="sec">📖 اختار من المنيو<a id="v2All">شوف الكل ›</a></div><div id="catTiles"></div>
-<div class="srch"><span>🔍</span><input id="q" type="search" placeholder="بتدور على إيه؟ (كفتة، كريب…)"></div>
+<div class="srch" id="srchPill"><button type="button" class="srch-ic" id="srchIc" aria-label="بحث" aria-expanded="false" aria-controls="q">🔍</button><input id="q" type="search" placeholder="بتدور على إيه؟ (كفتة، كريب…)"></div>
 <div id="nav"></div><div id="menu"></div>
 </main>
 
@@ -2012,24 +2012,30 @@ var c=document.getElementById('cnt');if(c&&window.MutationObserver){new Mutation
 .akn-e{text-align:center;color:#7a6d63;padding:26px 8px}
 .akn-acts{display:flex;gap:8px;margin-top:10px}
 .akn-acts button{flex:1;border-radius:12px;padding:11px;font-weight:800;cursor:pointer;border:1px solid #e6dccf;background:#fff;color:#2a211c}
-.akr-st{display:flex;justify-content:center;gap:6px;direction:ltr;margin:14px 0 6px}
-.akr-st button{background:none;border:0;font-size:2.4rem;line-height:1;color:#d9cfc2;cursor:pointer;padding:2px;transition:transform .15s,color .15s}
-.akr-st button.on{color:#e0a82e}
-.akr-lbl{text-align:center;min-height:1.4em;font-weight:800;color:#8a1519;margin-bottom:8px}
+.akr-st{display:flex;justify-content:center;align-items:center;width:100%;max-width:350px;margin:12px auto 4px;direction:ltr}
+.akr-st button{flex:1 1 0;min-width:0;max-width:70px;aspect-ratio:70/66;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.akr-st svg{width:78.9%;height:auto;display:block;overflow:visible}
+.akr-st .akr-o{fill:none;stroke:#d9cfc2;stroke-width:1.4;stroke-linejoin:round}
+.akr-st .akr-f{fill:#e0a82e;stroke:#e0a82e;stroke-width:1.4;stroke-linejoin:round;transform-box:view-box;transform-origin:center;transform:scale(.001);transition:transform .22s cubic-bezier(.2,.9,.25,1.05);transition-delay:calc(var(--i,0)*30ms)}
+.akr-st button.on .akr-f{transform:scale(1)}
+.akr-st button:active svg{transform:scale(.9)}
+.akr-st svg{transition:transform .12s}
+.akr-lbl{text-align:center;min-height:1.4em;font-weight:700;color:#7a6d63;font-size:.95rem;margin-bottom:8px}
+#akRate h2{color:#2a211c;text-align:center}
 #akRate textarea{width:100%;min-height:80px;resize:none;border:1px solid #e6dccf;border-radius:12px;padding:10px;background:#faf6ee;color:#2a211c;font:inherit}
 #akRate .err{min-height:1.2em}
 #akRate .btn{width:100%;margin-top:10px}
 #akRate .akr-later{background:none;border:0;color:#7a6d63;width:100%;margin-top:6px;padding:8px;font-weight:700;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){.akr-st button.on{animation:akStar .35s}@keyframes akStar{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}}
+@media (prefers-reduced-motion:reduce){.akr-st .akr-f{transition:none}.akr-st svg{transition:none}}
 </style>
 <div class="sheet" id="akNotif" role="dialog" aria-label="الإشعارات"><div class="box"><button class="x" onclick="closeS('akNotif')" aria-label="إغلاق">✕</button><h2>🔔 الإشعارات</h2><div id="akNL"></div><div class="akn-acts"><button type="button" id="akNClear">مسح الكل</button><button type="button" id="akNSup">🎧 الدعم</button></div></div></div>
-<div class="sheet" id="akRate" role="dialog" aria-label="قيّم طلبك"><div class="box"><button class="x" onclick="closeS('akRate')" aria-label="إغلاق">✕</button><h2 id="akRT">قيّم طلبك</h2><div class="akr-st" id="akRS"><button type="button" data-v="1" aria-label="نجمة">★</button><button type="button" data-v="2" aria-label="نجمتين">★</button><button type="button" data-v="3" aria-label="3 نجوم">★</button><button type="button" data-v="4" aria-label="4 نجوم">★</button><button type="button" data-v="5" aria-label="5 نجوم">★</button></div><div class="akr-lbl" id="akRL"></div><textarea id="akRC" maxlength="300" placeholder="تعليق (اختياري)"></textarea><div class="err" id="akRE"></div><button class="btn" id="akRB" type="button" disabled>ابعت التقييم</button><button class="akr-later" id="akRX" type="button">مش دلوقتي</button></div></div>
+<div class="sheet" id="akRate" role="dialog" aria-label="قيّم طلبك"><div class="box"><button class="x" onclick="closeS('akRate')" aria-label="إغلاق">✕</button><h2 id="akRT">قيّم طلبك</h2><div class="akr-st" id="akRS"><button type="button" data-v="1" aria-label="نجمة" style="--i:0"><svg viewBox="-27.6 -27.6 55.2 55.2" aria-hidden="true" focusable="false"><path class="akr-o" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/><path class="akr-f" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/></svg></button><button type="button" data-v="2" aria-label="نجمتين" style="--i:1"><svg viewBox="-27.6 -27.6 55.2 55.2" aria-hidden="true" focusable="false"><path class="akr-o" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/><path class="akr-f" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/></svg></button><button type="button" data-v="3" aria-label="3 نجوم" style="--i:2"><svg viewBox="-27.6 -27.6 55.2 55.2" aria-hidden="true" focusable="false"><path class="akr-o" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/><path class="akr-f" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/></svg></button><button type="button" data-v="4" aria-label="4 نجوم" style="--i:3"><svg viewBox="-27.6 -27.6 55.2 55.2" aria-hidden="true" focusable="false"><path class="akr-o" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/><path class="akr-f" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/></svg></button><button type="button" data-v="5" aria-label="5 نجوم" style="--i:4"><svg viewBox="-27.6 -27.6 55.2 55.2" aria-hidden="true" focusable="false"><path class="akr-o" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/><path class="akr-f" d="M0 -23 L6.9 -8.05 L23 -6.9 L10.58 3.68 L14.26 19.78 L0 11.27 L-14.26 19.78 L-10.58 3.68 L-23 -6.9 L-6.9 -8.05 Z"/></svg></button></div><div class="akr-lbl" id="akRL"></div><textarea id="akRC" maxlength="300" placeholder="تعليق (اختياري)"></textarea><div class="err" id="akRE"></div><button class="btn" id="akRB" type="button" disabled>ابعت التقييم</button><button class="akr-later" id="akRX" type="button">مش دلوقتي</button></div></div>
 <script id="ak-feat-js">
 (function(){try{
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var uid=null,unsub=null,S={},R={},N=[],inited=false,rateOrder=null,stars=0,sending=false;
-var LBL=['','وحش','مش حلو','كويس','حلو','ممتاز'];
+var LBL=['اضغط على النجوم','وحش','مش حلو','كويس','حلو','ممتاز'];
 var kN=function(){return 'ak_n_'+uid},kS=function(){return 'ak_s_'+uid},kR=function(){return 'ak_r_'+uid};
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2089,8 +2095,45 @@ function install(){
   .then(function(){R[o.id]=1;sv(kR(),R);sending=false;closeS('akRate');say('شكرًا على تقييمك ⭐');render()})
   .catch(function(e){console.warn('ak-rate',e&&e.code);sending=false;$('#akRB').disabled=false;$('#akRE').textContent='تعذر حفظ التقييم دلوقتي. جرب تاني بعد شوية.'})}}
 install();tick();setInterval(tick,3000);
-window.akFeat={process:process,state:function(){return{uid:uid,N:N,R:R,S:S}}};
+window.akFeat={process:process,state:function(){return{uid:uid,N:N,R:R,S:S}},openRate:openRate,setStars:setStars};
 }catch(e){console.warn('ak-feat',e)}})();
+</script>
+<style id="ak-pill-css">
+/* ak-pill-search: menu search as an expand-on-tap pill. Additive: delete this block,
+   the #srchPill attributes in the search div and the ak-pill-js block to revert. */
+#srchPill{display:inline-flex;align-items:center;width:40px;height:40px;padding:0;margin:14px 0 4px;overflow:hidden;vertical-align:top;background:#faf7f3;border:1px solid var(--ln);border-radius:999px;transition:width 260ms ease-in-out,border-color .25s,box-shadow .25s}
+#srchPill.open{width:min(100%,260px)}
+#srchPill .srch-ic{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;font-size:15px;line-height:1;color:var(--red);cursor:pointer}
+#srchPill .srch-ic:active{transform:scale(.88)}
+#srchPill input#q{flex:1 1 auto;width:0;min-width:0;height:36px;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;opacity:0;font-size:16px;color:var(--tx);transition:opacity 200ms ease 60ms}
+#srchPill.open input#q{width:auto;opacity:1;padding-inline-start:2px;padding-inline-end:14px}
+#srchPill input#q::placeholder{color:var(--mu);opacity:.85}
+#srchPill:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #c8962e2e}
+html[data-theme=dark] #srchPill{background:#ffffff0d;border-color:#4a362c}
+html[data-theme=dark] #srchPill .srch-ic{color:var(--gl)}
+html[data-theme=dark] #srchPill input#q{background:none;color:var(--tx)}
+@media(prefers-reduced-motion:reduce){#srchPill,#srchPill input#q{transition:none}}
+</style>
+<script id="ak-pill-js">
+(function(){
+ try{
+  var w=document.getElementById('srchPill'); if(!w) return;
+  var b=document.getElementById('srchIc'), i=document.getElementById('q'); if(!b||!i) return;
+  function setOpen(v){ w.classList.toggle('open',v); b.setAttribute('aria-expanded', v?'true':'false'); }
+  function focusIn(){ try{ i.focus({preventScroll:true}); }catch(e){ i.focus(); } }
+  b.addEventListener('click',function(e){
+   e.preventDefault();
+   if(w.classList.contains('open')){
+    if(i.value.trim()){ i.value=''; i.dispatchEvent(new Event('input')); }
+    setOpen(false); i.blur();
+   } else { setOpen(true); focusIn(); }
+  });
+  i.addEventListener('focus',function(){ setOpen(true); });
+  i.addEventListener('input',function(){ if(i.value.trim()) setOpen(true); });
+  i.addEventListener('blur',function(){ if(!i.value.trim()) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&w.classList.contains('open')){ setOpen(false); i.blur(); } });
+ }catch(e){ console.warn('ak-pill',e); }
+})();
 </script>
 </body>
 </html>
