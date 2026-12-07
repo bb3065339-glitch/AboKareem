@@ -1,16 +1,8 @@
-[
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.abokarim.app",
-      "sha256_cert_fingerprints": [
-        "2A:1C:99:1E:85:DC:5E:80:14:BA:C0:D4:A1:CC:4B:42:75:B8:85:1C:FE:7B:32:99:EB:1D:8A:49:15:F9:93:F4",
-        "1F:0A:29:B9:D7:DC:AE:9C:56:91:45:23:97:BB:91:29:8A:95:09:9B:5A:20:B2:E2:57:B6:CF:66:01:C5:3C:4C",
-        "9B:5E:B0:7A:82:B7:68:5D:CF:5D:CE:81:42:DA:46:A6:6F:52:77:71:EC:88:61:C0:F6:D2:9D:AD:FF:62:82:F5"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.abokarim.app",
+        "sha256_cert_fingerprints": ["9B:5E:B0:7A:82:B7:68:5D:CF:5D:CE:81:42:DA:46:A6:6F:52:77:71:EC:88:61:C0:F6:D2:9D:AD:FF:62:82:F5"]
+      }
+    }]
