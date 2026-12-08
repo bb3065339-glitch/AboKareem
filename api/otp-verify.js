@@ -100,6 +100,14 @@ export default async function handler(req, res) {
   }
 
   if (r.ok && data?.data?.verified === true) return send(res, 200, { ok: true, verified: true });
+  if (r.ok && data?.data?.verified === false) {
+    const left = Number(data?.data?.attempts_remaining);
+    return send(res, 400, {
+      ok: false, code: 'WRONG',
+      message: 'الكود مش صح. راجع الأرقام وجرب تاني.',
+      attemptsRemaining: Number.isFinite(left) ? left : undefined,
+    });
+  }
 
   const ecode = data?.error?.code || '';
   if (ecode === 'OTP_NOT_FOUND') {
@@ -122,5 +130,5 @@ export default async function handler(req, res) {
     return send(res, 400, { ok: false, code: 'WRONG', message: 'الكود مش صح. راجع الأرقام وجرب تاني.' });
   }
   console.error('otp-verify upstream:', r.status, ecode);
-  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نتأكد من الكود دلوقتي، جرب تاني.' });
+  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نتأكد من الكود دلوقتي، جرب تاني.', upstreamStatus: r.status, upstreamCode: ecode || null });
 }
