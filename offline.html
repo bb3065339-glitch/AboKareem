@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مفيش نت — أبو كريم الحاتي</title>
+<meta name="theme-color" content="#1c1411">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  :root{--ink:#1c1411;--gold:#c8962e;--red:#a61e22;--cream:#faf5ee}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+       font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+       background:radial-gradient(120% 80% at 50% 0%,#2a1a16,#140d0b 70%);color:#f7efe6}
+  .card{max-width:420px;width:100%;text-align:center;background:#1f1512cc;border:1px solid #ffffff1a;
+        border-radius:22px;padding:28px 22px;box-shadow:0 20px 50px #0009}
+  .logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);
+        box-shadow:0 8px 24px #0006;margin-bottom:14px;background:#2a1a16}
+  h1{font-size:1.25rem;margin:0 0 8px;color:#fff}
+  p{margin:0 0 18px;line-height:1.9;font-size:.95rem;color:#e8dcd0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+       padding:14px 18px;border:0;border-radius:14px;font:800 1rem Cairo,sans-serif;cursor:pointer;
+       background:linear-gradient(180deg,#b32328,#8f171b);color:#fff;box-shadow:0 8px 20px #a61e2240;text-decoration:none}
+  .btn:active{transform:scale(.985)}
+  .wa{margin-top:10px;background:linear-gradient(180deg,#2f9e63,#22814f);box-shadow:0 8px 20px #2f9e6340}
+  small{display:block;margin-top:14px;color:#b9a794;font-size:.78rem;line-height:1.8}
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/ak-menu-photo-1.webp" alt="أبو كريم الحاتي" onerror="this.style.display='none'">
+    <h1>مفيش نت دلوقتي</h1>
+    <p>الصفحة اللي فتحتها محتاجة إنترنت. جرّب تاني، أو كلمنا على واتساب وعايز طلبك.</p>
+    <button class="btn" onclick="location.reload()">جرّب تاني</button>
+    <a class="btn wa" href="https://wa.me/201200440463" target="_blank" rel="noopener">اطلب على واتساب</a>
+    <small>أبو كريم الحاتي — أول شارع الـ 50، خلف قباء</small>
+  </main>
+  <script>
+    addEventListener('online', function(){ location.reload(); });
+  </script>
+</body>
+</html>

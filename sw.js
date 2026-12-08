@@ -1,26 +1,101 @@
-/* أبو كريم الحاتي — service worker بسيط وآمن.
-   بيخزّن الصفحة الأساسية والأيقونات بس عشان تفتح حتى لو النت واقع.
-   مفيش أي كاش لـ Firebase / Firestore / الأدمن / الطلبات: كل الطلبات الخارجية وغير GET بتعدّي على الشبكة مباشرة. */
-const V = 'ak-shell-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+/* أبو كريم الحاتي — service worker v5
+   - كاش للـapp shell والصور والخطوط عشان التطبيق يفتح بسرعة ومن غير نت.
+   - الصفحة (HTML): الشبكة الأول دايمًا، والكاش لو النت واقع → أي تحديث بيوصل فورًا.
+   - الصور والأيقونات: من الكاش فورًا مع تحديث في الخلفية (stale-while-revalidate).
+   - خطوط جوجل: من الكاش (محتواها ثابت).
+   - Firebase / Firestore / أي طلب غير GET: شبكة مباشرة، مفيش أي كاش. */
+const V = 'ak-v5-2026-12-08';
+const CORE = [
+  '/', '/index.html', '/offline.html', '/manifest.webmanifest',
+  '/ak-ph-hero.webp', '/ak-ph-kb.webp', '/ak-ph-tr.webp', '/ak-ph-cr.webp',
+  '/ak-ph-sw.webp', '/ak-ph-ck.webp', '/ak-ph-tg.webp',
+  '/ak-menu-photo-1.webp', '/ak-menu-custom.webp',
+  '/icons/ak-any-192.png', '/icons/ak-any-512.png',
+  '/icons/ak-maskable-192.png', '/icons/ak-maskable-512.png',
+  '/icons/icon-192.png', '/icons/apple-touch-icon.png'
+];
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(V);
+    await Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const ks = await caches.keys();
+    await Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
+
+self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
+
 self.addEventListener('fetch', e => {
-  const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== self.location.origin) return;      /* Firebase والخطوط وكل الخارجي: مش بنلمسه */
-  if (u.pathname.startsWith('/__/') || u.pathname.startsWith('/.well-known/')) return;
-  if (r.mode === 'navigate') {                                              /* الصفحة: الشبكة الأول، والكاش لو offline */
-    e.respondWith(fetch(r).then(res => {
-      if (res.ok && (u.pathname === '/' || u.pathname === '/index.html')) { const cp = res.clone(); caches.open(V).then(c => c.put('/index.html', cp)); }
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+
+  /* SDK فايربيز: ملفات ثابتة بإصدار في الرابط → كاش أولًا (أسرع فتح بعد أول مرة) */
+  if (/gstatic\.com\/firebasejs/.test(u.href)) {
+    e.respondWith((async () => {
+      const c = await caches.open(V);
+      const hit = await c.match(r);
+      if (hit) return hit;
+      const res = await fetch(r);
+      if (res && res.ok) c.put(r, res.clone());
       return res;
-    }).catch(() => caches.match('/index.html').then(x => x || caches.match('/'))));
+    })());
     return;
   }
-  if (u.pathname.startsWith('/icons/') || u.pathname === '/manifest.webmanifest') {
-    e.respondWith(caches.match(r).then(x => x || fetch(r)));
+  /* طلبات Firebase الحية (Firestore / Auth / Storage): شبكة مباشرة، مفيش كاش */
+  if (/firebaseio\.com|firestore\.googleapis|firebasestorage|identitytoolkit/.test(u.href)) return;
+
+  /* الصفحة: الشبكة الأول */
+  if (r.mode === 'navigate') {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(r);
+        if (res && res.ok && (u.pathname === '/' || u.pathname === '/index.html')) {
+          const c = await caches.open(V);
+          c.put('/index.html', res.clone());
+        }
+        return res;
+      } catch (err) {
+        const c = await caches.open(V);
+        return (await c.match('/index.html')) || (await c.match('/')) || (await c.match('/offline.html')) || Response.error();
+      }
+    })());
+    return;
   }
+
+  /* خطوط جوجل: كاش أولًا */
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') {
+    e.respondWith((async () => {
+      const c = await caches.open(V);
+      const hit = await c.match(r);
+      const net = fetch(r).then(res => {
+        if (res && (res.ok || res.type === 'opaque')) c.put(r, res.clone());
+        return res;
+      }).catch(() => null);
+      return hit || (await net) || Response.error();
+    })());
+    return;
+  }
+
+  if (u.origin !== self.location.origin) return;
+  if (u.pathname.startsWith('/__/') || u.pathname.startsWith('/.well-known/')) return;
+
+  /* أصول الموقع: كاش فوري + تحديث في الخلفية */
+  e.respondWith((async () => {
+    const c = await caches.open(V);
+    const hit = await c.match(r);
+    const net = fetch(r).then(res => {
+      if (res && res.ok) c.put(r, res.clone());
+      return res;
+    }).catch(() => null);
+    return hit || (await net) || Response.error();
+  })());
 });
