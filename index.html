@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light" style="color-scheme: light;"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>أبو كريم الحاتي | مطعم مشويات — اطلب أونلاين</title>
 <meta name="description" content="مطعم أبو كريم الحاتي للمشويات والمأكولات البيتي. شوف القائمة والأسعار والعروض، واطلب أونلاين عبر واتساب."><meta name="theme-color" content="#1c1411">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="preload" as="image" href="/ak-ph-hero.webp" fetchpriority="high"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أبو كريم">
 
@@ -1292,7 +1292,7 @@
   };
   window.akGateGuest={open:openNote,close:closeNote};
 })();</script>
-<script id="ak-drawer-wire">(function(){function dd(){return document.querySelector("#account .ak-dashboard");}function close(){var d=dd();if(d)d.classList.remove("menu-open");}var bg=document.getElementById("akBurger");if(bg)bg.addEventListener("click",function(){var d=dd();if(!d||bg.onclick)return;d.classList.toggle("menu-open");});var x=document.getElementById("akDx");if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();});document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});var sh=document.getElementById("account");if(sh&&window.MutationObserver){new MutationObserver(function(){if(!sh.classList.contains("open"))close();}).observe(sh,{attributes:true,attributeFilter:["class"]});}})();</script></body>
+<script id="ak-drawer-wire">(function(){function dd(){return document.querySelector("#account .ak-dashboard");}function close(){var d=dd();if(d)d.classList.remove("menu-open");}var bg=document.getElementById("akBurger");if(bg)bg.addEventListener("click",function(){var d=dd();if(!d||bg.onclick)return;d.classList.toggle("menu-open");});var x=document.getElementById("akDx");if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();});document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});var sh=document.getElementById("account");if(sh&&window.MutationObserver){new MutationObserver(function(){if(!sh.classList.contains("open"))close();}).observe(sh,{attributes:true,attributeFilter:["class"]});}})();</script><div id="akOff" style="display:none;position:fixed;left:0;right:0;top:0;z-index:100002;background:linear-gradient(135deg,#c0392b,#8e1f14);color:#fff;font:800 13px/1.9 Cairo,Tahoma,sans-serif;text-align:center;padding:5px 10px;box-shadow:0 6px 18px -8px #0009">مفيش نت دلوقتي — المنيو والطلبات محتاجين إنترنت</div><script>function akOffSync(){var e=document.getElementById("akOff");if(e)e.style.display=navigator.onLine?"none":"block"}addEventListener("online",akOffSync);addEventListener("offline",akOffSync);akOffSync();</script></body>
 </html>
 <style>/* QA: hide duplicate bell in side drawer; notifications bell #akBell stays */
 #side #drBell{display:none!important}
