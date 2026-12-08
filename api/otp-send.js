@@ -116,6 +116,9 @@ export default async function handler(req, res) {
   if (code === 'TEMPLATE_NOT_READY') {
     return send(res, 409, { ok: false, code: 'TEMPLATE', message: 'قالب الرسالة لسه مش معتمد، جرب بعد شوية.' });
   }
+  if (code === 'OTP_ALREADY_PENDING') {
+    return send(res, 409, { ok: false, code: 'PENDING', message: 'بعتنالك كود ولسه شغال. اكتبه، ولو مش وصلك استنى لما يخلص وجرب تاني.' });
+  }
   if (code === 'INSUFFICIENT_CREDITS' || code === 'DEPOSIT_REQUIRED' || code === 'FREE_TRIAL_EXHAUSTED') {
     return send(res, 402, { ok: false, code: 'CREDITS', message: 'رصيد الرسايل خلص، محتاجين نشحنه.' });
   }
@@ -137,5 +140,5 @@ export default async function handler(req, res) {
     return send(res, 503, { ok: false, code: 'UNAVAILABLE', message: 'الإرسال متوقف مؤقتًا، جرب بعد شوية.' });
   }
   console.error('otp-send upstream:', r.status, code);
-  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نبعت الكود دلوقتي، جرب تاني.' });
+  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نبعت الكود دلوقتي، جرب تاني.', upstreamStatus: r.status, upstreamCode: code || null });
 }
