@@ -1112,6 +1112,11 @@
     if(window.AK_PHONE_OTP===true && window.akOTP){ try{ window.akOTP.start(phone); return; }catch(e){} }
     markPending();
     open();
+    /* تفتح واتساب تلقائيًا بعد التسجيل — جوه نفس ضغطة الزرار عشان المتصفح ما يمنعهاش */
+    try{
+      var w=window.open(waLink(),'_blank');
+      if(!w) note('دوس على "افتح واتساب وابعت الرسالة" تحت عشان تفتح واتساب.');
+    }catch(e){}
   }
   /* admin: pending accounts */
   var ADM={rows:null,loading:false};
@@ -1120,9 +1125,10 @@
     try{
       var m=await fb();
       if(!(window.AK&&AK.isAdmin)) { ADM.rows=[]; return; }
-      var q=m.fs.query(m.fs.collection(m.db,'users'),m.fs.where('verifyState','==','pending'));
-      var snap=await m.fs.getDocs(q);
-      ADM.rows=snap.docs.map(function(d){var v=d.data()||{};return {id:d.id,name:v.name||'—',phone:v.phone||'',at:v.createdAt};});
+      /* القواعد بتمنع كتابة verifyState من المتصفح، فبنعتبر أي حساب لسه متأكدش "معلق" */
+      var snap=await m.fs.getDocs(m.fs.collection(m.db,'users'));
+      ADM.rows=snap.docs.map(function(d){var v=d.data()||{};return {id:d.id,name:v.name||'—',phone:v.phone||'',at:v.createdAt,state:v.verifyState,verified:v.phoneVerified};})
+        .filter(function(r){return !r.verified && r.state!=='verified' && r.state!=='rejected';});
     }catch(e){ ADM.rows=null; }
     finally{ ADM.loading=false; place(); }
   }
@@ -1133,12 +1139,20 @@
       :rows.map(function(r){
           return '<div class="ak-adm-row"><div class="ak-adm-who"><b>'+esc(r.name)+'</b><span dir="ltr">'+esc(r.phone||'—')+'</span></div>'
             +'<div class="ak-adm-act"><button type="button" class="ak-adm-ok" data-akv="ok" data-id="'+esc(r.id)+'">تأكيد</button>'
-            +'<button type="button" class="ak-adm-no" data-akv="no" data-id="'+esc(r.id)+'">رفض</button></div></div>';
+            +'<button type="button" class="ak-adm-no" data-akv="no" data-id="'+esc(r.id)+'">رفض</button>'
+            +(r.phone?'<a class="ak-adm-wa" target="_blank" rel="noopener" href="'+esc(waCustomer(r.phone,r.name))+'">واتساب</a>':'')
+            +'</div></div>';
         }).join(''));
     return '<section class="ak-adm-verify" id="admVerify"><h3>✅ حسابات في انتظار التأكيد'
       +(rows.length?(' <span class="ak-adm-cnt">'+rows.length+'</span>'):'')+'</h3>'
       +'<p class="ak-adm-hint">الحساب غير المؤكد بيقدر يتصفح ويطلب عادي — التأكيد علامة ثقة بس.</p>'
       +body+'</section>';
+  }
+  function waCustomer(phone,name){
+    var d=String(phone||'').replace(/\D/g,'');
+    if(d.indexOf('00')===0) d=d.slice(2); else if(d.charAt(0)==='0') d='20'+d.slice(1);
+    var txt='مرحبًا '+(name||'')+'، تم تأكيد حسابك في أبو كريم الحاتي ✅ تقدر تطلب وتتابع طلباتك من الموقع.';
+    return 'https://wa.me/'+d+'?text='+encodeURIComponent(txt);
   }
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function place(){
