@@ -540,10 +540,18 @@ $('#lf').addEventListener('submit',async e=>{
   try{const {au,auth}=await loadFB();await withTO(au.signInWithEmailAndPassword(auth,em,pw),20000,'signin-timeout')}catch(err){loginErr(errText(err))}
   finally{b.disabled=false;b.textContent='دخول'}
 });
-$('#lg').onclick=async()=>{const b=$('#lg');if(b.disabled)return;$('#lerr').classList.add('hide');b.disabled=true;b.textContent='بنحوّلك لجوجل…';
+$('#lg').onclick=async()=>{const b=$('#lg');if(b.disabled)return;$('#lerr').classList.add('hide');const _lb=b.textContent;b.disabled=true;b.textContent='بندخل بجوجل…';
   try{const {au,auth}=await loadFB();const p=new au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
-    await au.signInWithRedirect(auth,p)}
-  catch(err){loginErr(errText(err));b.disabled=false;b.textContent='الدخول بحساب Google'}};
+    try{await au.signInWithPopup(auth,p)}
+    catch(err){const c=(err&&err.code)||'';
+      if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){
+        loginErr('المتصفح منع نافذة جوجل. بنحوّلك لصفحة جوجل بدل النافذة…');
+        await au.signInWithRedirect(auth,p);return}
+      if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){
+        loginErr('اتقفلت نافذة جوجل قبل ما تخلّص. اضغط الزرار وجرّب تاني.');return}
+      loginErr('دخول جوجل ماحصلش: '+errText(err))}}
+  catch(err){loginErr('تعذر بدء دخول جوجل: '+errText(err))}
+  finally{b.disabled=false;b.textContent=_lb}};
 $('#outBtn').onclick=async()=>{if(!await ask('خروج','تخرج من لوحة الإدارة دلوقتي؟','خروج'))return;const {au,auth}=await loadFB();await au.signOut(auth);location.reload()};
 
 /* ---------- الثيم ---------- */
@@ -1053,12 +1061,13 @@ VIEWS.wallet=async function(){
     return `<div class="lrow" style="cursor:default;grid-template-columns:1fr auto"><div class="t">${esc(u?(u.name||u.email):(t.uid||''))}</div>
     <div class="amt" style="color:${(+t.amount||0)>=0?'var(--ok)':'var(--bad)'}">${(+t.amount||0)>0?'+':''}${nf(t.amount)}</div>
     <div class="s">${esc(t.reason||t.op||'')} • ${fd(t.createdAt)}</div></div>`}).join('');
+  const _soon='<span class="pill" style="background:#b8860b;color:#fff;font-weight:800;margin-inline-start:8px;vertical-align:middle">قريبًا</span>';
   $('#main').innerHTML=`
-  <div class="banner warn">نظام النقاط محتاج تفعيل: الإضافة والخصم والكسب كانت بتتم عبر Cloud Functions غير منشورة (الباقة المجانية). هنعيد بناءه بالكامل في مرحلة النقاط — لحد ساعتها الشاشة دي للعرض فقط.</div>
+  <div class="banner warn"><b>النقاط والمحافظ ${_soon}</b><br>الشاشة دي مش مفعّلة لسه: الإضافة والخصم والكسب محتاجين Cloud Functions غير منشورة (الباقة المجانية). الأرقام هنا مش أرقام حقيقية ومش بيتحسب عليها حاجة.</div>
   <div class="grid g3 sect">
-    <article class="kpi gold"><span class="ic">💰</span><div><small>إجمالي الأرصدة</small><b>${nf(sum('balance'))}</b><em>نقطة</em></div></article>
-    <article class="kpi ok"><span class="ic">➕</span><div><small>إجمالي المُضاف</small><b>${nf(sum('earned'))}</b><em>نقطة</em></div></article>
-    <article class="kpi bad"><span class="ic">➖</span><div><small>إجمالي المستخدم</small><b>${nf(sum('spent'))}</b><em>نقطة</em></div></article>
+    <article class="kpi gold"><span class="ic">💰</span><div><small>إجمالي الأرصدة</small><b>—</b><em>قريبًا</em></div></article>
+    <article class="kpi ok"><span class="ic">➕</span><div><small>إجمالي المُضاف</small><b>—</b><em>قريبًا</em></div></article>
+    <article class="kpi bad"><span class="ic">➖</span><div><small>إجمالي المستخدم</small><b>—</b><em>قريبًا</em></div></article>
   </div>
   <section class="card"><div class="card-h"><h3>أحدث العمليات</h3><small>آخر ${tx.length}</small></div>
     <div class="list">${rows||'<div class="empty">مفيش عمليات نقاط لسه</div>'}</div></section>`;
@@ -1892,7 +1901,7 @@ setTimeout(showLoginFallback,8000);
 (async()=>{
   try{
     const {au,auth}=await loadFB();
-    try{await withTO(au.getRedirectResult(auth),4000)}catch(e){if(e&&e.code&&e.code!=='timeout')loginErr(errText(e))}
+    try{await withTO(au.getRedirectResult(auth),15000)}catch(e){if(e&&e.code==='timeout')loginErr('دخول جوجل خد وقت أطول من المتوقع. جرّب تاني، أو ادخل بالإيميل والباسورد.');else if(e&&e.code)loginErr('دخول جوجل ماحصلش: '+errText(e))}
     au.onAuthStateChanged(auth,u=>{authDone=true;onUser(u).catch(e=>{console.error(e);showLogin(errText(e))})});
   }catch(e){console.error(e);authDone=true;showLogin('تعذر تحميل خدمة Firebase. اتأكد من الإنترنت وحدّث الصفحة.')}
 })();
