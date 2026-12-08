@@ -577,6 +577,7 @@
 /* login mode: keep the identity + password fields visible, hide the signup step button */
 #gForm.akLogin #gCred{display:block!important}
 #gForm.akLogin #akNext,#gForm.akLogin #akPhonePill{display:none!important}
+#gForm.akLogin #gSubmit{display:block!important}
 
 </style></head>
 <body><div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
@@ -1043,7 +1044,7 @@
       var snap=await m.fs.getDocs(q);
       ADM.rows=snap.docs.map(function(d){var v=d.data()||{};return {id:d.id,name:v.name||'—',phone:v.phone||'',at:v.createdAt};});
     }catch(e){ ADM.rows=null; }
-    finally{ ADM.loading=false; admInject(true); }
+    finally{ ADM.loading=false; place(); }
   }
   function admHTML(){
     var rows=ADM.rows||[];
@@ -1060,14 +1061,15 @@
       +body+'</section>';
   }
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function admInject(force){
+  function place(){
     var c=document.getElementById('admc'); if(!c) return;
     if(!(window.AK&&AK.isAdmin)) return;
+    var host=c.querySelector('.admin-tab-content'); if(!host) return;
     var old=document.getElementById('admVerify');
-    if(old&&!force) return;
+    if(old&&host.firstElementChild===old) return;
+    if(old) old.remove();
     var tmp=document.createElement('div'); tmp.innerHTML=admHTML();
-    var node=tmp.firstChild;
-    if(old) old.replaceWith(node); else c.insertBefore(node,c.firstChild);
+    host.insertBefore(tmp.firstChild, host.firstChild);
   }
   async function admAct(id,ok){
     try{
@@ -1091,10 +1093,15 @@
     new MutationObserver(function(){ if(sh.classList.contains('open')) setTimeout(injectCard,400); }).observe(sh,{attributes:true,attributeFilter:['class']});
   }
   var admc=document.getElementById('admc');
-  if(admc&&window.MutationObserver){
-    new MutationObserver(function(){
-      if(!document.getElementById('admVerify')&&window.AK&&AK.isAdmin&&AK.onOpen){ admInject(); }
-    }).observe(admc,{childList:true});
+  if(admc){
+    var lastTry=0;
+    setInterval(function(){
+      if(!(window.AK&&AK.isAdmin)) return;
+      var host=admc.querySelector('.admin-tab-content'); if(!host) return;
+      place();
+      var now=Date.now();
+      if(ADM.rows===null&&!ADM.loading&&now-lastTry>10000){ lastTry=now; admLoad(); }
+    },700);
     setTimeout(function(){ if(window.AK&&AK.isAdmin) admLoad(); },1200);
   }
   window.akVerify={afterSignup:afterSignup,open:open,preview:function(p,n){st.phone=p||'01155566694';st.name=n||'أحمد محمد';open();}};
@@ -1159,11 +1166,10 @@
   function applyMode(){
     var login=!$('gIdent').hidden||!!($('gFull')&&$('gFull').hidden);
     if(login){
-      if(mode!=='login'){
-        mode='login';
-        form.classList.remove('akS1'); form.classList.remove('akS2');
-        next.hidden=true; pill.hidden=true;
-      }
+      mode='login';
+      if(form.classList.contains('akS1')) form.classList.remove('akS1');
+      if(form.classList.contains('akS2')) form.classList.remove('akS2');
+      next.hidden=true; pill.hidden=true;
       form.classList.add('akLogin');
       return;
     }
