@@ -47,7 +47,423 @@
 <style id="ak-gate-v2">#akGate{background:#fbf1de}#akGate .gsp{background:radial-gradient(circle at 50% 38%,#fff 0,#fbf1de 70%);color:#8a1519;font-weight:800}#akGate .gsp img{width:120px;height:120px;box-shadow:0 10px 30px #b3202a33;animation:akpop 1.4s ease-in-out infinite alternate}#akGate .gsp i{border-color:#d4a63a44;border-top-color:#b3202a}@keyframes akpop{from{transform:scale(.94)}to{transform:scale(1.04)}}#akGate .gh{min-height:230px;background:linear-gradient(180deg,#fbf1de00 30%,#fbf1de 100%),linear-gradient(180deg,#0d080755,#0d080733),var(--ph-hero) center/cover;padding-bottom:46px}#akGate .gh h1{color:#fff;font-size:1.35rem}#akGate .gh p{color:#fff;text-shadow:0 2px 8px #000}#akGate .gf{display:none}#akGate .gc{margin:-34px 0 0;border:0;border-radius:30px 30px 0 0;background:#fff;box-shadow:0 -10px 30px #0000001f;padding:22px 20px 18px;position:relative;animation:akup .5s ease-out}@keyframes akup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}#akGate .gc h2{text-align:right;font-size:1.35rem;color:#2a211c;margin-bottom:6px}#akGate input{background:#faf6ee;border:1.5px solid #efe4d2;border-radius:14px;padding:14px}#akGate input:focus{border-color:#b3202a;box-shadow:0 0 0 3px #b3202a22;background:#fff}#akGate .gbtn{background:linear-gradient(135deg,#d93a2b,#b3202a);border-radius:16px;padding:15px;box-shadow:0 8px 18px #b3202a44;margin-top:14px}#akGate .gg{border-radius:16px;padding:13px}#akGate .gsw{color:#b3202a}#akGate #gSwitch{text-decoration:none;background:#fbf1de;border-radius:14px;color:#8a1519}#akGate .gl{background:#fff;margin:0;padding:6px 14px calc(env(safe-area-inset-bottom,0px) + 18px);color:#7a6d63}#akGate #gMain{background:#fbf1de;min-height:100vh;display:flex;flex-direction:column}#akGate #gMain .gc{flex:1 0 auto}#akGate .gerr{min-height:12px;margin-top:6px}</style>
 <style id="ak-back-css">.ak-back{float:right;display:flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 10px;border:0;border-radius:17px;background:rgba(128,128,128,.18);color:inherit;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}.ak-back svg{width:16px;height:16px}#account .ak-back{position:absolute;top:16px;left:58px;float:none;margin:0;z-index:9;background:#252d39;color:#fff}#account .account-box{position:relative}#account .ak-top-icons{display:none}</style>
 <style id="ak-motion">@media (prefers-reduced-motion:no-preference){@keyframes akDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}@keyframes akRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}@keyframes akSheet{from{opacity:0;transform:translateY(46px) scale(.98)}to{opacity:1;transform:none}}@keyframes akFadeIn{from{opacity:0}to{opacity:1}}@keyframes akBump{0%{transform:scale(1)}35%{transform:scale(1.5)}70%{transform:scale(.9)}100%{transform:scale(1)}}@keyframes akGlow{0%,100%{box-shadow:0 0 0 0 #d4a63a00}50%{box-shadow:0 0 18px 2px #d4a63a66}}@keyframes akSheen{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}body.ak-go header{animation:akDown .55s cubic-bezier(.2,.8,.2,1) both}body.ak-go #note{animation:akDown .5s .05s cubic-bezier(.2,.8,.2,1) both}body.ak-go .srch{animation:akRise .6s .25s cubic-bezier(.2,.8,.2,1) both}body.ak-go #offers{animation:akRise .65s .32s cubic-bezier(.2,.8,.2,1) both}body.ak-go #nav{animation:akRise .6s .4s cubic-bezier(.2,.8,.2,1) both}body.ak-go .bn{animation:akRise .6s .5s cubic-bezier(.2,.8,.2,1) both}.grid .card{animation:akRise .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}.grid .card:nth-child(1){animation-delay:.03s}.grid .card:nth-child(2){animation-delay:.08s}.grid .card:nth-child(3){animation-delay:.13s}.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.22s}.grid .card:nth-child(6){animation-delay:.26s}.grid .card:nth-child(n+7){animation-delay:.3s}.grid .card:active{transform:scale(.97)}@media (hover:hover){.grid .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0006;border-color:#d4a63a88}.grid .card:hover .im img{transform:scale(1.07)}}.im img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.chip{transition:transform .15s,background .2s,border-color .2s}.chip:active{transform:scale(.92)}#nav a{transition:background .25s,color .25s,border-color .25s,transform .15s}#nav a.on{animation:akFadeIn .3s both}.btn:not(:disabled){transition:transform .15s,box-shadow .25s,filter .2s}.btn:not(:disabled):active{transform:scale(.95);filter:brightness(1.1)}.ha .btn,.of button{position:relative;overflow:hidden}.ha .btn::after,.of button::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,#ffffff40,transparent);animation:akSheen 3.4s ease-in-out infinite;pointer-events:none}.bn button,.bn a{transition:transform .15s,color .2s}.bn span.i{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.bn button:active span.i,.bn a:active span.i{transform:translateY(-4px) scale(1.2)}#cnt.bump{animation:akBump .5s}.sheet.open:not(#adm):not(#account){animation:akFadeIn .22s both}.sheet:not(#adm):not(#account):not(#side) .box{animation:akSheet .4s cubic-bezier(.2,.9,.25,1.02) both}#toast{transform:translate(-50%,-18px);transition:opacity .25s,transform .4s cubic-bezier(.2,1.2,.4,1)}#toast.on{transform:translate(-50%,0)}.v2-tile{animation:akRise .55s cubic-bezier(.2,.8,.2,1) both}.v2-tile:nth-child(1){animation-delay:.05s}.v2-tile:nth-child(2){animation-delay:.1s}.v2-tile:nth-child(3){animation-delay:.15s}.v2-tile:nth-child(4){animation-delay:.2s}.v2-tile:nth-child(5){animation-delay:.25s}.v2-tile:nth-child(n+6){animation-delay:.3s}.v2-tile img,.v2-tile span{transition:transform .3s}@media (hover:hover){.v2-tile:hover span{transform:translateY(-3px)}}.ak-card{animation:akRise .5s cubic-bezier(.2,.8,.2,1) both}}</style>
-<style id="ak-fix">#account .ak-section-title{color:#241a16!important}#account .ak-card h3,#account .ak-card b,#account .ak-card.ak-points b{color:#241a16!important}#account .ak-card p{color:#6f6258}</style><style id="ak-seo-css">#akSeo{position:fixed;inset:0;z-index:8990;overflow:auto;background:#fbf1de;color:#2a211c;direction:rtl;text-align:center;padding:32px 20px;font-family:inherit;line-height:1.9}#akSeo h1{margin:0 0 6px;font-size:1.5rem;color:#8a1519;font-weight:800}#akSeo p{margin:6px 0;font-size:1rem}#akSeo b{color:#b3202a}#akGate[hidden]+#akSeo{display:none}</style><style id="ak-fit">#akOpen{padding:6px 10px;line-height:1.35}#akOpen span{min-width:0;overflow-wrap:anywhere}@media (max-width:380px){header{gap:6px;padding:8px 10px}header .lg{font-size:.86rem;gap:6px;white-space:nowrap;min-width:0;overflow:hidden}header .lg img{width:34px;height:34px;border-radius:9px}header .ib{width:36px;height:36px}header .hr .ib{width:36px;height:36px}header .hcall{display:none!important}.v2-tile{padding:8px;font-size:.82rem}.v2-tile span{font-size:.9rem;line-height:1.2}}</style></head>
+<style id="ak-fix">#account .ak-section-title{color:#241a16!important}#account .ak-card h3,#account .ak-card b,#account .ak-card.ak-points b{color:#241a16!important}#account .ak-card p{color:#6f6258}</style><style id="ak-seo-css">#akSeo{position:fixed;inset:0;z-index:8990;overflow:auto;background:#fbf1de;color:#2a211c;direction:rtl;text-align:center;padding:32px 20px;font-family:inherit;line-height:1.9}#akSeo h1{margin:0 0 6px;font-size:1.5rem;color:#8a1519;font-weight:800}#akSeo p{margin:6px 0;font-size:1rem}#akSeo b{color:#b3202a}#akGate[hidden]+#akSeo{display:none}</style><style id="ak-fit">#akOpen{padding:6px 10px;line-height:1.35}#akOpen span{min-width:0;overflow-wrap:anywhere}@media (max-width:380px){header{gap:6px;padding:8px 10px}header .lg{font-size:.86rem;gap:6px;white-space:nowrap;min-width:0;overflow:hidden}header .lg img{width:34px;height:34px;border-radius:9px}header .ib{width:36px;height:36px}header .hr .ib{width:36px;height:36px}header .hcall{display:none!important}.v2-tile{padding:8px;font-size:.82rem}.v2-tile span{font-size:.9rem;line-height:1.2}}</style><style id="ak-brandskin">
+/* ===== Abu Karim UI skin v1 (brand: ink / red / gold / cream) ===== */
+
+/* ---------- tokens ---------- */
+#akGate,#account.sheet.open,.ak-dashboard{
+  --b-ink:#0c0807;--b-red:#a4101a;--b-red2:#c8202a;--b-redD:#6e0a11;
+  --b-gold:#d3a33a;--b-goldL:#f2d493;--b-goldD:#9c7524;
+  --b-cream:#fffaf1;--b-cream2:#fdf3e2;--b-line:#e8dcc9;--b-tx:#241a15;--b-mut:#7c6c5d;
+}
+
+/* ================= GATE : login / sign-up ================= */
+#akGate{
+  background:radial-gradient(1200px 620px at 86% -12%,#3b1116 0,transparent 60%),
+             radial-gradient(900px 520px at 4% 2%,#2b1a0b 0,transparent 56%),
+             #0a0605!important;
+  color:#f6ecdd!important;
+}
+#akGate #gMain{background:transparent!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important}
+#akGate #gMain .gc{flex:0 0 auto!important}
+#akGate .gl{margin-top:auto!important}
+#akGate input::placeholder,#akGate textarea::placeholder{direction:rtl!important;unicode-bidi:isolate!important;text-align:right!important}
+#akGate .gh{
+  min-height:228px!important;
+  background:linear-gradient(180deg,#0a0605c4 0%,#0a0605a8 40%,#0a0605f0 86%,#0a0605 100%),var(--ph-hero) center 32%/cover no-repeat!important;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) 18px 36px!important;
+  justify-content:center!important;position:relative!important;
+}
+#akGate .gh::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#d3a33a99,transparent)}
+#akGate .gh img{
+  width:92px!important;height:92px!important;border-radius:50%!important;
+  border:2px solid var(--b-gold)!important;background:#fff!important;
+  box-shadow:0 0 0 7px #d3a33a1f,0 18px 36px -14px #000c!important;
+}
+#akGate .gh h1{margin:14px 0 5px!important;font-size:1.4rem!important;font-weight:800!important;letter-spacing:.2px;color:#fff8ea!important;text-shadow:0 2px 10px #000!important}
+#akGate .gh p{margin:0!important;font-size:.85rem!important;font-weight:700!important;color:#e9c979!important;text-shadow:0 2px 8px #000!important}
+#akGate .gf{display:none!important}
+
+#akGate .gc{
+  margin:-30px auto 0!important;max-width:560px!important;width:calc(100% - 28px)!important;border-radius:26px!important;border:1px solid #e6d6bb!important;
+  background:linear-gradient(180deg,#fffdf8,#fff7ea)!important;color:var(--b-tx)!important;
+  box-shadow:0 26px 50px -24px #000d,inset 0 1px 0 #fff!important;
+  padding:22px 18px 18px!important;
+}
+#akGate .gc h2{margin:0 0 14px!important;font-size:1.15rem!important;font-weight:800!important;color:#8a1519!important;text-align:center!important;letter-spacing:.2px}
+#akGate .gc h2::before{content:"";display:block;width:38px;height:3px;border-radius:3px;margin:0 auto 12px;background:linear-gradient(90deg,#d3a33a,#f2d493,#d3a33a)}
+#akGate label{display:block!important;font-size:.78rem!important;font-weight:800!important;color:#6d5d4f!important;margin:13px 0 6px!important;letter-spacing:.1px}
+#akGate input,#akGate textarea{
+  width:100%!important;box-sizing:border-box!important;background:#fff!important;color:var(--b-tx)!important;
+  border:1px solid var(--b-line)!important;border-radius:14px!important;padding:14px!important;
+  font:inherit!important;font-size:16px!important;box-shadow:inset 0 1px 2px #2b160c0f!important;
+}
+#akGate input::placeholder{color:#b3a496}
+#akGate input:focus,#akGate textarea:focus{outline:0!important;border-color:var(--b-gold)!important;box-shadow:0 0 0 4px #d3a33a26!important;background:#fff!important}
+#akGate .pw input{padding-left:54px!important}
+#akGate .pw button{
+  left:8px!important;width:34px!important;height:34px!important;border-radius:10px!important;
+  background:var(--b-cream2)!important;border:1px solid #ecdfcb!important;
+  font-size:1rem!important;line-height:1!important;color:#6d5d4f!important;display:grid;place-items:center;
+}
+#akGate .ghint{font-size:.73rem!important;color:#8b7a68!important;margin-top:6px!important;text-align:start!important}
+#akGate .opt{font-weight:700!important;color:#a3948a!important}
+#akGate .gerr{margin:10px 0 0!important;min-height:16px!important;font-size:.82rem!important;color:#b3202a!important;text-align:center!important}
+#akGate .gerr.ok{color:#1f8a4c!important}
+#akGate .gbtn{
+  width:100%!important;margin-top:16px!important;padding:16px!important;border-radius:16px!important;
+  background:linear-gradient(180deg,#c8202a,#8f0f18)!important;border:1px solid var(--b-redD)!important;
+  color:#fff!important;font:inherit!important;font-size:1.04rem!important;font-weight:800!important;letter-spacing:.2px;
+  box-shadow:0 14px 26px -14px #a4101acc,inset 0 1px 0 #ffffff40!important;cursor:pointer;
+}
+#akGate .gbtn:active{transform:translateY(1px) scale(.995)}
+#akGate .gbtn:disabled{opacity:.55!important}
+#akGate #gSwitch{
+  display:block!important;width:100%!important;margin-top:12px!important;padding:14px!important;
+  border-radius:16px!important;background:var(--b-cream2)!important;border:1px solid #ecdcc2!important;
+  color:#8a1519!important;font-weight:800!important;font-size:.9rem!important;text-decoration:none!important;cursor:pointer;
+}
+#akGate #gForgot{color:#a4101a!important;margin-top:10px!important}
+#akGate .gl{
+  margin:16px 14px calc(env(safe-area-inset-bottom,0px) + 20px)!important;padding:0!important;
+  background:transparent!important;color:#a08d7a!important;font-size:.72rem!important;letter-spacing:.1px;
+}
+#akGate .gl a{color:#c9b18a!important;text-decoration:none!important}
+
+/* ---- splash / loading / connection error ---- */
+#akGate .gsp{
+  min-height:100dvh!important;gap:18px!important;padding:24px!important;
+  background:radial-gradient(700px 420px at 50% 36%,#2a1013 0,transparent 62%),#0a0605!important;
+  color:#f4ebdd!important;
+}
+#akGate .gsp img{width:104px!important;height:104px!important;box-shadow:0 0 0 1px #d3a33a66,0 0 0 12px #d3a33a14,0 22px 44px -18px #000!important;animation:none!important}
+#akGate .gsp i{width:44px!important;height:44px!important;border-width:3px!important;border-color:#ffffff1a!important;border-top-color:var(--b-gold)!important;border-right-color:#d3a33a66!important}
+#akGate #gSplTx{font-size:.95rem!important;font-weight:700!important;color:#f0e2cc!important;letter-spacing:.2px;line-height:1.75;max-width:330px}
+#akGate .gsp:has(#gSpin[hidden]) img{box-shadow:0 0 0 1px #c8202a66,0 0 0 12px #c8202a14,0 22px 44px -18px #000!important}
+#akGate .gsp:has(#gSpin[hidden]) #gSplTx{
+  background:#2a1114!important;border:1px solid #c8202a4d!important;color:#ffdcdc!important;
+  padding:14px 18px!important;border-radius:18px!important;
+}
+#akGate #gRetry{
+  background:linear-gradient(180deg,#c8202a,#8f0f18)!important;border:1px solid var(--b-redD)!important;
+  border-radius:16px!important;padding:14px 30px!important;font-weight:800!important;color:#fff!important;
+  box-shadow:0 14px 26px -14px #a4101acc,inset 0 1px 0 #ffffff40!important;
+}
+
+/* ================= ACCOUNT AREA ================= */
+#account.sheet.open{background:#fbf5ec!important}
+#account .account-box{background:#fbf5ec!important;color:var(--b-tx)!important}
+#account .account-box>.x{
+  position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;
+  width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:#fffdf8!important;border:1px solid #e6d6bb!important;color:#8a1519!important;
+  box-shadow:0 8px 18px -10px #0008!important;font-size:15px!important;z-index:40!important;
+}
+
+.ak-side{background:linear-gradient(180deg,#1b100d,#0b0706)!important}
+.ak-brand{color:var(--b-goldL)!important;font-size:21px!important;font-weight:800!important;letter-spacing:.2px;padding:4px 0 18px!important}
+.ak-side-title{color:#a08d7a!important;font-size:.78rem!important;font-weight:700!important;padding:0 10px 12px!important}
+.ak-nav{color:#e6dbcd!important;border-radius:14px!important;font-weight:700!important}
+.ak-nav:hover{background:#ffffff12!important}
+.ak-nav.on{background:linear-gradient(180deg,#c8202a,#8f0f18)!important;color:#fff!important;box-shadow:0 10px 20px -12px #c8202acc!important}
+.ak-logout{color:var(--b-goldL)!important;border-radius:14px!important}
+
+.ak-main{background:radial-gradient(760px 340px at 100% -6%,#f8ead3 0,transparent 62%),#fbf5ec!important}
+.ak-top{
+  background:linear-gradient(180deg,#fffdf9,#fff8ee)!important;border-bottom:1px solid #eddfca!important;
+  box-shadow:0 12px 26px -24px #2b160c!important;height:auto!important;min-height:78px;padding:14px 18px!important;
+}
+.ak-top b{color:var(--b-tx)!important;font-weight:800!important;font-size:1.05rem!important}
+.ak-top small{color:#8b7a68!important;font-size:.78rem!important}
+.ak-top-icons span{
+  width:36px;height:36px;border-radius:12px;background:#fff!important;border:1px solid #eddfca!important;
+  display:grid!important;place-items:center;font-size:15px;
+}
+.ak-burger{background:#fff!important;border:1px solid #eddfca!important;border-radius:12px!important;color:#8a1519!important;width:38px;height:38px;display:grid;place-items:center}
+
+#account #authUser{padding:16px 14px calc(26px + env(safe-area-inset-bottom,0px))!important}
+.ak-card{
+  background:#fff!important;border:1px solid #ece0cd!important;border-radius:20px!important;
+  box-shadow:0 16px 32px -28px #2b160c99!important;padding:16px!important;
+}
+.ak-card h3,.ak-view h3{font-size:1rem!important;font-weight:800!important;color:var(--b-tx)!important;margin:0 0 12px!important;display:flex!important;align-items:center!important;gap:8px}
+.ak-card h3::before,.ak-view h3::before{content:"";display:inline-block;width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--b-gold),var(--b-goldD))}
+.ak-user-card{gap:14px!important}
+.ak-avatar{
+  background:radial-gradient(circle at 32% 26%,#fff6e2,#f0d9a6)!important;border:2px solid var(--b-gold)!important;
+  color:#8a1519!important;box-shadow:0 10px 22px -14px #9c7524!important;
+}
+.ak-user-info h3{margin:0 0 6px!important;font-size:1.02rem!important}
+.ak-user-info p{color:#6d5d4f!important;font-size:.84rem!important}
+.ak-points{
+  background:radial-gradient(420px 200px at 88% 0,#c8202a55 0,transparent 60%),linear-gradient(150deg,#2a0d10,#5c0f16 60%,#8f1a20)!important;
+  border:1px solid #8f1a2055!important;color:#fff!important;box-shadow:0 18px 34px -26px #6e0a11!important;
+}
+.ak-points>b{color:#f0dcc0!important;font-size:.84rem!important;font-weight:700!important}
+.ak-points strong{color:var(--b-goldL)!important;font-size:2rem!important;line-height:1.1}
+.ak-points p{color:#e2cdb4!important;font-size:.8rem!important}
+.ak-outline{background:#fff8ec!important;border:1px solid var(--b-gold)!important;color:#7d2b1c!important;border-radius:12px!important;padding:9px 14px!important;font-weight:800!important;margin-top:8px!important;cursor:pointer}
+.ak-section-title{font-size:1rem!important;font-weight:800!important;color:var(--b-tx)!important;margin:20px 0 10px!important;padding-inline-start:10px!important;border-inline-start:3px solid var(--b-gold)!important}
+.ak-row b{font-size:.95rem!important;color:var(--b-tx)!important}
+.ak-empty{background:#fdf7ec!important;border:1px dashed #e6d6bb!important;border-radius:14px!important;color:#8b7a68!important;padding:18px!important;text-align:center!important;font-size:.84rem!important}
+.ak-text-btn{color:#a4101a!important;font-weight:800!important;font-size:.8rem!important}
+.ak-address{background:#fdf7ec!important;border:1px solid #ece0cd!important;border-radius:14px!important}
+.ak-track{border-top:2px solid #f0e4d2!important}
+.ak-step.done i{background:#a4101a!important}
+.ak-step.done{color:#5c3a2c!important}
+
+.ak-view .btn{
+  background:linear-gradient(180deg,#c8202a,#8f0f18)!important;color:#fff!important;border:1px solid var(--b-redD)!important;
+  border-radius:14px!important;padding:14px!important;font-weight:800!important;width:100%!important;
+  box-shadow:0 14px 26px -16px #a4101acc,inset 0 1px 0 #ffffff33!important;cursor:pointer;
+}
+.ak-view .btn.line2{background:#fffdf8!important;color:#7d2b1c!important;border:1px solid #e6d6bb!important;box-shadow:0 10px 22px -22px #2b160c!important}
+/* ghost actions: password / logout / delete / photo */
+#account #pfPw,#account #akSetLogout,#account #pwSave,#account #delAcc,
+#account .ak-view .btn.line2,#account .ak-view label.btn.line2{
+  background:#fffdf8!important;background-image:none!important;color:#7d2b1c!important;
+  border:1px solid #e6d6bb!important;box-shadow:0 10px 22px -24px #2b160c!important;
+  width:auto!important;padding:12px 16px!important;font-weight:800!important;border-radius:14px!important;
+}
+#account #delAcc,#account #pwSave{width:100%!important}
+#account #delAcc{color:#a4101a!important;border-color:#f0c9c4!important}
+#account #pwSave{color:#7d2b1c!important;border-color:var(--b-gold)!important}
+.ak-view .btn.sm2{width:auto!important;padding:10px 16px!important;font-size:.82rem!important}
+.ak-form-grid label{display:block!important;color:#6d5d4f!important;font-size:.78rem!important;font-weight:800!important;margin:10px 0 5px!important}
+.ak-form-grid input,.ak-form-grid textarea{
+  width:100%!important;box-sizing:border-box!important;background:#fff!important;color:var(--b-tx)!important;
+  border:1px solid var(--b-line)!important;border-radius:14px!important;padding:13px!important;font-size:15px!important;
+}
+.ak-form-grid input:focus,.ak-form-grid textarea:focus{outline:0!important;border-color:var(--b-gold)!important;box-shadow:0 0 0 4px #d3a33a26!important}
+.mut{color:#8b7a68!important;font-size:.84rem!important;margin:0 0 10px!important}
+.dz{background:#fff8f6!important;border:1px solid #f4dcd6!important;border-radius:16px!important;padding:14px!important;margin-top:14px!important}
+.dz label{color:#8a3a34!important}
+#delAcc{background:#fff!important;color:#a4101a!important;border:1px solid #f0c9c4!important}
+#pwSave{background:#fff!important;color:#7d2b1c!important;border:1px solid var(--b-gold)!important}
+#pwBox label{color:#6d5d4f!important}
+
+.wl-hero{
+  background:radial-gradient(420px 200px at 88% 0,#c8202a55,transparent 60%),linear-gradient(150deg,#2a0d10,#5c0f16)!important;
+  border:1px solid #8f1a2055!important;border-radius:20px!important;color:#fff!important;padding:18px!important;
+  box-shadow:0 18px 34px -26px #6e0a11!important;
+}
+.wl-hero small{color:#e6d3ba!important;font-size:.8rem!important;font-weight:700!important}
+.wl-bal{color:var(--b-goldL)!important;font-size:2rem!important;font-weight:900!important}
+.wl-egp{color:#e2cdb4!important}
+.wl-rate{color:#e6d3ba!important;font-size:.78rem!important;line-height:1.6;margin-top:8px}
+.wl-mini>div{background:#fff!important;border:1px solid #ece0cd!important;border-radius:16px!important;padding:14px!important}
+.wl-mini b{color:#a4101a!important;font-size:1.25rem!important}
+.wl-mini small{color:#8b7a68!important;font-size:.75rem!important}
+.wl-av{gap:14px}
+#verBox{background:#fff7e6!important;border:1px solid #ecd9b0!important;border-radius:14px!important;color:#6d5d4f!important}
+.ordc{border:1px solid #ece0cd!important;border-radius:16px!important;background:#fffdf8!important;color:var(--b-tx)!important}
+
+/* ---------- mobile: chip nav bar ---------- */
+@media (max-width:760px){
+  .ak-dashboard{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:0!important;min-height:100%!important}
+  .ak-side{
+    position:static!important;height:auto!important;min-height:0!important;width:100%!important;max-width:100%!important;
+    flex:0 0 auto!important;order:-1!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+    overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#1b100d,#140c09)!important;
+    padding:10px 10px 10px 54px!important;gap:8px!important;border-bottom:1px solid #ffffff14!important;
+  }
+  .ak-brand,.ak-side-title{display:none!important}
+  #account .ak-dashboard .ak-side{
+    position:static!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;
+    height:auto!important;width:100%!important;max-width:100%!important;transform:none!important;
+    flex-direction:row!important;align-items:center!important;overflow-x:auto!important;overflow-y:hidden!important;
+    padding:10px 10px 10px 54px!important;gap:8px!important;margin:0!important;
+  }
+  #account .ak-dashboard .ak-scrim{display:none!important}
+  #account .ak-dashboard .ak-burger{display:none!important}
+  #account .ak-dashboard .ak-brand,#account .ak-dashboard .ak-side-title{display:none!important}
+  #account .ak-dashboard .ak-nav{
+    width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;
+    padding:9px 13px!important;font-size:.78rem!important;border-radius:999px!important;gap:6px!important;
+    background:#ffffff14!important;color:#efe4d6!important;border:1px solid #ffffff1f!important;
+  }
+  #account .ak-dashboard .ak-nav.on{background:linear-gradient(180deg,#c8202a,#8f0f18)!important;border-color:var(--b-redD)!important;color:#fff!important;box-shadow:0 8px 16px -10px #c8202acc!important}
+  #account .ak-dashboard .ak-logout{
+    width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;
+    padding:9px 13px!important;font-size:.78rem!important;border-radius:999px!important;
+    background:#ffffff0f!important;color:var(--b-goldL)!important;border:1px solid #ffffff1f!important;
+  }
+  #account .ak-dashboard .ak-side{flex-wrap:nowrap!important;
+    -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 46px),transparent 100%);
+    mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 46px),transparent 100%);
+  }
+  #account .account-box>.x{
+    background:#241a15!important;border:1px solid #ffffff26!important;color:var(--b-goldL)!important;
+    box-shadow:0 8px 18px -8px #000a!important;
+  }
+  .ak-main{width:100%!important;max-width:100%!important;flex:1 1 auto!important;min-width:0!important}
+  .ak-nav{
+    background:#ffffff14!important;color:#efe4d6!important;border:1px solid #ffffff1f!important;
+    border-radius:999px!important;padding:9px 13px!important;font-size:.78rem!important;gap:6px!important;
+    white-space:nowrap!important;flex:0 0 auto!important;width:auto!important;
+  }
+  .ak-nav.on{background:linear-gradient(180deg,#c8202a,#8f0f18)!important;border-color:var(--b-redD)!important;color:#fff!important;box-shadow:0 8px 16px -10px #c8202acc!important}
+  .ak-logout{background:#ffffff0f!important;color:var(--b-goldL)!important;border:1px solid #ffffff1f!important;border-radius:999px!important;padding:9px 13px!important;font-size:.78rem!important;white-space:nowrap!important;flex:0 0 auto!important;margin:0!important}
+  .ak-top{min-height:auto!important;height:auto!important;padding:12px 14px!important}
+  #account #authUser{padding:14px 12px calc(30px + env(safe-area-inset-bottom,0px))!important}
+  .ak-card{padding:15px!important}
+}
+
+/* ---------- desktop: keep the dashboard proportions ---------- */
+@media (min-width:761px){
+  .ak-side{padding:22px 14px!important}
+  .ak-nav{padding:11px 14px!important;font-size:.92rem!important}
+  #account #authUser{padding:22px 24px 28px!important}
+  .ak-summary-grid{gap:14px!important}
+}
+
+/* ---------- desktop: framed dashboard ---------- */
+@media (min-width:761px){
+  #account.sheet.open{background:radial-gradient(900px 500px at 80% -10%,#2a1013 0,transparent 60%),#0b0706!important;align-items:center!important;justify-content:center!important}
+  #account .account-box{
+    width:min(1120px,94vw)!important;max-width:1120px!important;
+    height:min(88dvh,880px)!important;max-height:88dvh!important;
+    border-radius:22px!important;overflow:auto!important;
+    box-shadow:0 40px 90px -50px #000!important;border:1px solid #ffffff14!important;
+  }
+  #account .account-box>.x{position:sticky!important;top:10px!important;left:10px!important;float:left;margin:10px}
+  .ak-dashboard{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;min-height:100%!important}
+  .ak-side{position:sticky!important;top:0!important;height:100%!important;min-height:100%!important;border-radius:22px 0 0 22px!important}
+  .ak-main{min-width:0!important}
+}
+@media (min-width:761px){
+  #account .ak-scrim{display:none!important}
+  .ak-dashboard>.ak-side{grid-column:1!important;grid-row:1!important}
+  .ak-dashboard>.ak-main{grid-column:2!important;grid-row:1!important}
+  .ak-dashboard{grid-template-rows:minmax(0,1fr)!important;align-items:start!important}
+}
+#account .ak-dashboard .ak-nav.on{background:linear-gradient(180deg,#c8202a,#8f0f18)!important;color:#fff!important}
+@media (min-width:761px){
+  #account .ak-dashboard .ak-logout{background:transparent!important;color:var(--b-goldL)!important;border-radius:0!important;border-top:1px solid #ffffff14!important;justify-content:flex-start!important}
+}
+#account .account-box #authLogout{background:#1b100d!important;color:var(--b-goldL)!important;border:1px solid #ffffff1f!important;border-radius:999px!important;box-shadow:none!important}
+/* readonly fields read as informational, not editable */
+#account .ak-form-grid input[readonly]{background:#f7f0e3!important;color:#6d5d4f!important;border-style:dashed!important;cursor:default!important}
+#account .ak-form-grid input[readonly]::placeholder{color:#9c8b7a!important;opacity:1}
+/* back button in the account sheet, brand styled */
+#account .ak-back{
+  background:#1b100d!important;color:var(--b-goldL)!important;border:1px solid #ffffff26!important;
+  border-radius:999px!important;box-shadow:0 8px 18px -10px #000a!important;font-weight:800!important;
+  padding:8px 14px!important;height:auto!important;min-height:0!important;
+}
+
+/* ---------- mobile: account menu as a left drawer ---------- */
+@media (max-width:760px){
+  #account .account-box{width:100vw!important;max-width:100vw!important;overflow-x:hidden!important}
+  #account .ak-dashboard{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:0!important;min-height:100%!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  }
+  #account .ak-dashboard .ak-side{
+    position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;
+    width:min(272px,82vw)!important;max-width:82vw!important;height:100dvh!important;max-height:100dvh!important;
+    flex:0 0 auto!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px))!important;gap:6px!important;
+    background:linear-gradient(180deg,#1c110d 0,#140c09 55%,#0f0806 100%)!important;
+    border:0!important;border-inline-end:1px solid #ffffff1a!important;border-radius:0 20px 20px 0!important;
+    box-shadow:26px 0 50px -24px #000d!important;
+    transform:translateX(-104%)!important;
+    transition:transform .32s cubic-bezier(.22,1,.36,1)!important;
+    z-index:50!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;
+    -webkit-mask-image:none!important;mask-image:none!important;
+    pointer-events:none!important;
+  }
+  #account .ak-dashboard.menu-open .ak-side{transform:translateX(0)!important;pointer-events:auto!important}
+  #account .ak-dashboard .ak-brand{
+    display:block!important;font-size:1.02rem!important;font-weight:900!important;color:#fff!important;
+    text-align:center!important;padding:8px 40px 4px!important;letter-spacing:.2px;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  #account .ak-dashboard .ak-side-title{
+    display:block!important;font-size:.72rem!important;font-weight:700!important;color:#a08d7a!important;
+    text-align:center!important;padding:0 0 14px!important;letter-spacing:.6px;
+    border-bottom:1px solid #ffffff14!important;margin-bottom:10px!important;
+  }
+  #account .ak-dashboard .ak-nav{
+    width:100%!important;flex:0 0 auto!important;white-space:nowrap!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:11px!important;padding:12px 13px!important;min-height:0!important;height:auto!important;
+    font-size:.95rem!important;font-weight:800!important;line-height:1.2!important;
+    color:#e9dfd4!important;background:transparent!important;border:1px solid transparent!important;
+    border-radius:13px!important;text-align:right!important;
+  }
+  #account .ak-dashboard .ak-nav span{display:inline!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+  #account .ak-dashboard .ak-nav.on{
+    background:linear-gradient(135deg,#d0202b,#8d0e17)!important;color:#fff!important;
+    border-color:#ffffff1f!important;box-shadow:0 12px 22px -14px #d0202bcc!important;
+  }
+  #account .ak-dashboard .ak-nav:active{transform:scale(.985)}
+  #account .ak-dashboard #authLogout{margin-top:auto!important}
+  #account .ak-dashboard .ak-logout{
+    margin-top:auto!important;width:100%!important;height:auto!important;min-height:0!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:11px!important;padding:14px 13px 4px!important;font-size:.95rem!important;font-weight:800!important;
+    color:var(--b-goldL)!important;background:transparent!important;
+    border:0!important;border-top:1px solid #ffffff16!important;border-radius:0!important;box-shadow:none!important;
+  }
+  #account .ak-dx{
+    position:absolute!important;top:14px!important;right:12px!important;z-index:3!important;
+    width:32px!important;height:32px!important;padding:0!important;display:grid!important;place-items:center!important;
+    border-radius:10px!important;border:1px solid #ffffff2e!important;background:#ffffff14!important;
+    color:#f2d9a0!important;font-size:14px!important;line-height:1!important;cursor:pointer!important;
+  }
+  #account .ak-dashboard .ak-scrim{
+    display:block!important;position:fixed!important;inset:0!important;background:#0b0605b8!important;
+    z-index:45!important;opacity:0!important;pointer-events:none!important;transition:opacity .3s ease!important;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  #account .ak-dashboard.menu-open .ak-scrim{display:block!important;opacity:1!important;pointer-events:auto!important}
+  #account .ak-dashboard .ak-burger{
+    display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:none!important;
+    border-radius:12px!important;background:#f7efe4!important;border:1px solid #eadcc8!important;
+    color:#6f6053!important;font-size:19px!important;cursor:pointer!important;
+  }
+  #account .ak-top{
+    position:relative!important;display:block!important;width:100%!important;max-width:100%!important;
+    padding:12px 12px 10px 100px!important;min-height:74px!important;height:auto!important;gap:0!important;
+  }
+  #account .ak-dashboard .ak-burger{
+    position:absolute!important;top:14px!important;right:10px!important;left:auto!important;z-index:2!important;
+  }
+  #account .ak-top>div{
+    position:absolute!important;top:12px!important;right:60px!important;left:100px!important;
+    text-align:right!important;overflow:hidden!important;
+  }
+  #account .ak-top b,#account .ak-top small{
+    display:block!important;max-width:100%!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  #account .ak-back{
+    position:absolute!important;top:16px!important;left:58px!important;width:34px!important;height:34px!important;
+    padding:0!important;justify-content:center!important;font-size:0!important;border-radius:999px!important;
+  }
+  #account .ak-back svg{width:15px!important;height:15px!important}
+  #account .ak-top b{font-size:.95rem!important}
+  #account .ak-top small{font-size:.72rem!important}
+  #account .ak-main{flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+}
+@media (max-width:360px){
+  #account .ak-dashboard .ak-side{width:min(252px,84vw)!important;max-width:84vw!important;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px))!important}
+  #account .ak-dashboard .ak-nav{font-size:.9rem!important;padding:11px 11px!important;gap:9px!important}
+  #account .ak-dashboard .ak-brand{font-size:.95rem!important;padding:8px 38px 4px!important}
+  #account .ak-top{padding:12px 12px 10px 96px!important;min-height:96px!important}
+  #account .ak-top b{
+    font-size:.8rem!important;white-space:normal!important;text-overflow:clip!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;
+  }
+  #account .ak-top small{font-size:.68rem!important}
+  #account .ak-top>div{right:58px!important;left:96px!important}
+  #account .ak-top b{font-size:.88rem!important}
+}
+
+</style></head>
 <body><div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
 <div class="gsp" id="gSplash"><img class="glogo" alt="" ><i id="gSpin"></i><div id="gSplTx">لحظة واحدة…</div><button class="gbtn" id="gRetry" type="button" hidden>إعادة المحاولة</button></div>
 <div id="gMain" hidden><div class="gh"><img class="glogo" alt="أبو كريم الحاتي"><h1>أبو كريم الحاتي</h1><p>سجّل حسابك علشان تفتح المنيو والعروض</p></div>
@@ -122,7 +538,7 @@
 <div class="sheet" id="adm"><div class="box adm"><button class="x" onclick="closeS('adm')" aria-label="إغلاق">✕</button><h2 style="margin-top:0">🛡️ لوحة الإدارة</h2><button class="btn gold2" id="v2AdmSup" type="button" style="width:100%;margin-bottom:10px">💬 الدعم والتواصل (محادثات العملاء)</button><div id="admc"></div></div></div>
 
 <div class="sheet" id="account"><div class="box account-box"><button class="x" onclick="closeS('account')" aria-label="إغلاق">✕</button>
-<div class="ak-dashboard"><aside class="ak-side"><div class="ak-brand">🍴 أبو كريم الحاتي</div><div class="ak-side-title">حسابي الشخصي</div>
+<div class="ak-dashboard"><aside class="ak-side"><button class="ak-dx" id="akDx" type="button" aria-label="إغلاق القائمة">✕</button><div class="ak-brand">🍴 أبو كريم الحاتي</div><div class="ak-side-title">حسابي الشخصي</div>
    <button class="ak-nav on" data-view="profile">⌂ <span>الرئيسية</span></button>
    <button class="ak-nav" data-view="points">💰 <span>نقاطي</span></button>
    <button class="ak-nav" data-view="orders">🧾 <span>طلباتي</span></button>
@@ -187,7 +603,7 @@
  <section class="ac"><h3>🌐 السوشيال ميديا</h3>${fld('فيسبوك','fb',S.fb,{dir:'ltr'})}${fld('إنستجرام','ig',S.ig,{dir:'ltr'})}${fld('تيك توك','tt',S.tt,{dir:'ltr'})}</section>
  <section class="ac"><h3>📢 رسالة أعلى الموقع</h3>${fld('النص','note',S.note,{h:'سيبها فاضية لإخفائها'})}</section>
  <button class="btn gold2" data-x="sset">💾 حفظ الإعدادات</button>`;}function tAdmins(){return`<section class="ac"><h3>🛡️ المديرون</h3><div class="mut">المدير الرئيسي: <b dir="ltr">${MAIN_ADMIN}</b> (يتحقق منه Firebase من بريده المُفعّل)</div>${A.admins.length?A.admins.map(a=>`<div class="pr"><span style="flex:1" dir="ltr">${esc(a.email||a.id)}</span><button class="ib2" data-x="radm" data-id="${a.id}" aria-label="إزالة">🗑</button></div>`).join(''):'<small class="mut">لا يوجد مديرون إضافيون.</small>'}</section>
- <section class="ac"><h3>➕ إضافة مدير</h3>${fld('بريد مستخدم مسجّل بالموقع','newadm','',{dir:'ltr',ph:'name@example.com'})}<button class="btn sm gold2" data-x="addadm">إضافة كمدير</button><small class="mut">المستخدم لازم يكون سجّل حساب في الموقع أولًا.</small></section>`;}const gv=(root,f)=>{const e=root.querySelector(`[data-f="${f}"]`);return e?(e.type==='checkbox'?e.checked:e.value):''};const nums=v=>{const a=String(v).split(/[,،]/).map(parseFloat).filter(x=>!isNaN(x));return a.length?a:[0]};function syncSet(){const S=A.set;adm().querySelectorAll('input[data-f]').forEach(e=>{if(e.closest('.ac')&&A.tab==='set')S[e.dataset.f]=e.dataset.f==='fee'?+e.value||0:e.value});adm().querySelectorAll('[data-ph]').forEach(e=>S.phones[e.dataset.ph]=e.value);adm().querySelectorAll('[data-pw]').forEach(e=>S.pw[e.dataset.pw]=e.checked)}async function packImg(file){const bm=await createImageBitmap(file),k=Math.min(1,560/bm.width),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);let q=.8,u;do{u=cv.toDataURL('image/jpeg',q);q-=.1}while(u.length>150000&&q>.3);return u;}async function reloadAll(){await loadSite();admRender()}adm().addEventListener('input',e=>{if(e.target.dataset.x==='uq'||e.target.dataset.x==='oq'){const key=e.target.dataset.x==='uq'?'q':'oq';A[key]=e.target.value;const p=e.target.selectionStart;admRender();const n=adm().querySelector(`[data-x="${e.target.dataset.x}"]`);if(n){n.focus();n.setSelectionRange(p,p)}}});adm().addEventListener('change',async e=>{const t=e.target;window._act=t.dataset.x==='ost'?SENS.ost:null;if(t.dataset.x==='ofilter'){A.ost=t.value;admRender();return}if(t.dataset.x==='ost'){const id=t.dataset.id;await run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',id),{status:t.value});const o=A.orders.find(x=>x.id===id);if(o)o.status=t.value;admRender()},'تم تحديث حالة الطلب');return}if(t.dataset.up&&t.files[0]){const id=t.dataset.up;await run(async()=>{A.imgs[id]=await packImg(t.files[0]);A.open=id;admRender()},'تم تجهيز الصورة — اضغط «حفظ الصنف»')}});adm().addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.cup&&t.files&&t.files[0]){const cid=t.dataset.cup;await run(async()=>{A.imgs['cat_'+cid]=await packImg(t.files[0]);admRender()},'تم تجهيز الصورة — اضغط «حفظ القسم»')}});adm().addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b||b.matches('input,select'))return;const d=b.dataset,id=d.id;const uu=A.users.find(u=>u.id===id);window._act=SENS[d.x]?SENS[d.x]+(uu&&uu.email?' — '+uu.email:''):null;const U=()=>A.users.find(u=>u.id===id);switch(d.x){case'tab':if(A.tab==='set')syncSet();A.tab=d.t;A.open=null;if(d.t==='wallet'&&!A.w.loaded){const tc=adm().querySelector('.admin-tab-content');if(tc)tc.innerHTML='<p class="empty">جارٍ التحميل…</p>';await walletLoad()}return admRender();case'reload':return admOpen();case'cat':A.cat=+d.c;A.open=null;return admRender();case'seed':if(!confirm('نشر المنيو الحالي على قاعدة البيانات؟'))return;return run(async()=>{await seedMenu();await reloadAll()},'تم نشر المنيو — أصبح مشتركًا بين كل الزوار');case'ac':{const n=prompt('اسم القسم الجديد');if(!n||!n.trim())return;return run(async()=>{const{fs,db}=await loadFB(),r=await fs.addDoc(fs.collection(db,'cats'),{name:n.trim().slice(0,40),icon:'🍽️',order:Date.now()});await loadSite();A.cat=D.cats.findIndex(c=>c.id===r.id);admRender()},'تمت إضافة القسم')}case'csave':{const r=b.closest('[data-cat]'),name=gv(r,'cname').trim(),icon=gv(r,'cicon').trim()||'🍽️';if(!name)return msg('اكتب اسم القسم',false);return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'cats',id),{name:name.slice(0,40),icon:icon.slice(0,8),...(A.imgs['cat_'+id]!==undefined?{img:A.imgs['cat_'+id]}:{})});await reloadAll()},'تم حفظ القسم')}case'cdel':{const c=D.cats.find(x=>x.id===id);if(!c||!confirm(`حذف القسم «${c.name}» بكل أصنافه (${c.items.length})؟`))return;return run(async()=>{const{fs,db}=await loadFB(),bt=fs.writeBatch(db);c.items.forEach(i=>bt.delete(fs.doc(db,'items',i.id)));bt.delete(fs.doc(db,'cats',id));await bt.commit();A.cat=0;await reloadAll()},'تم حذف القسم')}case'ai':return run(async()=>{const{fs,db}=await loadFB(),r=await fs.addDoc(fs.collection(db,'items'),{cat:id,n:'صنف جديد',d:'',p:[0],l:[''],o:0,h:0,order:Date.now()});A.open=r.id;await reloadAll()},'تمت إضافة صنف — عدّله ثم احفظ');case'isave':{const r=b.closest('[data-i]'),n=gv(r,'n').trim();if(!n)return msg('اكتب اسم الصنف',false);const p=nums(gv(r,'p'));let l=gv(r,'l').split(/[,،]/).map(s=>s.trim());while(l.length<p.length)l.push('');l=l.slice(0,p.length);const it=D.cats.flatMap(c=>c.items).find(x=>x.id===id),img=A.imgs[id]!==undefined?A.imgs[id]:(it&&it.img||'');return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'items',id),{n:n.slice(0,80),d:gv(r,'d').slice(0,200),p,l,o:gv(r,'o')?1:0,h:gv(r,'h')?1:0,img});delete A.imgs[id];A.open=id;await reloadAll()},'تم حفظ الصنف')}case'crimg':A.imgs['cat_'+id]='';return admRender();case'rimg':A.imgs[id]='';A.open=id;return admRender();case'idel':if(!confirm('حذف هذا الصنف؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'items',id));A.open=null;await reloadAll()},'تم حذف الصنف');case'ap':syncSet();A.set.phones.push('');A.set.pw.push(false);return admRender();case'dp':syncSet();A.set.phones.splice(+id,1);A.set.pw.splice(+id,1);return admRender();case'sset':{syncSet();const S=pickSet(A.set);if(S.phone&&!/^\+?[0-9\s-]{10,16}$/.test(S.phone))return msg('رقم واتساب غير صحيح',false);for(const k of['fb','ig','tt','map'])if(S[k]&&!/^https?:\/\//i.test(S[k]))return msg('الرابط لازم يبدأ بـ https://',false);return run(async()=>{const{fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'site','config'),{...S,updatedAt:fs.serverTimestamp()},{merge:true});Object.assign(D,S);A.set=pickSet(D);refreshUI();admRender()},'تم حفظ الإعدادات')}case'porder':{const po=A.orders.find(x=>x.id===id);if(!po)return msg('الطلب مش موجود',false);AK.printOrder(po);return}case'pall':{const pl=ordList();if(!pl.length)return msg('مفيش طلبات في القائمة الحالية',false);AK.printOrders(pl);return}case'odel':if(!confirm('حذف الطلب نهائيًا؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'orders',id));A.orders=A.orders.filter(o=>o.id!==id);admRender()},'تم حذف الطلب');case'usave':{const r=b.closest('[data-u]'),name=gv(r,'name').trim(),phone=gv(r,'phone').trim();if(name.length<2)return msg('الاسم قصير',false);if(!validPhone(phone))return msg('رقم الهاتف غير صحيح',false);return run(async()=>{const{fs,db}=await loadFB(),v={name,phone,address:gv(r,'address').trim(),updatedAt:fs.serverTimestamp()};await fs.updateDoc(fs.doc(db,'users',id),v);Object.assign(U(),v);A.open=id;admRender()},'تم حفظ بيانات المستخدم')}case'ublock':{const u=U(),nv=!u.blocked;return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'users',id),{blocked:nv,updatedAt:fs.serverTimestamp()});u.blocked=nv;A.open=id;admRender()},nv?'تم إيقاف الحساب':'تم تفعيل الحساب')}case'udel':{const u=U();if(!confirm(`حذف حساب «${u.name||u.email}»؟ لن يتمكن من الدخول مرة أخرى.`))return;return run(async()=>{const{fs,db}=await loadFB(),bt=fs.writeBatch(db);bt.set(fs.doc(db,'deletedUsers',id),{email:u.email||'',at:fs.serverTimestamp()});bt.delete(fs.doc(db,'users',id));if(A.admins.some(a=>a.id===id))bt.delete(fs.doc(db,'admins',id));await bt.commit();A.users=A.users.filter(x=>x.id!==id);A.admins=A.admins.filter(x=>x.id!==id);admRender()},'تم حذف الحساب')}case'uadm':{const u=U(),isA=A.admins.some(a=>a.id===id);return run(async()=>{const{fs,db}=await loadFB();if(isA){await fs.deleteDoc(fs.doc(db,'admins',id));A.admins=A.admins.filter(a=>a.id!==id)}else{await fs.setDoc(fs.doc(db,'admins',id),{email:u.email||'',at:fs.serverTimestamp()});A.admins.push({id,email:u.email})}A.open=id;admRender()},isA?'تمت إزالة صلاحية المدير':'تمت ترقية المستخدم لمدير')}case'addadm':{const em=gv(adm(),'newadm').trim().toLowerCase();if(!validEmail(em))return msg('الإيميل مش صح',false);const u=A.users.find(x=>(x.email||'').toLowerCase()===em);if(!u)return msg('لا يوجد مستخدم مسجّل بهذا البريد',false);return run(async()=>{const{fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'admins',u.id),{email:u.email,at:fs.serverTimestamp()});if(!A.admins.some(a=>a.id===u.id))A.admins.push({id:u.id,email:u.email});admRender()},'تمت إضافة المدير')}case'radm':if(!confirm('إزالة صلاحية هذا المدير؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'admins',id));A.admins=A.admins.filter(a=>a.id!==id);admRender()},'تمت إزالة الصلاحية');}});const nf=n=>Number(n||0).toLocaleString('ar-EG');const TXN={signup:['🎁','هدية التسجيل'],admin_add:['➕','إضافة من الإدارة'],admin_deduct:['➖','خصم من الإدارة'],purchase:['🛒','شراء من المحفظة'],refund:['↩️','استرجاع نقاط طلب ملغي']};AK.w={balance:0,earned:0,spent:0};AK.tx=[];AK.useAmt=0;let wUn=[],wTok=0;function unwatchWallet(){wTok++;wUn.forEach(f=>{try{f()}catch(e){}});wUn=[];AK.w={balance:0,earned:0,spent:0};AK.tx=[];AK.useAmt=0}async function watchWallet(){unwatchWallet();const my=wTok,uid=AK.user.uid;try{const{fs,db}=await loadFB();if(my!==wTok)return;wUn.push(fs.onSnapshot(fs.doc(db,'wallets',uid),s=>{const d=s.exists()?s.data():{};AK.w={balance:+d.balance||0,earned:+d.earned||0,spent:+d.spent||0};walletUI();welcomeBonus(d)},e=>console.warn('wallet',e)));wUn.push(fs.onSnapshot(fs.query(fs.collection(db,'walletTx'),fs.where('uid','==',uid)),s=>{AK.tx=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));walletUI()},e=>console.warn('walletTx',e)));}catch(e){console.warn(e)}}function welcomeBonus(d){try{const k='akWB_'+AK.user.uid;if(d.signupBonus&&!localStorage.getItem(k)){localStorage.setItem(k,'1');if(Date.now()-ms(d.createdAt)<6e5)msg('🎁 مبروك! حصلت على 5 نقاط هدية (= 5 جنيه) في محفظتك')}}catch(e){}}const txRow=t=>{const m=TXN[t.type]||['•',t.type||'عملية'],pos=(+t.amount||0)>0;return`<div class="wl-tx"><span class="wl-ic ${pos?'p':'n'}">${m[0]}</span><div class="wl-tm"><b>${m[1]}</b>${t.reason&&t.type!=='signup'?`<small>${esc(t.reason)}</small>`:''}${t.orderNo?`<small>طلب #${esc(t.orderNo)}</small>`:''}<small>${fdate(t.createdAt)} • الرصيد بعدها ${nf(t.balanceAfter)} نقطة</small></div><b class="wl-am ${pos?'p':'n'}" dir="ltr">${pos?'+':'−'}${nf(Math.abs(+t.amount||0))}</b></div>`};function walletUI(){const b=AK.w.balance,set=(id,v)=>{const e=$i(id);if(e)e.textContent=v};set('akPts',nf(b));set('akPtsEgp',nf(b));set('wlBal',nf(b));set('wlEgp',nf(b));set('wlEarned',nf(AK.w.earned));set('wlSpent',nf(AK.w.spent));const L=$i('wlList');if(L)L.innerHTML=AK.tx.length?AK.tx.map(txRow).join(''):'<p class="empty">لا توجد عمليات على محفظتك بعد.</p>';try{window.ptsCart()}catch(e){}}function userCard(){const p=AK.profile||{},u=AK.user,ph=p.photo||u.photoURL||'';['akAvatar','akAvatar2'].forEach(id=>{const e=$i(id);if(e)e.innerHTML=ph?`<img src="${esc(ph)}" alt="" style="width:100%;height:100%;object-fit:cover">`:'👤'});$i('pfEmail').value=u.email||'';}$i('pfPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;run(async()=>{const bm=await createImageBitmap(f),k=Math.min(1,160/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const photo=cv.toDataURL('image/jpeg',.75),{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'users',AK.user.uid),{photo,updatedAt:fs.serverTimestamp()});AK.profile={...AK.profile,photo};userCard()},'تم تحديث صورة الحساب');e.target.value=''};$i('akBurger').onclick=()=>document.querySelector('.ak-dashboard').classList.toggle('menu-open');$i('akScrim').onclick=()=>document.querySelector('.ak-dashboard').classList.remove('menu-open');$i('akSetLogout').onclick=()=>$i('authLogout').click();window.ptsCart=function(total){const box=$i('ptsBox');if(!box)return;if(total==null)total=sub()+fee();const b=AK.w.balance;if(!AK.user||!cart.length||b<=0||total<=0){AK.useAmt=0;box.innerHTML='';return}const max=Math.min(b,total);AK.useAmt=Math.min(Math.floor(AK.useAmt||0),max);box.innerHTML=`<div class="pt-box"><label class="pt-on"><input type="checkbox" id="ptOn" ${AK.useAmt>0?'checked':''}> 💰 استخدم رصيد نقاطك <b>(${nf(b)} نقطة = ${nf(b)} ج.م)</b></label>${AK.useAmt>0?`<div class="pt-row"><input id="ptAmt" type="number" min="1" max="${max}" step="1" value="${AK.useAmt}" inputmode="numeric"><button type="button" class="btn sm" id="ptMax">الحد الأقصى ${nf(max)}</button></div><div class="tot fin"><span>المتبقي للدفع</span><span>${total-AK.useAmt} ج.م</span></div>`:''}</div>`;};$i('ptsBox').addEventListener('change',e=>{const t=sub()+fee(),max=Math.min(AK.w.balance,t);if(e.target.id==='ptOn')AK.useAmt=e.target.checked?max:0;if(e.target.id==='ptAmt')AK.useAmt=Math.max(0,Math.min(Math.floor(+e.target.value||0),max));window.ptsCart(t);});$i('ptsBox').addEventListener('click',e=>{if(e.target.id==='ptMax'){AK.useAmt=Math.min(AK.w.balance,sub()+fee());window.ptsCart()}});AK.walletUse=()=>AK.user?Math.max(0,Math.min(Math.floor(AK.useAmt||0),AK.w.balance,sub()+fee())):0;AK.placePointsOrder=async o=>{busy(1);try{const{fn,fns}=await loadFB();await fn.httpsCallable(fns,'placeOrder')({no:String(o.no||'').slice(0,40),name:String(o.n||'').trim().slice(0,80),phone:String(o.p||'').trim().slice(0,20),type:o.t,address:String(o.a||'').slice(0,300),notes:String(o.nt||'').slice(0,500),subtotal:+o.s||0,fee:+o.f||0,total:(+o.s||0)+(+o.f||0),usePoints:Math.max(0,Math.floor(+o.up||0)),items:cart.map(x=>({id:String(x.id||'').slice(0,120),n:String(x.n||'').slice(0,80),v:String(x.v||'').slice(0,80),p:+x.p||0,q:Math.max(1,Math.floor(+x.q||1)),x:String(x.x||'').slice(0,200)}))});AK.useAmt=0;return true;}catch(e){console.error(e);msg(errMsg(e),false);return false}finally{busy(0)}};A.w={wallets:{},tx:[],sel:null,selTx:[],q:'',loaded:false,err:null};async function walletLoad(){try{const{fs,db}=await loadFB();const[ws,ts]=await Promise.all([fs.getDocs(fs.collection(db,'wallets')),fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.orderBy('createdAt','desc'),fs.limit(40)))]);A.w.wallets={};ws.docs.forEach(d=>A.w.wallets[d.id]=d.data());A.w.tx=ts.docs.map(d=>({id:d.id,...d.data()}));A.w.loaded=true;A.w.err=null;}catch(e){console.error(e);A.w.err=e}}async function walletSelLoad(){if(!A.w.sel)return;try{const{fs,db}=await loadFB();const s=await fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.where('uid','==',A.w.sel)));A.w.selTx=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt))}catch(e){console.error(e);A.w.selTx=[]}}const nameOf=u=>esc(u.name||(u.email||'').split('@')[0]||'عميل');function wList(){const q=A.w.q.trim().toLowerCase();const L=A.users.filter(u=>!q||((u.name||'')+' '+(u.email||'')).toLowerCase().includes(q)).slice(0,15);return L.length?L.map(u=>`<button type="button" class="wa-user ${A.w.sel===u.id?'on':''}" data-w="sel" data-id="${u.id}"><span><b>${nameOf(u)}</b><br><small dir="ltr">${esc(u.email||'')}</small></span><b>${nf((A.w.wallets[u.id]||{}).balance)} نقطة</b></button>`).join(''):'<p class="empty">لا يوجد عميل مطابق.</p>';}function tWallet(){const W=A.w,ws=Object.values(W.wallets),sum=k=>ws.reduce((s,x)=>s+(+x[k]||0),0);const card=(i,n,l)=>`<article class="dash-stat"><span>${i}</span><div><small>${l}</small><b>${nf(n)}</b><em>نقطة</em></div></article>`;const u=W.sel&&A.users.find(x=>x.id===W.sel),bal=u?+((W.wallets[u.id]||{}).balance)||0:0;const err=W.err?`<div class="ac"><span class="errmsg">⚠ ${esc(errMsg(W.err))}</span></div>`:'';const panel=u?`<section class="ac"><h3>💼 محفظة ${nameOf(u)}</h3><small class="mut" dir="ltr">${esc(u.email||'')}</small><div class="tot fin"><span>الرصيد الحالي</span><span>${nf(bal)} نقطة = ${nf(bal)} ج.م</span></div>
+ <section class="ac"><h3>➕ إضافة مدير</h3>${fld('بريد مستخدم مسجّل بالموقع','newadm','',{dir:'ltr',ph:'name@example.com'})}<button class="btn sm gold2" data-x="addadm">إضافة كمدير</button><small class="mut">المستخدم لازم يكون سجّل حساب في الموقع أولًا.</small></section>`;}const gv=(root,f)=>{const e=root.querySelector(`[data-f="${f}"]`);return e?(e.type==='checkbox'?e.checked:e.value):''};const nums=v=>{const a=String(v).split(/[,،]/).map(parseFloat).filter(x=>!isNaN(x));return a.length?a:[0]};function syncSet(){const S=A.set;adm().querySelectorAll('input[data-f]').forEach(e=>{if(e.closest('.ac')&&A.tab==='set')S[e.dataset.f]=e.dataset.f==='fee'?+e.value||0:e.value});adm().querySelectorAll('[data-ph]').forEach(e=>S.phones[e.dataset.ph]=e.value);adm().querySelectorAll('[data-pw]').forEach(e=>S.pw[e.dataset.pw]=e.checked)}async function packImg(file){const bm=await createImageBitmap(file),k=Math.min(1,560/bm.width),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);let q=.8,u;do{u=cv.toDataURL('image/jpeg',q);q-=.1}while(u.length>150000&&q>.3);return u;}async function reloadAll(){await loadSite();admRender()}adm().addEventListener('input',e=>{if(e.target.dataset.x==='uq'||e.target.dataset.x==='oq'){const key=e.target.dataset.x==='uq'?'q':'oq';A[key]=e.target.value;const p=e.target.selectionStart;admRender();const n=adm().querySelector(`[data-x="${e.target.dataset.x}"]`);if(n){n.focus();n.setSelectionRange(p,p)}}});adm().addEventListener('change',async e=>{const t=e.target;window._act=t.dataset.x==='ost'?SENS.ost:null;if(t.dataset.x==='ofilter'){A.ost=t.value;admRender();return}if(t.dataset.x==='ost'){const id=t.dataset.id;await run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',id),{status:t.value});const o=A.orders.find(x=>x.id===id);if(o)o.status=t.value;admRender()},'تم تحديث حالة الطلب');return}if(t.dataset.up&&t.files[0]){const id=t.dataset.up;await run(async()=>{A.imgs[id]=await packImg(t.files[0]);A.open=id;admRender()},'تم تجهيز الصورة — اضغط «حفظ الصنف»')}});adm().addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.cup&&t.files&&t.files[0]){const cid=t.dataset.cup;await run(async()=>{A.imgs['cat_'+cid]=await packImg(t.files[0]);admRender()},'تم تجهيز الصورة — اضغط «حفظ القسم»')}});adm().addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b||b.matches('input,select'))return;const d=b.dataset,id=d.id;const uu=A.users.find(u=>u.id===id);window._act=SENS[d.x]?SENS[d.x]+(uu&&uu.email?' — '+uu.email:''):null;const U=()=>A.users.find(u=>u.id===id);switch(d.x){case'tab':if(A.tab==='set')syncSet();A.tab=d.t;A.open=null;if(d.t==='wallet'&&!A.w.loaded){const tc=adm().querySelector('.admin-tab-content');if(tc)tc.innerHTML='<p class="empty">جارٍ التحميل…</p>';await walletLoad()}return admRender();case'reload':return admOpen();case'cat':A.cat=+d.c;A.open=null;return admRender();case'seed':if(!confirm('نشر المنيو الحالي على قاعدة البيانات؟'))return;return run(async()=>{await seedMenu();await reloadAll()},'تم نشر المنيو — أصبح مشتركًا بين كل الزوار');case'ac':{const n=prompt('اسم القسم الجديد');if(!n||!n.trim())return;return run(async()=>{const{fs,db}=await loadFB(),r=await fs.addDoc(fs.collection(db,'cats'),{name:n.trim().slice(0,40),icon:'🍽️',order:Date.now()});await loadSite();A.cat=D.cats.findIndex(c=>c.id===r.id);admRender()},'تمت إضافة القسم')}case'csave':{const r=b.closest('[data-cat]'),name=gv(r,'cname').trim(),icon=gv(r,'cicon').trim()||'🍽️';if(!name)return msg('اكتب اسم القسم',false);return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'cats',id),{name:name.slice(0,40),icon:icon.slice(0,8),...(A.imgs['cat_'+id]!==undefined?{img:A.imgs['cat_'+id]}:{})});await reloadAll()},'تم حفظ القسم')}case'cdel':{const c=D.cats.find(x=>x.id===id);if(!c||!confirm(`حذف القسم «${c.name}» بكل أصنافه (${c.items.length})؟`))return;return run(async()=>{const{fs,db}=await loadFB(),bt=fs.writeBatch(db);c.items.forEach(i=>bt.delete(fs.doc(db,'items',i.id)));bt.delete(fs.doc(db,'cats',id));await bt.commit();A.cat=0;await reloadAll()},'تم حذف القسم')}case'ai':return run(async()=>{const{fs,db}=await loadFB(),r=await fs.addDoc(fs.collection(db,'items'),{cat:id,n:'صنف جديد',d:'',p:[0],l:[''],o:0,h:0,order:Date.now()});A.open=r.id;await reloadAll()},'تمت إضافة صنف — عدّله ثم احفظ');case'isave':{const r=b.closest('[data-i]'),n=gv(r,'n').trim();if(!n)return msg('اكتب اسم الصنف',false);const p=nums(gv(r,'p'));let l=gv(r,'l').split(/[,،]/).map(s=>s.trim());while(l.length<p.length)l.push('');l=l.slice(0,p.length);const it=D.cats.flatMap(c=>c.items).find(x=>x.id===id),img=A.imgs[id]!==undefined?A.imgs[id]:(it&&it.img||'');return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'items',id),{n:n.slice(0,80),d:gv(r,'d').slice(0,200),p,l,o:gv(r,'o')?1:0,h:gv(r,'h')?1:0,img});delete A.imgs[id];A.open=id;await reloadAll()},'تم حفظ الصنف')}case'crimg':A.imgs['cat_'+id]='';return admRender();case'rimg':A.imgs[id]='';A.open=id;return admRender();case'idel':if(!confirm('حذف هذا الصنف؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'items',id));A.open=null;await reloadAll()},'تم حذف الصنف');case'ap':syncSet();A.set.phones.push('');A.set.pw.push(false);return admRender();case'dp':syncSet();A.set.phones.splice(+id,1);A.set.pw.splice(+id,1);return admRender();case'sset':{syncSet();const S=pickSet(A.set);if(S.phone&&!/^\+?[0-9\s-]{10,16}$/.test(S.phone))return msg('رقم واتساب غير صحيح',false);for(const k of['fb','ig','tt','map'])if(S[k]&&!/^https?:\/\//i.test(S[k]))return msg('الرابط لازم يبدأ بـ https://',false);return run(async()=>{const{fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'site','config'),{...S,updatedAt:fs.serverTimestamp()},{merge:true});Object.assign(D,S);A.set=pickSet(D);refreshUI();admRender()},'تم حفظ الإعدادات')}case'porder':{const po=A.orders.find(x=>x.id===id);if(!po)return msg('الطلب مش موجود',false);AK.printOrder(po);return}case'pall':{const pl=ordList();if(!pl.length)return msg('مفيش طلبات في القائمة الحالية',false);AK.printOrders(pl);return}case'odel':if(!confirm('حذف الطلب نهائيًا؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'orders',id));A.orders=A.orders.filter(o=>o.id!==id);admRender()},'تم حذف الطلب');case'usave':{const r=b.closest('[data-u]'),name=gv(r,'name').trim(),phone=gv(r,'phone').trim();if(name.length<2)return msg('الاسم قصير',false);if(!validPhone(phone))return msg('رقم الهاتف غير صحيح',false);return run(async()=>{const{fs,db}=await loadFB(),v={name,phone,address:gv(r,'address').trim(),updatedAt:fs.serverTimestamp()};await fs.updateDoc(fs.doc(db,'users',id),v);Object.assign(U(),v);A.open=id;admRender()},'تم حفظ بيانات المستخدم')}case'ublock':{const u=U(),nv=!u.blocked;return run(async()=>{const{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'users',id),{blocked:nv,updatedAt:fs.serverTimestamp()});u.blocked=nv;A.open=id;admRender()},nv?'تم إيقاف الحساب':'تم تفعيل الحساب')}case'udel':{const u=U();if(!confirm(`حذف حساب «${u.name||u.email}»؟ لن يتمكن من الدخول مرة أخرى.`))return;return run(async()=>{const{fs,db}=await loadFB(),bt=fs.writeBatch(db);bt.set(fs.doc(db,'deletedUsers',id),{email:u.email||'',at:fs.serverTimestamp()});bt.delete(fs.doc(db,'users',id));if(A.admins.some(a=>a.id===id))bt.delete(fs.doc(db,'admins',id));await bt.commit();A.users=A.users.filter(x=>x.id!==id);A.admins=A.admins.filter(x=>x.id!==id);admRender()},'تم حذف الحساب')}case'uadm':{const u=U(),isA=A.admins.some(a=>a.id===id);return run(async()=>{const{fs,db}=await loadFB();if(isA){await fs.deleteDoc(fs.doc(db,'admins',id));A.admins=A.admins.filter(a=>a.id!==id)}else{await fs.setDoc(fs.doc(db,'admins',id),{email:u.email||'',at:fs.serverTimestamp()});A.admins.push({id,email:u.email})}A.open=id;admRender()},isA?'تمت إزالة صلاحية المدير':'تمت ترقية المستخدم لمدير')}case'addadm':{const em=gv(adm(),'newadm').trim().toLowerCase();if(!validEmail(em))return msg('الإيميل مش صح',false);const u=A.users.find(x=>(x.email||'').toLowerCase()===em);if(!u)return msg('لا يوجد مستخدم مسجّل بهذا البريد',false);return run(async()=>{const{fs,db}=await loadFB();await fs.setDoc(fs.doc(db,'admins',u.id),{email:u.email,at:fs.serverTimestamp()});if(!A.admins.some(a=>a.id===u.id))A.admins.push({id:u.id,email:u.email});admRender()},'تمت إضافة المدير')}case'radm':if(!confirm('إزالة صلاحية هذا المدير؟'))return;return run(async()=>{const{fs,db}=await loadFB();await fs.deleteDoc(fs.doc(db,'admins',id));A.admins=A.admins.filter(a=>a.id!==id);admRender()},'تمت إزالة الصلاحية');}});const nf=n=>Number(n||0).toLocaleString('ar-EG');const TXN={signup:['🎁','هدية التسجيل'],admin_add:['➕','إضافة من الإدارة'],admin_deduct:['➖','خصم من الإدارة'],purchase:['🛒','شراء من المحفظة'],refund:['↩️','استرجاع نقاط طلب ملغي']};AK.w={balance:0,earned:0,spent:0};AK.tx=[];AK.useAmt=0;let wUn=[],wTok=0;function unwatchWallet(){wTok++;wUn.forEach(f=>{try{f()}catch(e){}});wUn=[];AK.w={balance:0,earned:0,spent:0};AK.tx=[];AK.useAmt=0}async function watchWallet(){unwatchWallet();const my=wTok,uid=AK.user.uid;try{const{fs,db}=await loadFB();if(my!==wTok)return;wUn.push(fs.onSnapshot(fs.doc(db,'wallets',uid),s=>{const d=s.exists()?s.data():{};AK.w={balance:+d.balance||0,earned:+d.earned||0,spent:+d.spent||0};walletUI();welcomeBonus(d)},e=>console.warn('wallet',e)));wUn.push(fs.onSnapshot(fs.query(fs.collection(db,'walletTx'),fs.where('uid','==',uid)),s=>{AK.tx=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));walletUI()},e=>console.warn('walletTx',e)));}catch(e){console.warn(e)}}function welcomeBonus(d){try{const k='akWB_'+AK.user.uid;if(d.signupBonus&&!localStorage.getItem(k)){localStorage.setItem(k,'1');if(Date.now()-ms(d.createdAt)<6e5)msg('🎁 مبروك! حصلت على 5 نقاط هدية (= 5 جنيه) في محفظتك')}}catch(e){}}const txRow=t=>{const m=TXN[t.type]||['•',t.type||'عملية'],pos=(+t.amount||0)>0;return`<div class="wl-tx"><span class="wl-ic ${pos?'p':'n'}">${m[0]}</span><div class="wl-tm"><b>${m[1]}</b>${t.reason&&t.type!=='signup'?`<small>${esc(t.reason)}</small>`:''}${t.orderNo?`<small>طلب #${esc(t.orderNo)}</small>`:''}<small>${fdate(t.createdAt)} • الرصيد بعدها ${nf(t.balanceAfter)} نقطة</small></div><b class="wl-am ${pos?'p':'n'}" dir="ltr">${pos?'+':'−'}${nf(Math.abs(+t.amount||0))}</b></div>`};function walletUI(){const b=AK.w.balance,set=(id,v)=>{const e=$i(id);if(e)e.textContent=v};set('akPts',nf(b));set('akPtsEgp',nf(b));set('wlBal',nf(b));set('wlEgp',nf(b));set('wlEarned',nf(AK.w.earned));set('wlSpent',nf(AK.w.spent));const L=$i('wlList');if(L)L.innerHTML=AK.tx.length?AK.tx.map(txRow).join(''):'<p class="empty">لا توجد عمليات على محفظتك بعد.</p>';try{window.ptsCart()}catch(e){}}function userCard(){const p=AK.profile||{},u=AK.user,ph=p.photo||u.photoURL||'';['akAvatar','akAvatar2'].forEach(id=>{const e=$i(id);if(e)e.innerHTML=ph?`<img src="${esc(ph)}" alt="" style="width:100%;height:100%;object-fit:cover">`:'👤'});const _em=u.email||'',_ie=/@phone\.abokarim\.app$/i.test(_em);$i('pfEmail').value=_ie?'':_em;$i('pfEmail').placeholder=_ie?'مفيش إيميل مسجل':'';}$i('pfPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;run(async()=>{const bm=await createImageBitmap(f),k=Math.min(1,160/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const photo=cv.toDataURL('image/jpeg',.75),{fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'users',AK.user.uid),{photo,updatedAt:fs.serverTimestamp()});AK.profile={...AK.profile,photo};userCard()},'تم تحديث صورة الحساب');e.target.value=''};$i('akBurger').onclick=()=>document.querySelector('.ak-dashboard').classList.toggle('menu-open');$i('akScrim').onclick=()=>document.querySelector('.ak-dashboard').classList.remove('menu-open');$i('akSetLogout').onclick=()=>$i('authLogout').click();window.ptsCart=function(total){const box=$i('ptsBox');if(!box)return;if(total==null)total=sub()+fee();const b=AK.w.balance;if(!AK.user||!cart.length||b<=0||total<=0){AK.useAmt=0;box.innerHTML='';return}const max=Math.min(b,total);AK.useAmt=Math.min(Math.floor(AK.useAmt||0),max);box.innerHTML=`<div class="pt-box"><label class="pt-on"><input type="checkbox" id="ptOn" ${AK.useAmt>0?'checked':''}> 💰 استخدم رصيد نقاطك <b>(${nf(b)} نقطة = ${nf(b)} ج.م)</b></label>${AK.useAmt>0?`<div class="pt-row"><input id="ptAmt" type="number" min="1" max="${max}" step="1" value="${AK.useAmt}" inputmode="numeric"><button type="button" class="btn sm" id="ptMax">الحد الأقصى ${nf(max)}</button></div><div class="tot fin"><span>المتبقي للدفع</span><span>${total-AK.useAmt} ج.م</span></div>`:''}</div>`;};$i('ptsBox').addEventListener('change',e=>{const t=sub()+fee(),max=Math.min(AK.w.balance,t);if(e.target.id==='ptOn')AK.useAmt=e.target.checked?max:0;if(e.target.id==='ptAmt')AK.useAmt=Math.max(0,Math.min(Math.floor(+e.target.value||0),max));window.ptsCart(t);});$i('ptsBox').addEventListener('click',e=>{if(e.target.id==='ptMax'){AK.useAmt=Math.min(AK.w.balance,sub()+fee());window.ptsCart()}});AK.walletUse=()=>AK.user?Math.max(0,Math.min(Math.floor(AK.useAmt||0),AK.w.balance,sub()+fee())):0;AK.placePointsOrder=async o=>{busy(1);try{const{fn,fns}=await loadFB();await fn.httpsCallable(fns,'placeOrder')({no:String(o.no||'').slice(0,40),name:String(o.n||'').trim().slice(0,80),phone:String(o.p||'').trim().slice(0,20),type:o.t,address:String(o.a||'').slice(0,300),notes:String(o.nt||'').slice(0,500),subtotal:+o.s||0,fee:+o.f||0,total:(+o.s||0)+(+o.f||0),usePoints:Math.max(0,Math.floor(+o.up||0)),items:cart.map(x=>({id:String(x.id||'').slice(0,120),n:String(x.n||'').slice(0,80),v:String(x.v||'').slice(0,80),p:+x.p||0,q:Math.max(1,Math.floor(+x.q||1)),x:String(x.x||'').slice(0,200)}))});AK.useAmt=0;return true;}catch(e){console.error(e);msg(errMsg(e),false);return false}finally{busy(0)}};A.w={wallets:{},tx:[],sel:null,selTx:[],q:'',loaded:false,err:null};async function walletLoad(){try{const{fs,db}=await loadFB();const[ws,ts]=await Promise.all([fs.getDocs(fs.collection(db,'wallets')),fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.orderBy('createdAt','desc'),fs.limit(40)))]);A.w.wallets={};ws.docs.forEach(d=>A.w.wallets[d.id]=d.data());A.w.tx=ts.docs.map(d=>({id:d.id,...d.data()}));A.w.loaded=true;A.w.err=null;}catch(e){console.error(e);A.w.err=e}}async function walletSelLoad(){if(!A.w.sel)return;try{const{fs,db}=await loadFB();const s=await fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.where('uid','==',A.w.sel)));A.w.selTx=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt))}catch(e){console.error(e);A.w.selTx=[]}}const nameOf=u=>esc(u.name||(u.email||'').split('@')[0]||'عميل');function wList(){const q=A.w.q.trim().toLowerCase();const L=A.users.filter(u=>!q||((u.name||'')+' '+(u.email||'')).toLowerCase().includes(q)).slice(0,15);return L.length?L.map(u=>`<button type="button" class="wa-user ${A.w.sel===u.id?'on':''}" data-w="sel" data-id="${u.id}"><span><b>${nameOf(u)}</b><br><small dir="ltr">${esc(u.email||'')}</small></span><b>${nf((A.w.wallets[u.id]||{}).balance)} نقطة</b></button>`).join(''):'<p class="empty">لا يوجد عميل مطابق.</p>';}function tWallet(){const W=A.w,ws=Object.values(W.wallets),sum=k=>ws.reduce((s,x)=>s+(+x[k]||0),0);const card=(i,n,l)=>`<article class="dash-stat"><span>${i}</span><div><small>${l}</small><b>${nf(n)}</b><em>نقطة</em></div></article>`;const u=W.sel&&A.users.find(x=>x.id===W.sel),bal=u?+((W.wallets[u.id]||{}).balance)||0:0;const err=W.err?`<div class="ac"><span class="errmsg">⚠ ${esc(errMsg(W.err))}</span></div>`:'';const panel=u?`<section class="ac"><h3>💼 محفظة ${nameOf(u)}</h3><small class="mut" dir="ltr">${esc(u.email||'')}</small><div class="tot fin"><span>الرصيد الحالي</span><span>${nf(bal)} نقطة = ${nf(bal)} ج.م</span></div>
   <div class="wa-box"><div class="af"><label>عدد النقاط</label><input id="wAmt" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 10"></div><div class="af"><label>سبب العملية (مطلوب)</label><input id="wWhy" maxlength="200" placeholder="مثال: تعويض عن تأخير الطلب"></div><div class="wa-row"><button class="btn gold2" data-w="add">➕ إضافة نقاط</button><button class="btn danger" data-w="deduct">➖ خصم نقاط</button></div></div>
   <h3>سجل معاملات العميل</h3>${W.selTx.length?W.selTx.map(t=>txRow(t)+(t.by&&t.by!=='system'?`<small class="mut" dir="ltr" style="display:block;padding:0 54px 6px">بواسطة: ${esc(t.byEmail||t.by)}</small>`:'')).join(''):'<p class="empty">لا توجد معاملات.</p>'}</section>`:'<div class="ac"><p class="empty">اختر عميلًا من القائمة لإدارة رصيده.</p></div>';return`${err}<div class="stg">${card('💰',sum('balance'),'إجمالي النقاط لدى العملاء')}${card('➕',sum('earned'),'إجمالي النقاط المضافة')}${card('➖',sum('spent'),'إجمالي النقاط المخصومة')}</div>
  <section class="ac"><h3>🔍 البحث عن عميل</h3><input id="wQ" placeholder="ابحث بالاسم أو الإيميل" value="${esc(W.q)}"><div class="wa-res" id="wRes">${wList()}</div></section>${panel}
@@ -238,5 +654,5 @@
 <script id="ak-feat-js">(function(){try{var $=function(s){return document.querySelector(s)};var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};var uid=null,unsub=null,S={},R={},N=[],inited=false,rateOrder=null,stars=0,sending=false;var LBL=['اضغط على النجوم','وحش','مش حلو','كويس','حلو','ممتاز'];var kN=function(){return'ak_n_'+uid},kS=function(){return'ak_s_'+uid},kR=function(){return'ak_r_'+uid};function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function say(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}function ago(ts){var d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000);if(m<1)return'دلوقتي';if(m<60)return'من '+m+' دقيقة';var h=Math.floor(m/60);if(h<24)return'من '+h+' ساعة';return'من '+Math.floor(h/24)+' يوم'}function text(o,st){var n='#'+esc(o.no||String(o.id).slice(0,6));if(st==='prep')return'طلبك '+n+' بيتحضّر دلوقتي 👨‍🍳';if(st==='ready')return o.type==='d'?'طلبك '+n+' جاهز وهيخرج لك دلوقتي 🛵':'طلبك '+n+' جاهز للاستلام ✅';if(st==='done')return'طلبك '+n+' وصل. بالهنا والشفا 🍽️';if(st==='cancel')return'طلبك '+n+' اتلغى';return null}function dot(){var u=N.filter(function(x){return!x.r}).length;var d=$('#akBell i');if(d)d.hidden=!u}function addN(o,st){var t=text(o,st);if(!t)return false;var id=o.id+':'+st;if(N.some(function(x){return x.id===id}))return false;N.unshift({id:id,o:o.id,s:st,t:t,ts:Date.now(),r:0});N=N.slice(0,30);sv(kN(),N);return true}function render(){var b=$('#akNL');if(!b)return;b.innerHTML=N.length?N.map(function(x,i){var can=x.s==='done'&&!R[x.o];return'<div class="akn-i'+(x.r?'':' new')+'"><b>'+x.t.replace(/#([^ ]+)/,function(m,a){return'#'+a})+'</b><small>'+ago(x.ts)+'</small>'+(can?'<button type="button" data-o="'+esc(x.o)+'">قيّم الطلب ⭐</button>':'')+'</div>'}).join(''):'<div class="akn-e">مفيش إشعارات لسه 🔔<br><small>هنبلغك هنا أول ما حالة طلبك تتغيّر.</small></div>'}function process(list){var changed=false,fresh=[],doneNew=null;list.forEach(function(o){var st=String(o.status||'new').toLowerCase(),prev=S[o.id];if(prev===undefined){S[o.id]=st;changed=true;if(inited&&st!=='new'){if(addN(o,st))fresh.push(o)}if(st==='done'&&!R[o.id]&&!R['p_'+o.id]){var c=o.createdAt&&o.createdAt.toMillis?o.createdAt.toMillis():0;if(inited||(c&&Date.now()-c<3*864e5))doneNew=o}}else if(prev!==st){S[o.id]=st;changed=true;if(addN(o,st))fresh.push(o);if(st==='done'&&!R[o.id]&&!R['p_'+o.id])doneNew=o}});if(changed)sv(kS(),S);inited=true;dot();if(fresh.length){var f=fresh[fresh.length-1];say('🔔 '+text(f,String(f.status||'').toLowerCase()).replace(/&#39;/g,"'"));}if(doneNew)askRate(doneNew)}function busy(){if(document.body.classList.contains('ak-gated'))return true;return!!document.querySelector('.sheet.open')}function askRate(o,force){var tries=0;(function go(){if(!force&&busy()&&tries++<40)return setTimeout(go,4000);if(R[o.id])return;openRate(o)})()}function openRate(o){rateOrder=o;stars=0;setStars(0);$('#akRC').value='';$('#akRE').textContent='';$('#akRT').textContent='قيّم طلبك #'+(o.no||String(o.id).slice(0,6));$('#akRB').disabled=true;R['p_'+o.id]=1;sv(kR(),R);openS('akRate')}function setStars(n){stars=n;[].forEach.call(document.querySelectorAll('#akRS button'),function(b){b.classList.toggle('on',+b.dataset.v<=n)});$('#akRL').textContent=LBL[n]||'';$('#akRB').disabled=!n}function sub(){var f=window.akLoadFB;if(!f||!uid)return;if(unsub){try{unsub()}catch(e){}unsub=null}f().then(function(x){var q=x.fs.query(x.fs.collection(x.db,'orders'),x.fs.where('uid','==',uid));unsub=x.fs.onSnapshot(q,function(s){process(s.docs.map(function(d){var v=d.data();v.id=d.id;return v}))},function(e){console.warn('ak-notif',e&&e.code)})}).catch(function(e){console.warn('ak-notif',e)})}function who(){var u=window.AK&&window.AK.user;return u&&u.uid||null}function tick(){var u=who();if(u===uid)return;if(unsub){try{unsub()}catch(e){}unsub=null}uid=u;S={};R={};N=[];inited=false;if(uid){S=ld(kS(),{});R=ld(kR(),{});N=ld(kN(),[]);inited=Object.keys(S).length>0;sub()}dot()}function install(){var old=$('#drBell');if(!old||$('#akBell'))return;var b=document.createElement('button');b.className='dr-bell';b.id='akBell';b.type='button';b.setAttribute('aria-label','الإشعارات');b.innerHTML='🔔<i hidden></i>';old.parentNode.insertBefore(b,old);b.onclick=function(){closeS('side');N.forEach(function(x){x.r=1});render();openS('akNotif');setTimeout(function(){sv(kN(),N);dot()},250)};$('#akNL').addEventListener('click',function(e){var t=e.target.closest('button[data-o]');if(!t)return;var id=t.dataset.o;closeS('akNotif');var o={id:id,no:''};N.forEach(function(x){if(x.o===id){var m=x.t.match(/#([^ ]+)/);if(m)o.no=m[1]}});setTimeout(function(){openRate(o)},250)});$('#akNClear').onclick=function(){N=[];sv(kN(),N);render();dot()};$('#akNSup').onclick=function(){closeS('akNotif');setTimeout(function(){if(typeof openSup==='function')openSup('u');else{var s=$('#drSup');if(s)s.click()}},200)};$('#akRS').addEventListener('click',function(e){var t=e.target.closest('button[data-v]');if(t)setStars(+t.dataset.v)});$('#akRX').onclick=function(){closeS('akRate')};$('#akRB').onclick=function(){if(sending||!stars||!rateOrder||!uid)return;sending=true;$('#akRB').disabled=true;$('#akRE').textContent='';var o=rateOrder,u=window.AK&&window.AK.user,p=(window.AK&&window.AK.profile)||{};window.akLoadFB().then(function(x){return x.fs.setDoc(x.fs.doc(x.db,'ratings',o.id),{orderId:o.id,orderNo:String(o.no||'').slice(0,40),uid:uid,userName:String(p.name||(u&&u.displayName)||o.name||'عميل').slice(0,80),itemName:'تقييم الطلب',stars:stars,comment:$('#akRC').value.trim().slice(0,300),status:'pending',reports:[],createdAt:x.fs.serverTimestamp()})}).then(function(){R[o.id]=1;sv(kR(),R);sending=false;closeS('akRate');say('شكرًا على تقييمك ⭐');render()}).catch(function(e){console.warn('ak-rate',e&&e.code);sending=false;$('#akRB').disabled=false;$('#akRE').textContent='تعذر حفظ التقييم دلوقتي. جرب تاني بعد شوية.'})}}install();tick();setInterval(tick,3000);window.akFeat={process:process,state:function(){return{uid:uid,N:N,R:R,S:S}},openRate:openRate,setStars:setStars};}catch(e){console.warn('ak-feat',e)}})();</script>
 <style id="ak-pill-css">#srchPill{display:inline-flex;align-items:center;width:40px;height:40px;padding:0;margin:14px 0 4px;overflow:hidden;vertical-align:top;background:#faf7f3;border:1px solid var(--ln);border-radius:999px;transition:width 260ms ease-in-out,border-color .25s,box-shadow .25s}#srchPill.open{width:min(100%,260px)}#srchPill .srch-ic{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;font-size:15px;line-height:1;color:var(--red);cursor:pointer}#srchPill .srch-ic:active{transform:scale(.88)}#srchPill input#q{flex:1 1 auto;width:0;min-width:0;height:36px;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;opacity:0;font-size:16px;color:var(--tx);transition:opacity 200ms ease 60ms}#srchPill.open input#q{width:auto;opacity:1;padding-inline-start:2px;padding-inline-end:14px}#srchPill input#q::placeholder{color:var(--mu);opacity:.85}#srchPill:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #c8962e2e}html[data-theme=dark] #srchPill{background:#ffffff0d;border-color:#4a362c}html[data-theme=dark] #srchPill .srch-ic{color:var(--gl)}html[data-theme=dark] #srchPill input#q{background:none;color:var(--tx)}@media (prefers-reduced-motion:reduce){#srchPill,#srchPill input#q{transition:none}}</style>
 <script id="ak-pill-js">(function(){try{var w=document.getElementById('srchPill');if(!w)return;var b=document.getElementById('srchIc'),i=document.getElementById('q');if(!b||!i)return;function setOpen(v){w.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false');}function focusIn(){try{i.focus({preventScroll:true});}catch(e){i.focus();}}b.addEventListener('click',function(e){e.preventDefault();if(w.classList.contains('open')){if(i.value.trim()){i.value='';i.dispatchEvent(new Event('input'));}setOpen(false);i.blur();}else{setOpen(true);focusIn();}});i.addEventListener('focus',function(){setOpen(true);});i.addEventListener('input',function(){if(i.value.trim())setOpen(true);});i.addEventListener('blur',function(){if(!i.value.trim())setOpen(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){setOpen(false);i.blur();}});}catch(e){console.warn('ak-pill',e);}})();</script>
-</body>
+<script id="ak-drawer-wire">(function(){function dd(){return document.querySelector("#account .ak-dashboard");}function close(){var d=dd();if(d)d.classList.remove("menu-open");}var bg=document.getElementById("akBurger");if(bg)bg.addEventListener("click",function(){var d=dd();if(!d||bg.onclick)return;d.classList.toggle("menu-open");});var x=document.getElementById("akDx");if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();});document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});var sh=document.getElementById("account");if(sh&&window.MutationObserver){new MutationObserver(function(){if(!sh.classList.contains("open"))close();}).observe(sh,{attributes:true,attributeFilter:["class"]});}})();</script></body>
 </html>
