@@ -609,7 +609,7 @@ VIEWS.dash=async function(){
   const isOpen=(S.cfg||{}).open!==false;
   const usersN=(await countDocs('users'))??(await loadUsers()).length;
   const live=orders.filter(o=>!o.archived), inR=live.filter(inRange);
-  const done=inR.filter(o=>o.status==='done'), rev=done.reduce((s,o)=>s+(+o.total||0),0);
+  const done=inR.filter(o=>o.status==='done'), rev=done.reduce((s,o)=>s+orderMath(o).total,0);
   const avg=done.length?Math.round(rev/done.length):0;
   const items=(S.items||[]).length||(await countDocs('items'))||0;
   const dayCount=Math.min(S.range||14,14);
@@ -668,12 +668,21 @@ function waCustomer(phone,name){
   const txt='مرحبًا '+(name||'')+'، تم تأكيد حسابك في أبو كريم الحاتي ✅ تقدر تطلب وتتابع طلباتك من الموقع.';
   return 'https://wa.me/'+d+'?text='+encodeURIComponent(txt);
 }
+/* ===== حساب السعر من الأصناف (مش من اللي مكتوب في الطلب) ===== */
+function orderMath(o){
+  const its=(o&&o.items)||[]; let sub=0;
+  for(const i of its){ const p=+((i&&i.p)||0), q=Math.max(1,Math.floor(+((i&&i.q)||1))); if(isFinite(p)&&p>0) sub+=p*q; }
+  const fe=Math.max(0,+((o&&o.fee)||0));
+  const total=sub+fe, stored=+((o&&o.total)||0), storedSub=+((o&&o.subtotal)||0);
+  const bad=(Math.round(stored)!==Math.round(total))||(Math.round(storedSub)!==Math.round(sub));
+  return {sub:sub, fee:fe, total:total, stored:stored, storedSub:storedSub, bad:bad};
+}
 function orderRow(o){
-  const st=o.status||'new', s=ST[st]||ST.new;
+  const st=o.status||'new', s=ST[st]||ST.new, om=orderMath(o);
   return `<div class="lrow" data-oid="${o.id}">
     <div class="t">#${esc(o.no||o.id.slice(-5))} <span class="pill ${s[1]}">${s[0]}</span>${(o.isGuest||o.guest||!o.uid)?'<span class="pill guest">ضيف</span>':''}${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
     <div class="s">${esc(o.name||'عميل')} • ${o.type==='d'?'دليفري':'استلام'} • ${fd(o.createdAt)}</div>
-    <div class="amt">${nf(+o.total||0)} <small class="mut">ج.م</small></div>
+    <div class="amt"${om.bad?' style="color:#c0392b"':''}>${nf(om.total)} <small class="mut">ج.م</small></div>${om.bad?`<div class="s" style="color:#c0392b;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
     <span class="mut chev" style="font-size:1rem">‹</span>
   </div>`;
 }
@@ -712,9 +721,10 @@ VIEWS.orders=async function(){
 function openOrder(id){
   const o=(S.orders||[]).find(x=>x.id===id);if(!o)return toast('الطلب مش موجود',true);
   S.detail=id;const st=o.status||'new',s=ST[st]||ST.new;
-  const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
+  const its=o.items||[],om=orderMath(o),sub=om.sub,fe=om.fee,tot=om.total;
+  if(om.bad){try{logAct('⚠ فرق سعر — طلب '+String(o.no||o.id)+': المخزّن '+nf(om.stored)+' ج.م والمحسوب '+nf(om.total)+' ج.م')}catch(e){}}
   const idx=ST_ORDER.indexOf(st);
-  const c=openDrawer(`
+  const c=openDrawer(`${om.bad?`<div style="background:#fdeaea;border:1px solid #f0b4b4;color:#a11722;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
   <div class="drawer-h"><h2>طلب #${esc(o.no||o.id.slice(-5))}</h2><span class="pill ${s[1]}">${s[0]}</span><button class="icon-btn" data-x="close">✕</button></div>
   <div class="drawer-b">
     <div class="timeline">${['new','prep','ready','done'].map((k,i)=>`<div class="st ${i<=idx&&st!=='cancel'?'done':''}"><i></i>${ST[k][0]}</div>`).join('')}</div>
@@ -954,7 +964,7 @@ VIEWS.users=async function(){
     <div class="chip" style="cursor:default">${nf(list.length)} عميل</div></div>
   <section class="card"><div class="list">${list.length?list.map(u=>{
     const mine=orders.filter(o=>o.uid===u.id);
-    const spent=mine.filter(o=>o.status==='done').reduce((s,o)=>s+(+o.total||0),0);
+    const spent=mine.filter(o=>o.status==='done').reduce((s,o)=>s+orderMath(o).total,0);
     const nm=(u.name||(u.email||'').split('@')[0]||'عميل');
     return `<div class="lrow" data-uid="${u.id}" style="grid-template-columns:auto 1fr auto">
       <span class="thumb" style="font-weight:900">${esc(nm.charAt(0))}</span>
@@ -968,7 +978,7 @@ VIEWS.users=async function(){
 function openUser(id){
   const u=(S.users||[]).find(x=>x.id===id);if(!u)return;
   const mine=(S.orders||[]).filter(o=>o.uid===id);
-  const spent=mine.filter(o=>o.status==='done').reduce((s,o)=>s+(+o.total||0),0);
+  const spent=mine.filter(o=>o.status==='done').reduce((s,o)=>s+orderMath(o).total,0);
   const adm=(S.admins||[]).find(a=>a.id===id);
   const nm=(u.name||(u.email||'').split('@')[0]||'عميل');
   const w=(S.wallets||{})[id];
@@ -989,7 +999,7 @@ function openUser(id){
       ${u.blocked?'<div class="banner bad" style="margin:12px 0 0">الحساب موقوف وممنوع من الدخول</div>':''}
     </div></section>
     <section class="card sect"><div class="card-h"><h3>طلباته</h3><small>${mine.length}</small></div>
-      <div class="list">${mine.length?mine.slice(0,12).map(o=>{const s=ST[o.status||'new']||ST.new;return `<div class="lrow" data-oid="${o.id}" style="grid-template-columns:1fr auto"><div class="t">#${esc(o.no||'')} <span class="pill ${s[1]}">${s[0]}</span></div><div class="amt">${nf(+o.total||0)} ج.م</div><div class="s">${fd(o.createdAt)}</div></div>`}).join(''):'<div class="empty">مفيش طلبات</div>'}</div></section>
+      <div class="list">${mine.length?mine.slice(0,12).map(o=>{const s=ST[o.status||'new']||ST.new;return `<div class="lrow" data-oid="${o.id}" style="grid-template-columns:1fr auto"><div class="t">#${esc(o.no||'')} <span class="pill ${s[1]}">${s[0]}</span></div><div class="amt">${nf(orderMath(o).total)} ج.م</div><div class="s">${fd(o.createdAt)}</div></div>`}).join(''):'<div class="empty">مفيش طلبات</div>'}</div></section>
     <section class="card"><div class="card-b"><div class="row">
       <button class="btn sm" data-act="edit">✎ تعديل البيانات</button>
       <button class="btn sm ${u.blocked?'ok':'danger'}" data-act="block">${u.blocked?'✓ إعادة تفعيل':'⛔ إيقاف الحساب'}</button>
@@ -1248,7 +1258,7 @@ const pNow=()=>new Date().toLocaleString('ar-EG-u-nu-latn',{dateStyle:'short',ti
 const pKind=o=>o.type==='d'?'دليفري':o.type==='h'?'صالة':o.type==='t'?'تيك أواي':'استلام من المطعم';
 const pNoCust=o=>o.type==='h'||(o.type!=='d'&&!o.name&&!o.phone);
 function pOrderDoc(o){
-  const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
+  const its=o.items||[],om=orderMath(o),sub=om.sub,fe=om.fee,tot=om.total;
   const st=(ST[o.status||'new']||ST.new)[0],no=String(o.no||o.id||'—'),dt=pDate(o.createdAt);
   const rows=its.length?its.map((i,k)=>{const p=+i.p||0,q=Math.max(1,Math.floor(+i.q||1));
     return '<tr><td class="n">'+(k+1)+'</td><td><b>'+esc(i.n||'—')+'</b>'+(i.v?' — '+esc(i.v):'')+(i.x?'<br><small>'+esc(i.x)+'</small>':'')+'</td><td class="c">'+q+'</td><td class="c">'+p+'</td><td class="c">'+(p*q)+'</td></tr>'}).join(''):'<tr><td class="n">—</td><td colspan="4" class="c">لا توجد أصناف</td></tr>';
@@ -1295,7 +1305,7 @@ function pRcCss(){const w=P_RW,pw=w-8;
  +'@media print{html,body{width:'+w+'mm}.rc{padding:2mm 0 3mm}}'}
 function pFitJs(){return '<script>(function(){function fit(){try{var r=document.querySelector(".rc");if(!r)return;var mm=Math.ceil(r.getBoundingClientRect().height/3.7795)+6,s=document.getElementById("pgfit");if(!s){s=document.createElement("style");s.id="pgfit";document.head.appendChild(s)}s.textContent="@page{size:'+P_RW+'mm "+mm+"mm;margin:0}"}catch(e){}}fit();addEventListener("load",fit)})()<\/script>'}
 function pCustomerDoc(o){
-  const its=o.items||[],sub=+o.subtotal||0,fe=+o.fee||0,tot=+o.total||(sub+fe);
+  const its=o.items||[],om=orderMath(o),sub=om.sub,fe=om.fee,tot=om.total;
   const no=String(o.no||o.id||'—'),dt=pDate(o.createdAt),lg=pLogo();
   const ph=(S.cfg&&S.cfg.phone)?String(S.cfg.phone):'';
   const rows=its.length?its.map(i=>{const p=+i.p||0,q=Math.max(1,Math.floor(+i.q||1));
@@ -1352,7 +1362,7 @@ function exportCSV(list){
   if(!list.length)return toast('مفيش طلبات',true);
   const head=['رقم الطلب','التاريخ','العميل','الهاتف','النوع','العنوان','الأصناف','الحساب','التوصيل','الإجمالي','الحالة','ملاحظات'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=list.map(o=>[o.no||'',fd(o.createdAt),o.name||'',o.phone||'',o.type==='d'?'دليفري':'استلام',o.address||'',(o.items||[]).map(i=>i.n+' x'+(i.q||1)).join(' | '),+o.subtotal||0,+o.fee||0,+o.total||0,(ST[o.status||'new']||ST.new)[0],o.notes||''].map(q).join(','));
+  const rows=list.map(o=>[o.no||'',fd(o.createdAt),o.name||'',o.phone||'',o.type==='d'?'دليفري':'استلام',o.address||'',(o.items||[]).map(i=>i.n+' x'+(i.q||1)).join(' | '),orderMath(o).sub,orderMath(o).fee,orderMath(o).total,(ST[o.status||'new']||ST.new)[0],o.notes||''].map(q).join(','));
   const csv='\uFEFF'+[head.map(q).join(',')].concat(rows).join('\r\n');
   const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='abokarim-orders-'+new Date().toISOString().slice(0,10)+'.csv';
