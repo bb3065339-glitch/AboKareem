@@ -329,6 +329,33 @@ img{max-width:100%;display:block}
 .tb-bar .btn{flex:1}
 @media print{.side,.top{display:none!important}}
 </style>
+
+<style id="ak-admin-skin">
+/* ==== لمسات الواجهة الجديدة ==== */
+:root{--r:18px;--r2:13px}
+#main{max-width:1320px;margin-inline:auto;width:100%}
+.pill.guest{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);font-weight:900}
+.lrow{transition:background .16s,box-shadow .16s;border-radius:12px}
+.lrow:hover{background:var(--card2)}
+.lrow.pend{align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid var(--line2)}
+.lrow.pend:last-child{border-bottom:0}
+#akPend .card-h h3{display:flex;align-items:center;gap:8px;font-size:.98rem}
+#akPend .empty{padding:18px;text-align:center;color:var(--mut);font-weight:700}
+.kpi{transition:transform .18s,box-shadow .18s}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.card{border-radius:18px}
+.chip{transition:background .16s,color .16s,transform .12s}
+.chip:active{transform:scale(.97)}
+.btn{transition:transform .14s,filter .18s}
+.btn:active{transform:scale(.98)}
+.side .nav a,.nav a{transition:background .16s,color .16s}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:600px){
+  .lrow.pend{flex-wrap:wrap}
+  .lrow.pend .row{width:100%}
+  .lrow.pend .row .btn{flex:1}
+}
+</style>
 </head>
 <body>
 <div id="boot" class="boot"><div class="sp"></div><p id="bootMsg">بنفتح لوحة الإدارة…</p></div>
@@ -585,7 +612,11 @@ VIEWS.dash=async function(){
   const top=Object.entries(inR.filter(o=>o.status!=='cancel').flatMap(o=>(o.items||[])).reduce((m,i)=>{const k=i.n||'—';m[k]=(m[k]||0)+(+i.q||1);return m},{})).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const latest=live.slice(0,6);
   const card=(ic,n,l,sub,cls,unit)=>`<article class="kpi ${cls||''}"><span class="ic">${ic}</span><div><small>${l}</small><b>${n}${unit?`<small>${unit}</small>`:''}</b><em>${sub}</em></div></article>`;
+  let pend=[];
+  try{ pend=((await loadUsers())||[]).filter(u=>(u.verifyState==='pending')&&!u.blocked); }catch(e){ pend=[]; }
+  const pendBlock=`<section class="card sect" id="akPend" style="margin-bottom:14px"><div class="card-h"><h3>✅ حسابات في انتظار التأكيد ${pend.length?`<span class="pill new">${pend.length}</span>`:''}</h3><small>الحساب غير المؤكد بيطلب عادي — التأكيد علامة ثقة بس</small></div><div class="card-b" style="padding:6px 10px 10px">${pend.length?pend.map(u=>`<div class="lrow pend"><div class="t">${esc(u.name||'—')} <span class="mut" dir="ltr">${esc(u.phone||u.email||'')}</span><div class="s">${u.createdAt?'سجّل '+fd(u.createdAt):''}</div></div><div class="row" style="gap:8px"><button class="btn sm ok" data-akv="ok" data-uid="${esc(u.id)}">تأكيد</button><button class="btn sm danger" data-akv="no" data-uid="${esc(u.id)}">رفض</button></div></div>`).join(''):'<div class="empty">مفيش حسابات في انتظار التأكيد</div>'}</div></section>`;
   $('#main').innerHTML=`
+  ${pendBlock}
   <div class="row between" style="margin-bottom:14px"><div class="chips">${RANGES.map(([v,l])=>`<button class="chip ${S.range===v?'on':''}" data-range="${v}">${l}</button>`).join('')}</div>
 </div>
   <section class="card sect" style="margin-bottom:14px"><div class="card-b" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px">
@@ -626,7 +657,7 @@ VIEWS.dash=async function(){
 function orderRow(o){
   const st=o.status||'new', s=ST[st]||ST.new;
   return `<div class="lrow" data-oid="${o.id}">
-    <div class="t">#${esc(o.no||o.id.slice(-5))} <span class="pill ${s[1]}">${s[0]}</span>${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
+    <div class="t">#${esc(o.no||o.id.slice(-5))} <span class="pill ${s[1]}">${s[0]}</span>${(o.isGuest||o.guest||!o.uid)?'<span class="pill guest">ضيف</span>':''}${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
     <div class="s">${esc(o.name||'عميل')} • ${o.type==='d'?'دليفري':'استلام'} • ${fd(o.createdAt)}</div>
     <div class="amt">${nf(+o.total||0)} <small class="mut">ج.م</small></div>
     <span class="mut chev" style="font-size:1rem">‹</span>
@@ -2050,6 +2081,21 @@ if(location.hash.indexOf('demo')>=0){(function(){
  setTimeout(run,600);setTimeout(vis,1500);setTimeout(vis,3000);
 })();}
 
+
+/* ==== تأكيد/رفض الحسابات المعلقة ==== */
+document.addEventListener('click',async function(e){
+  var b=e.target.closest&&e.target.closest('[data-akv]'); if(!b) return;
+  e.preventDefault();
+  var id=b.getAttribute('data-uid'), ok=b.getAttribute('data-akv')==='ok';
+  if(!id) return;
+  b.disabled=true;
+  try{
+    var F=await loadFB();
+    await F.fs.updateDoc(F.fs.doc(F.db,'users',id), ok?{verifyState:'verified',phoneVerified:true,verifiedAt:F.fs.serverTimestamp()}:{verifyState:'rejected'});
+    toast(ok?'تم تأكيد الحساب':'تم رفض التأكيد');
+    S.users=null; go('dash');
+  }catch(err){ b.disabled=false; toast('حصلت مشكلة، جرّب تاني',true); }
+});
 </script>
 </body>
 </html>
