@@ -1,11 +1,13 @@
 // POST /api/otp-send  { phone: "01xxxxxxxxx" }  ->  يبعت كود تحقق واتساب للرقم
+// نسخة مشددة: لازم Origin معروف، وحدود أدق، وسقف عام يحمي رصيد الرسايل
 // المتغيرات المطلوبة على Vercel: AUTHEVO_KEY (sk_...)
-// اختياري: AUTHEVO_BASE, ALLOWED_ORIGINS
+// اختياري: AUTHEVO_BASE, ALLOWED_ORIGINS, OTP_HOURLY_CAP (افتراضي 250)
 
 const BASE = process.env.AUTHEVO_BASE || 'https://api.authevo.dev';
 const ALLOWED = (process.env.ALLOWED_ORIGINS
   || 'https://akre-nine.vercel.app,https://abokarim.qd.je,https://ak12-bd123.web.app,http://localhost:8080,http://127.0.0.1:8080')
   .split(',').map((s) => s.trim()).filter(Boolean);
+const HOURLY_CAP = Number(process.env.OTP_HOURLY_CAP) || 250;
 
 const hits = new Map();
 
@@ -30,10 +32,9 @@ function normalizePhone(raw) {
   return '+20' + d;
 }
 
+// التغيير الأهم: مفيش طلب من غير Origin معروف (كان أي حد يقدر يبعت من curl)
 function originOk(req) {
-  const origin = req.headers.origin || '';
-  const site = req.headers['sec-fetch-site'] || '';
-  if (!origin) return site === 'same-origin' || site === 'none' || site === '';
+  const origin = String(req.headers.origin || '');
   return ALLOWED.includes(origin);
 }
 
@@ -72,10 +73,14 @@ export default async function handler(req, res) {
   if (!phone) return send(res, 400, { ok: false, code: 'BAD_PHONE', message: 'رقم الموبايل مش صح.' });
 
   const ip = clientIp(req);
+  if (!bump('all', HOURLY_CAP, 3600000)) {
+    console.error('otp-send: السقف العام للرسايل اتعدى');
+    return send(res, 429, { ok: false, code: 'RATE', message: 'خدمة الكود مشغولة دلوقتي، جرب بعد شوية.' });
+  }
   if (!bump('ip:' + ip, 20, 3600000)) {
     return send(res, 429, { ok: false, code: 'RATE', message: 'محاولات كتير من الشبكة دي، استنى شوية وجرب تاني.' });
   }
-  if (!bump('ph:' + phone, 6, 3600000)) {
+  if (!bump('ph:' + phone, 4, 3600000)) {
     return send(res, 429, { ok: false, code: 'RATE', message: 'بعتنالك كذا كود على الرقم ده، استنى شوية وجرب تاني.' });
   }
 
@@ -140,5 +145,5 @@ export default async function handler(req, res) {
     return send(res, 503, { ok: false, code: 'UNAVAILABLE', message: 'الإرسال متوقف مؤقتًا، جرب بعد شوية.' });
   }
   console.error('otp-send upstream:', r.status, code);
-  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نبعت الكود دلوقتي، جرب تاني.', upstreamStatus: r.status, upstreamCode: code || null });
+  return send(res, 502, { ok: false, code: 'UPSTREAM', message: 'مش قادرين نبعت الكود دلوقتي، جرب تاني.' });
 }
