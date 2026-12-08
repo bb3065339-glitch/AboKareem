@@ -464,7 +464,7 @@
 }
 
 /* ---------- phone verification (OTP) ---------- */
-#akOtp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,Tahoma,sans-serif}
+#akOtp{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,Tahoma,sans-serif}
 #akOtp[hidden]{display:none!important}
 #akOtp .ak-otp-scrim{position:absolute;inset:0;background:#0b0605d9;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #akOtp .ak-otp-card{
@@ -511,17 +511,6 @@
 }
 
 /* ---------- whatsapp verification (customer + admin) ---------- */
-#akVerify{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,Tahoma,sans-serif}
-#akVerify[hidden]{display:none!important}
-#akVerify .ak-vf-scrim{position:absolute;inset:0;background:#0b0605d9;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#akVerify .ak-vf-card{position:relative;width:min(400px,100%);background:linear-gradient(180deg,#fffdf9,#fbf3e6);border:1px solid #e9dcc6;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 30px 70px -30px #000c;color:#241a12}
-#akVerify .ak-vf-badge{width:54px;height:54px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#25d366,#128c4b);box-shadow:0 14px 26px -14px #25d366cc}
-#akVerify h2{margin:0 0 8px;font-size:1.12rem;font-weight:900}
-#akVerify .ak-vf-sub{margin:0 0 16px;font-size:.82rem;line-height:1.7;color:#7a6a58}
-#akVerify .ak-vf-sub b{color:#241a12;direction:ltr;unicode-bidi:plaintext}
-#akVerify .ak-vf-btn{display:block;width:100%;height:48px;line-height:48px;border-radius:14px;text-decoration:none;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 14px 26px -16px #25d366cc}
-#akVerify .ak-vf-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-#akVerify .ak-vf-link{border:0;background:transparent;color:#8a6b3a;font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;padding:6px 2px}
 #account #authUser .ak-verify-card{
   display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff8ec,#fdf0d9);border:1px solid #e6d3b3;
   border-radius:16px;padding:12px 14px;margin:0 0 12px;font-family:Cairo,Tahoma,sans-serif;
@@ -902,6 +891,13 @@
     try{ boxes[0].focus(); }catch(e){}
     startTimer(60);
   }
+  function failShow(p,msg){
+    show(p);
+    $('akOtpSub').textContent='مقدرناش نبعت الكود على الرقم ده.';
+    if(tick){ clearInterval(tick); tick=null; }
+    var b=$('akOtpResend'); if(b){ b.disabled=false; b.textContent='إعادة إرسال الكود'; }
+    err(msg||'مش قادرين نبعت الكود دلوقتي، جرّب تاني.');
+  }
   function hide(){
     wrap.hidden=true; document.documentElement.style.overflow='';
     if(tick){ clearInterval(tick); tick=null; }
@@ -978,11 +974,12 @@
     catch(e){
       var c=(e&&e.code)||'';
       if((e&&e.fallback)||c==='otp/CREDITS'||c==='otp/UNAVAILABLE'||c==='otp/TEMPLATE'||c==='otp/CONFIG'||c==='otp/UPSTREAM'){
-        try{ if(window.akVerifyFallback) window.akVerifyFallback(phone); }catch(x){}
+        window.AK_OTP_VERIFIED=false;
+        failShow(p,'مش قادرين نبعت الكود دلوقتي، جرّب تاني.');
         return;
       }
       if(NOT_ON.indexOf(c)>-1){ note('التحقق بالكود هيتفعّل قريبًا — حسابك شغال عادي.'); return; }
-      show(p); err(mapErr(e));
+      failShow(p, mapErr(e));
     }
   }
   async function confirm(){
@@ -1002,6 +999,7 @@
         var m=await fb(); var u=m.auth.currentUser;
         if(u) await m.fs.setDoc(m.fs.doc(m.db,'users',u.uid), {phoneVerified:true, verifiedAt:m.fs.serverTimestamp()}, {merge:true});
       }catch(e){}
+      window.AK_OTP_VERIFIED=true;
       wrap.classList.add('ok');
       $('akOtpBadge').textContent='✓';
       $('akOtpTitle').textContent='تم تأكيد رقمك';
@@ -1009,7 +1007,7 @@
       $('akOtpOk').textContent='تم';
       boxes.forEach(function(b){ b.disabled=true; });
       if(tick){ clearInterval(tick); tick=null; }
-      setTimeout(hide,1500);
+      setTimeout(function(){ window.AK_OTP_VERIFIED=true; hide(); },1500);
     }catch(e){
       err(mapErr(e));
       $('akOtpOk').disabled=false;
@@ -1042,7 +1040,7 @@
     err(''); startTimer(60); this.disabled=true;
     try{ await send(); }
     catch(e){
-      if(e&&e.fallback){ hide(); try{ if(window.akVerifyFallback) window.akVerifyFallback(phone); }catch(x){} return; }
+      if(e&&e.fallback){ err('مش قادرين نبعت الكود دلوقتي، جرّب تاني.'); return; }
       err(mapErr(e));
     }
   };
@@ -1056,24 +1054,11 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !wrap.hidden) hide(); });
   window.akOTP={ start:start, preview:function(p){ show(p||'01155566694'); } };
 })();</script>
-<div id="akVerify" hidden>
-  <div class="ak-vf-scrim" id="akVfScrim"></div>
-  <div class="ak-vf-card" role="dialog" aria-modal="true" aria-label="تأكيد رقم الموبايل">
-    <div class="ak-vf-badge">💬</div>
-    <h2>أكد رقمك على واتساب</h2>
-    <p class="ak-vf-sub">ابعتلنا رسالة واتساب من رقمك <b id="akVfPhone" dir="ltr">—</b> وهنأكد حسابك بسرعة. تقدر تتصفح وتطلب عادي قبل كده.</p>
-    <a class="ak-vf-btn" id="akVfWa" href="#" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>
-    <div class="ak-vf-row">
-      <button type="button" class="ak-vf-link" id="akVfLater">بعدين</button>
-      <button type="button" class="ak-vf-link" id="akVfDone">بعت الرسالة</button>
-    </div>
-  </div>
-</div>
 <script id="ak-verify-js">(function(){
   window.AK_PHONE_OTP = true; /* شغّلها true لما Firebase Blaze يشتغل */
   var U='https://www.gstatic.com/firebasejs/11.0.2/';
   var $=function(id){return document.getElementById(id)};
-  var wrap=$('akVerify'); if(!wrap) return;
+  /* الشاشة القديمة (شيت واتساب) اتشالت — التحقق كله على شاشة الكود */
   var st={phone:'',name:'',state:null,checked:false};
   function note(t){var el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},4600);}
   async function fb(){
@@ -1094,21 +1079,14 @@
     }catch(e){}
     return '201200440463';
   }
-  function waLink(){
-    var p=st.phone?('0'+String(st.phone).replace(/^0+/,'')):'';
-    var txt='السلام عليكم، عايز أأكد حسابي في أبو كريم الحاتي.'
-      +(st.name?(' الاسم: '+st.name+'.'):'')
-      +(p?(' رقم الموبايل: '+p+'.'):'');
-    return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(txt);
+  function startOtp(p){
+    try{ if(window.akOTP && p) window.akOTP.start(p); }catch(e){}
   }
-  function open(){
-    $('akVfPhone').textContent=st.phone?('0'+String(st.phone).replace(/^0+/,'')):'—';
-    $('akVfWa').href=waLink();
-    wrap.hidden=false; document.documentElement.style.overflow='hidden';
-  }
-  function close(){ wrap.hidden=true; document.documentElement.style.overflow=''; }
-  window.akVerifyFallback=function(p){ if(p) st.phone=String(p).replace(/\D/g,''); markPending(); open(); };
+  function open(){ if(window.AK_OTP_VERIFIED===true) return; startOtp(st.phone); }
+  function close(){ document.documentElement.style.overflow=''; }
+  window.akVerifyFallback=function(p){ if(p) st.phone=String(p).replace(/\D/g,''); open(); };
   async function markPending(){
+    if(window.AK_OTP_VERIFIED===true) return;
     try{
       var m=await fb(); var u=m.auth.currentUser; if(!u) return;
       await m.fs.setDoc(m.fs.doc(m.db,'users',u.uid),{verifyState:'pending',phoneVerified:false},{merge:true});
@@ -1128,10 +1106,11 @@
   }
   function cardHTML(){
     return '<div class="ak-verify-card"><div class="ak-vf-c-ico">💬</div>'
-      +'<div class="ak-vf-c-tx"><b>رقمك لسه متأكدش</b><span>أكده على واتساب في ثانية — وتقدر تطلب عادي.</span></div>'
+      +'<div class="ak-vf-c-tx"><b>رقمك لسه متأكدش</b><span>أكده بكود واتساب في ثانية — وتقدر تطلب عادي.</span></div>'
       +'<button type="button" class="ak-vf-c-btn" id="akVfCardBtn">أكد رقمك</button></div>';
   }
   async function injectCard(){
+    if(window.AK_OTP_VERIFIED===true) return;
     var host=document.querySelector('#account #authUser'); if(!host) return;
     if(host.querySelector('.ak-verify-card')) return;
     var s=await readState();
@@ -1142,14 +1121,7 @@
   }
   function afterSignup(phone,name){
     st.phone=String(phone||''); st.name=name||'';
-    if(window.AK_PHONE_OTP===true && window.akOTP){ try{ window.akOTP.start(phone); return; }catch(e){} }
-    markPending();
-    open();
-    /* تفتح واتساب تلقائيًا بعد التسجيل — جوه نفس ضغطة الزرار عشان المتصفح ما يمنعهاش */
-    try{
-      var w=window.open(waLink(),'_blank');
-      if(!w) note('دوس على "افتح واتساب وابعت الرسالة" تحت عشان تفتح واتساب.');
-    }catch(e){}
+    startOtp(st.phone);
   }
   /* admin: pending accounts */
   var ADM={rows:null,loading:false};
@@ -1211,10 +1183,6 @@
     if(!b) return;
     admAct(b.getAttribute('data-id'),b.getAttribute('data-akv')==='ok');
   });
-  $('akVfScrim').onclick=close;
-  $('akVfLater').onclick=close;
-  $('akVfDone').onclick=function(){ close(); note('تمام، هنأكد حسابك أول ما نشوف رسالتك.'); };
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!wrap.hidden) close(); });
   var sh=document.getElementById('account');
   if(sh&&window.MutationObserver){
     new MutationObserver(function(){ if(sh.classList.contains('open')) setTimeout(injectCard,400); }).observe(sh,{attributes:true,attributeFilter:['class']});
