@@ -934,6 +934,7 @@
     var c=(e&&e.code)||'';
     if(c==='otp/RATE'||c==='otp/TOO_MANY') return 'بعتنالك كود كتير. استنى شوية وجرّب تاني.';
     if(c==='otp/EXPIRED'||c==='otp/WRONG') return 'الكود غلط أو انتهت صلاحيته. اضغط «إعادة إرسال الكود».';
+    if(c==='otp/PENDING') return 'بعتنالك كود ولسه شغال. اكتبه، ولو مش وصلك استنى لما يخلص وجرب تاني.';
     if(c==='otp/BAD_CODE') return 'اكتب الـ٦ أرقام كلهم.';
     if(c==='otp/BAD_PHONE') return 'الرقم مش صح. راجعه وجرّب تاني.';
     if(c==='otp/NET') return 'النت وقع. راجع الاتصال وجرّب تاني.';
