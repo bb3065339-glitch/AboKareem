@@ -932,6 +932,12 @@
   }
   function mapErr(e){
     var c=(e&&e.code)||'';
+    if(c==='otp/RATE'||c==='otp/TOO_MANY') return 'بعتنالك كود كتير. استنى شوية وجرّب تاني.';
+    if(c==='otp/EXPIRED'||c==='otp/WRONG') return 'الكود غلط أو انتهت صلاحيته. اضغط «إعادة إرسال الكود».';
+    if(c==='otp/BAD_CODE') return 'اكتب الـ٦ أرقام كلهم.';
+    if(c==='otp/BAD_PHONE') return 'الرقم مش صح. راجعه وجرّب تاني.';
+    if(c==='otp/NET') return 'النت وقع. راجع الاتصال وجرّب تاني.';
+    if(c==='otp/TELEGRAM') return (e&&e.msg)||'واتساب مبيوصلش للرقم ده.';
     if(c==='auth/invalid-verification-code') return 'الكود غلط. راجع الأرقام وجرّب تاني.';
     if(c==='auth/code-expired'||c==='auth/session-expired') return 'الكود انتهت صلاحيته. اضغط «إعادة إرسال الكود».';
     if(c==='auth/too-many-requests') return 'بعتنالك كود كتير. استنى شوية وجرّب تاني.';
@@ -942,13 +948,26 @@
     if(NOT_ON.indexOf(c)>-1) return 'التحقق بالكود لسه متفعّلش. حسابك شغال عادي.';
     return 'حصلت مشكلة. جرّب تاني.';
   }
+  var API=(window.AK_OTP_API||'/api');
+  async function post(path,body){
+    var c=(typeof AbortController!=='undefined')?new AbortController():null;
+    var t=setTimeout(function(){ try{ if(c) c.abort(); }catch(e){} },15000);
+    try{
+      var r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c?c.signal:undefined});
+      var d=null; try{ d=await r.json(); }catch(e){}
+      return {status:r.status, body:d||{}};
+    }catch(e){ return {status:0, body:{ok:false,code:'NET',message:'النت وقع. راجع الاتصال وجرّب تاني.'}}; }
+    finally{ clearTimeout(t); }
+  }
   async function send(){
-    var m=await fb();
-    if(!m.auth.currentUser) throw {code:'no-user'};
-    if(verifier){ try{ verifier.clear(); }catch(e){} }
-    verifier=new m.au.RecaptchaVerifier(m.auth,'akRecap',{size:'invisible'});
-    conf=await m.au.linkWithPhoneNumber(m.auth.currentUser, e164(phone), verifier);
-    return m;
+    var res=await post('/otp-send',{phone:phone});
+    var b=res.body||{};
+    if(res.status===0||res.status===404||res.status===405||res.status===501||b.code==='CONFIG'||b.code==='NET'){
+      throw {code:'otp/off',fallback:true};
+    }
+    if(!b.ok){ throw {code:'otp/'+(b.code||'ERR'), msg:b.message, telegramUrl:b.telegramUrl}; }
+    conf=true;
+    return true;
   }
   async function start(p){
     if(!p) return;
@@ -957,6 +976,10 @@
     try{ await send(); show(p); }
     catch(e){
       var c=(e&&e.code)||'';
+      if((e&&e.fallback)||c==='otp/CREDITS'||c==='otp/UNAVAILABLE'||c==='otp/TEMPLATE'||c==='otp/CONFIG'||c==='otp/UPSTREAM'){
+        try{ if(window.akVerifyFallback) window.akVerifyFallback(phone); }catch(x){}
+        return;
+      }
       if(NOT_ON.indexOf(c)>-1){ note('التحقق بالكود هيتفعّل قريبًا — حسابك شغال عادي.'); return; }
       show(p); err(mapErr(e));
     }
@@ -968,7 +991,12 @@
     if(!conf){ err('ابعت الكود الأول.'); return; }
     busy=true; $('akOtpOk').disabled=true; err('');
     try{
-      await conf.confirm(code);
+      var vr=await post('/otp-verify',{phone:phone,code:code});
+      if(!(vr.body&&vr.body.ok)){
+        var vb=vr.body||{};
+        if(vr.status===0){ throw {code:'otp/NET',msg:vb.message}; }
+        throw {code:'otp/'+(vb.code||'ERR'), msg:vb.message};
+      }
       try{
         var m=await fb(); var u=m.auth.currentUser;
         if(u) await m.fs.setDoc(m.fs.doc(m.db,'users',u.uid), {phoneVerified:true, verifiedAt:m.fs.serverTimestamp()}, {merge:true});
@@ -1012,7 +1040,10 @@
     if(this.disabled) return;
     err(''); startTimer(60); this.disabled=true;
     try{ await send(); }
-    catch(e){ err(mapErr(e)); }
+    catch(e){
+      if(e&&e.fallback){ hide(); try{ if(window.akVerifyFallback) window.akVerifyFallback(phone); }catch(x){} return; }
+      err(mapErr(e));
+    }
   };
   $('akOtpChange').onclick=function(){
     hide();
@@ -1038,7 +1069,7 @@
   </div>
 </div>
 <script id="ak-verify-js">(function(){
-  window.AK_PHONE_OTP = false; /* شغّلها true لما Firebase Blaze يشتغل */
+  window.AK_PHONE_OTP = true; /* شغّلها true لما Firebase Blaze يشتغل */
   var U='https://www.gstatic.com/firebasejs/11.0.2/';
   var $=function(id){return document.getElementById(id)};
   var wrap=$('akVerify'); if(!wrap) return;
@@ -1075,6 +1106,7 @@
     wrap.hidden=false; document.documentElement.style.overflow='hidden';
   }
   function close(){ wrap.hidden=true; document.documentElement.style.overflow=''; }
+  window.akVerifyFallback=function(p){ if(p) st.phone=String(p).replace(/\D/g,''); markPending(); open(); };
   async function markPending(){
     try{
       var m=await fb(); var u=m.auth.currentUser; if(!u) return;
@@ -1293,3 +1325,4 @@
 })();</script>
 <script id="ak-drawer-wire">(function(){function dd(){return document.querySelector("#account .ak-dashboard");}function close(){var d=dd();if(d)d.classList.remove("menu-open");}var bg=document.getElementById("akBurger");if(bg)bg.addEventListener("click",function(){var d=dd();if(!d||bg.onclick)return;d.classList.toggle("menu-open");});var x=document.getElementById("akDx");if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();});document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});var sh=document.getElementById("account");if(sh&&window.MutationObserver){new MutationObserver(function(){if(!sh.classList.contains("open"))close();}).observe(sh,{attributes:true,attributeFilter:["class"]});}})();</script></body>
 </html>
+
