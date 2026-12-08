@@ -463,6 +463,88 @@
   #account .ak-top b{font-size:.88rem!important}
 }
 
+/* ---------- phone verification (OTP) ---------- */
+#akOtp{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,Tahoma,sans-serif}
+#akOtp[hidden]{display:none!important}
+#akOtp .ak-otp-scrim{position:absolute;inset:0;background:#0b0605d9;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#akOtp .ak-otp-card{
+  position:relative;width:min(420px,100%);background:linear-gradient(180deg,#fffdf9,#fbf3e6);
+  border:1px solid #e9dcc6;border-radius:22px;padding:22px 18px 16px;text-align:center;
+  box-shadow:0 30px 70px -30px #000c;color:#241a12;
+}
+#akOtp .ak-otp-badge{
+  width:54px;height:54px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;
+  font-size:24px;background:linear-gradient(135deg,#d0202b,#8d0e17);box-shadow:0 14px 26px -14px #d0202bcc;
+}
+#akOtp.ok .ak-otp-badge{background:linear-gradient(135deg,#1f9d55,#0f6b38);box-shadow:0 14px 26px -14px #1f9d55cc}
+#akOtp h2{margin:0 0 6px;font-size:1.15rem;font-weight:900;color:#241a12}
+#akOtp .ak-otp-sub{margin:0 0 16px;font-size:.82rem;line-height:1.6;color:#7a6a58}
+#akOtp .ak-otp-sub b{color:#241a12;direction:ltr;unicode-bidi:plaintext}
+#akOtp .ak-otp-inputs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 10px;direction:ltr}
+#akOtp .ak-otp-inputs input{
+  width:100%;height:56px;border-radius:13px;border:1.5px solid #e2d5c0;background:#fff;
+  font-family:inherit;font-size:1.35rem;font-weight:800;text-align:center;color:#241a12;padding:0;
+}
+#akOtp .ak-otp-inputs input:focus{outline:none;border-color:#c8202a;box-shadow:0 0 0 3px #c8202a1f}
+#akOtp .ak-otp-err{min-height:18px;margin:0 0 8px;font-size:.78rem;font-weight:700;color:#c8202a}
+#akOtp .ak-otp-btn{
+  width:100%;height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,#d0202b,#8d0e17);
+  color:#fff;font-family:inherit;font-weight:900;font-size:.95rem;cursor:pointer;
+  box-shadow:0 14px 26px -16px #d0202bcc;
+}
+#akOtp .ak-otp-btn:disabled{opacity:.65;cursor:default}
+#akOtp .ak-otp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+#akOtp .ak-otp-link{
+  border:0;background:transparent;color:#8a6b3a;font-family:inherit;font-weight:800;font-size:.78rem;
+  cursor:pointer;padding:6px 2px;
+}
+#akOtp .ak-otp-link:disabled{color:#b9a894;cursor:default}
+#akOtp .ak-otp-wa{margin:12px 0 0;font-size:.72rem;color:#9c8b7a}
+#akRecap{position:absolute;bottom:0;left:0;height:1px;width:1px;overflow:hidden}
+@media (max-width:360px){
+  #akOtp .ak-otp-card{padding:18px 12px 14px;border-radius:18px}
+  #akOtp .ak-otp-inputs input{height:48px;font-size:1.15rem;border-radius:11px}
+  #akOtp h2{font-size:1.02rem}
+  #akOtp .ak-otp-sub{font-size:.76rem}
+  #akOtp .ak-otp-btn{height:44px;font-size:.88rem}
+  #akOtp .ak-otp-link{font-size:.72rem}
+}
+
+/* ---------- whatsapp verification (customer + admin) ---------- */
+#akVerify{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Cairo,Tahoma,sans-serif}
+#akVerify[hidden]{display:none!important}
+#akVerify .ak-vf-scrim{position:absolute;inset:0;background:#0b0605d9;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#akVerify .ak-vf-card{position:relative;width:min(400px,100%);background:linear-gradient(180deg,#fffdf9,#fbf3e6);border:1px solid #e9dcc6;border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 30px 70px -30px #000c;color:#241a12}
+#akVerify .ak-vf-badge{width:54px;height:54px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#25d366,#128c4b);box-shadow:0 14px 26px -14px #25d366cc}
+#akVerify h2{margin:0 0 8px;font-size:1.12rem;font-weight:900}
+#akVerify .ak-vf-sub{margin:0 0 16px;font-size:.82rem;line-height:1.7;color:#7a6a58}
+#akVerify .ak-vf-sub b{color:#241a12;direction:ltr;unicode-bidi:plaintext}
+#akVerify .ak-vf-btn{display:block;width:100%;height:48px;line-height:48px;border-radius:14px;text-decoration:none;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 14px 26px -16px #25d366cc}
+#akVerify .ak-vf-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#akVerify .ak-vf-link{border:0;background:transparent;color:#8a6b3a;font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;padding:6px 2px}
+#account #authUser .ak-verify-card{
+  display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#fff8ec,#fdf0d9);border:1px solid #e6d3b3;
+  border-radius:16px;padding:12px 14px;margin:0 0 12px;font-family:Cairo,Tahoma,sans-serif;
+}
+#account #authUser .ak-vf-c-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#25d3661f;flex:none}
+#account #authUser .ak-vf-c-tx{flex:1;min-width:0;text-align:right}
+#account #authUser .ak-vf-c-tx b{display:block;font-size:.85rem;color:#241a12}
+#account #authUser .ak-vf-c-tx span{display:block;font-size:.72rem;color:#7a6a58;margin-top:2px}
+#account #authUser .ak-vf-c-btn{flex:none;border:0;border-radius:12px;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-family:inherit;font-weight:900;font-size:.75rem;padding:9px 12px;cursor:pointer}
+.ak-adm-verify{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:16px 18px;margin:0 0 14px;font-family:Cairo,Tahoma,sans-serif}
+.ak-adm-verify h3{margin:0 0 4px;font-size:1rem;color:#202633;display:flex;align-items:center;gap:8px}
+.ak-adm-cnt{background:#ed861d;color:#fff;border-radius:999px;font-size:.7rem;padding:1px 8px}
+.ak-adm-hint{margin:0 0 12px;font-size:.74rem;color:#77808f}
+.ak-adm-empty{margin:0;font-size:.8rem;color:#8b94a3}
+.ak-adm-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef1f5}
+.ak-adm-who{flex:1;min-width:0;text-align:right}
+.ak-adm-who b{display:block;font-size:.85rem;color:#202633}
+.ak-adm-who span{display:block;font-size:.75rem;color:#77808f}
+.ak-adm-act{display:flex;gap:8px;flex:none}
+.ak-adm-ok,.ak-adm-no{border:0;border-radius:10px;font-family:inherit;font-weight:800;font-size:.75rem;padding:8px 12px;cursor:pointer}
+.ak-adm-ok{background:#e8f6ee;color:#0f6b38}
+.ak-adm-no{background:#fdeaea;color:#a11722}
+
 </style></head>
 <body><div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
 <div class="gsp" id="gSplash"><img class="glogo" alt="" ><i id="gSpin"></i><div id="gSplTx">لحظة واحدة…</div><button class="gbtn" id="gRetry" type="button" hidden>إعادة المحاولة</button></div>
@@ -572,7 +654,7 @@
 
 
 
-<script type="module">const CFG={apiKey:"AIzaSyC7B8_Z00RDGGcnpmdV6WzsT_GtNRPt3Cs",authDomain:"ak12-bd123.firebaseapp.com",projectId:"ak12-bd123",storageBucket:"ak12-bd123.firebasestorage.app",messagingSenderId:"792429063365",appId:"1:792429063365:web:a3e36fb66b275cbd1dd4ac"};const MAIN_ADMIN='bb3065339@gmail.com';const V='11.0.2';const SOURCES=[['app','auth','firestore','functions'].map(n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`),['app','auth','firestore','functions'].map(n=>`https://cdn.jsdelivr.net/npm/firebase@${V}/${n}/+esm`)];window.akLoadFB=loadFB;const SET_KEYS=['phone','fee','phones','pw','fb','ig','tt','addr','map','note'];const DEF=JSON.parse(JSON.stringify(D));const AK=window.AK={user:null,profile:null,isAdmin:false,isMain:false,seeded:false,creating:false};const $i=x=>document.getElementById(x);const ST={new:['قيد المراجعة','st-new'],prep:['بنحضّره','st-prep'],ready:['جاهز','st-ready'],done:['اتسلّم','st-done'],cancel:['ملغي','st-cancel']};const ms=t=>t&&t.toMillis?t.toMillis():0;const fdate=t=>ms(t)?new Date(ms(t)).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';let FBP=null;function loadFB(){if(FBP)return FBP;FBP=(async()=>{let last;for(const s of SOURCES){try{const[a,au,fs,fn]=await Promise.all(s.map(u=>import(u)));const app=a.initializeApp(CFG),auth=au.getAuth(app),db=fs.getFirestore(app),fns=fn.getFunctions(app,'us-central1');try{await au.setPersistence(auth,au.browserLocalPersistence)}catch(e){}return{a,au,fs,fn,auth,db,fns};}catch(e){last=e;console.error(e)}}FBP=null;throw last||new Error('load-failed');})();return FBP;}let bz=0;const busy=on=>{bz=Math.max(0,bz+(on?1:-1));$i('busy').classList.toggle('on',bz>0)};function msg(t,ok=true){const e=$i('toast');e.textContent=(ok?'✓ ':'⚠ ')+t;e.classList.toggle('bad',!ok);e.classList.add('on');clearTimeout(window._mt);window._mt=setTimeout(()=>e.classList.remove('on'),ok?2600:4200)}const MSG={'auth/email-already-in-use':'الإيميل ده متسجل قبل كده. جرّب تدخل بيه.','auth/invalid-email':'الإيميل غير صحيح.','auth/missing-password':'اكتب الباسورد.','auth/weak-password':'الباسورد ضعيف — خليه 6 حروف على الأقل.','auth/invalid-credential':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/invalid-login-credentials':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/wrong-password':'الباسورد غير صحيحة.','auth/user-disabled':'حسابك موقوف. كلمنا.','auth/too-many-requests':'حاولت كتير. استنى شوية وجرّب تاني.','auth/network-request-failed':'النت قطع. جرّب تاني.','auth/operation-not-allowed':'دخول بالبريد والباسورد غير مفعّل في Firebase (Authentication ← Sign-in method ← Email/Password).','auth/unauthorized-domain':'هذا الدومين غير مضاف في Firebase (Authentication ← Settings ← Authorized domains).','auth/requires-recent-login':'لأسباب أمنية سجّل الخروج وادخل من جديد ثم أعد المحاولة.','auth/operation-not-supported-in-this-environment':'افتح الموقع من رابط الاستضافة (https) وليس من الملف مباشرة.','auth/configuration-not-found':'خدمة Authentication غير مفعّلة في مشروع Firebase.','permission-denied':'ليس لديك صلاحية لهذه العملية. (تأكد من نشر قواعد Firestore، وأن بريدك مُفعّل)','unavailable':'تعذر الاتصال بقاعدة البيانات. حاول مرة أخرى.','not-found':'قاعدة بيانات Firestore غير مُنشأة في المشروع بعد.','failed-precondition':'قاعدة بيانات Firestore غير جاهزة بعد.'};const LOADFAIL='تعذر تحميل خدمة Firebase. تأكد من اتصال الإنترنت (وأن الموقع غير محجوب) ثم حدّث الصفحة.';const FNMSG={'functions/internal':'تعذر إكمال الطلب بالنقاط الآن (functions/internal). لم يُخصم أي رصيد. أعد المحاولة بعد قليل أو اطلب بدون نقاط.','functions/not-found':'خدمة النقاط غير منشورة على Firebase بعد (functions/not-found). تواصل مع الإدارة.','functions/unavailable':'تعذر الوصول لخدمة النقاط. تأكد من الإنترنت وأعد المحاولة.','functions/unauthenticated':'سجّل الدخول أولاً ثم أعد المحاولة.','functions/deadline-exceeded':'خد وقت أكبر من اللازم. جرّب تاني.'};const errMsg=e=>e&&e.message==='load-failed'?LOADFAIL:(e&&FNMSG[e.code])?FNMSG[e.code]:(e&&String(e.code||'').startsWith('functions/')&&e.code!=='functions/internal'&&e.message)?e.message:(MSG[e&&e.code]||MSG[String(e&&e.code||'').replace('firestore/','')]||('تعذر إكمال العملية ('+((e&&(e.code||e.message))||'خطأ غير معروف')+')'));async function run(fn,ok){const act=window._act;window._act=null;busy(1);try{await fn();if(ok)msg(ok);if(act)logAct(act);return true}catch(e){console.error(e);msg(errMsg(e),false);return false}finally{busy(0)}}const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);const validPhone=v=>!v||/^\+?[0-9٠-٩\s-]{10,15}$/.test(v);const akPhoneNorm=v=>{let x=String(v||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9]/g,'');if(x.indexOf('00')===0)x=x.slice(2);if(x.length===12&&x.indexOf('20')===0)x=x.slice(2);if(x.charAt(0)==='0')x=x.slice(1);return/^1[0125][0-9]{8}$/.test(x)?x:''};const akPhoneMail=p=>'p'+p+'@phone.abokarim.app';const akIsPhoneMail=e=>/@phone\.abokarim\.app$/i.test(String(e||''));const pickSet=o=>({phone:o.phone||'',fee:+o.fee||0,phones:(o.phones||[]).map(String),pw:(o.phones||[]).map((p,i)=>!!(o.pw||[])[i]),fb:o.fb||'',ig:o.ig||'',tt:o.tt||'',addr:o.addr||'',map:o.map||'',note:o.note||''});function refreshUI(){try{renderMenu();renderSocial();renderHeaderCall();if($i('ct').classList.contains('open'))renderContact();if($i('cart').classList.contains('open'))renderCart()}catch(e){console.error(e)}}async function loadSite(){const{fs,db}=await loadFB();const[cf,cs,is]=await Promise.all([fs.getDoc(fs.doc(db,'site','config')),fs.getDocs(fs.collection(db,'cats')),fs.getDocs(fs.collection(db,'items'))]);const c=cf.exists()?cf.data():null;if(c)SET_KEYS.forEach(k=>{if(k in c)D[k]=c[k]});AK.seeded=!!(c&&c.menuSeeded);if(AK.seeded){const items=is.docs.map(d=>({id:d.id,...d.data()})),by=(a,b)=>(a.order||0)-(b.order||0);D.cats=cs.docs.map(d=>({id:d.id,...d.data()})).sort(by).map(ct=>({id:ct.id,name:ct.name||'',icon:ct.icon||'🍽️',img:ct.img||'',items:items.filter(i=>i.cat===ct.id).sort(by).map(i=>{const o={id:i.id,n:i.n||'',d:i.d||'',p:i.p&&i.p.length?i.p:[0],l:i.l||[''],o:i.o?1:0,h:i.h?1:0};if(i.img)o.img=i.img;return o})}));}refreshUI();}async function seedMenu(){const{fs,db}=await loadFB(),b=fs.writeBatch(db);b.set(fs.doc(db,'site','config'),{...pickSet(DEF),menuSeeded:true,updatedAt:fs.serverTimestamp()});DEF.cats.forEach((c,ci)=>{const cid='c'+String(ci+1).padStart(2,'0');b.set(fs.doc(db,'cats',cid),{name:c.name,icon:c.icon||'🍽️',order:ci});c.items.forEach((it,ii)=>{const d={cat:cid,n:it.n,d:it.d||'',p:it.p,l:it.l||[],o:it.o?1:0,h:it.h?1:0,order:ii};if(it.img)d.img=it.img;b.set(fs.doc(db,'items',cid+'_'+String(ii+1).padStart(3,'0')),d)})});await b.commit();}const say=t=>{if(t)msg(t,false)};async function onUser(u){AK.user=u;AK.isAdmin=false;AK.isMain=false;AK.profile=null;if(!u){showGuest();return}if(AK.creating)return;const{fs,db,au,auth}=await loadFB();try{const dd=await fs.getDoc(fs.doc(db,'deletedUsers',u.uid));if(dd.exists()){await au.signOut(auth);msg('هذا الحساب تم حذفه من قِبل الإدارة.',false);return}}catch(e){console.warn(e)}try{const ref=fs.doc(db,'users',u.uid);let p=await fs.getDoc(ref);if(!p.exists()){const d={name:u.displayName||(u.email||'').split('@')[0]||'عضو',phone:'',address:'',email:u.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false};await fs.setDoc(ref,d);p=await fs.getDoc(ref)}AK.profile=p.data();if(!AK.profile.blocked&&!AK.creating)fs.updateDoc(ref,{lastLoginAt:fs.serverTimestamp()}).catch(e=>console.warn(e));if(AK.profile.blocked){await au.signOut(auth);msg('حسابك موقوف. كلمنا.',false);return}}catch(e){console.error(e);if(e&&e.code==='permission-denied'){await au.signOut(auth);msg(errMsg(e),false);return}AK.profile={name:u.displayName||'',phone:'',address:''}}AK.isMain=!!u.email&&u.email.toLowerCase()===MAIN_ADMIN&&u.emailVerified;AK.isAdmin=AK.isMain;if(!AK.isMain){try{AK.isAdmin=(await fs.getDoc(fs.doc(db,'admins',u.uid))).exists()}catch(e){}}showUser();}function showGuest(){unwatchWallet();if(window.akGateOpen)window.akGateOpen();$i('authUser').hidden=true;$i('accountBtn').classList.remove('in');$i('accountBtn').setAttribute('aria-label','الحساب');if($i('adm').classList.contains('open'))closeS('adm')}function showUser(){if(window.akGateUser&&window.akGateUser())return;const u=AK.user,p=AK.profile||{};$i('authUser').hidden=false;$i('authDisplayName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];const realMail=((p.email||'').trim()||(akIsPhoneMail(u.email)?'':(u.email||'').trim()));$i('authEmailShow').textContent=realMail||'بدون إيميل';$i('verBox').hidden=u.emailVerified||akIsPhoneMail(u.email);$i('openAdm').hidden=!AK.isAdmin;const complete=[p.name,p.phone,p.address].filter(v=>String(v||'').trim()).length;const isGoogle=(u.providerData||[]).some(x=>x.providerId==='google.com');const providers=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'البريد والباسورد':x.providerId).filter(Boolean);$i('pfPw').hidden=isGoogle;$i('delPw').hidden=isGoogle;$i('delAccLabel').textContent=isGoogle?'حذف حساب Google نهائيًا (سيُطلب منك تأكيد الدخول بجوجل)':'حذف حسابي نهائيًا (أعد كتابة الباسورد للتأكيد)';$i('pfName').value=p.name||'';$i('pfPhone').value=p.phone||'';$i('pfAddr').value=p.address||'';$i('akName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];$i('akPhone').textContent=p.phone||'لم يتم إضافة رقم هاتف';$i('akEmail').textContent=realMail||'مفيش إيميل مسجل';$i('akAddressPreview').innerHTML='🏠 <span>'+(p.address?esc(p.address):'ضيف عنوانك من بياناتك')+'</span>';$i('akAddressFull').textContent=p.address||'لا يوجد عنوان محفوظ. أضف عنوانك من تعديل البيانات.';$i('accountBtn').classList.add('in');$i('accountBtn').setAttribute('aria-label','حسابي — '+(p.name||''));userCard();watchWallet();loadMyOrders();[['fn',p.name],['fp',p.phone],['fa',p.address]].forEach(([id,v])=>{const e=$i(id);if(e&&!e.value&&v)e.value=v});}window.sideExtra=()=>`<a href="#" onclick="closeS('side');openS('account');return false">👤 حسابي</a><a href="#" onclick="closeS('side');openS('ct');return false">📞 كلمنا</a>${AK.isAdmin?'<a href="#" onclick="closeS(\'side\');openS(\'adm\');return false">🛡️ لوحة الإدارة</a>':''}`;const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال دخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بطريقة أخرى (بريد وكلمة مرور). سجّل الدخول بها أولًا.':c==='auth/operation-not-allowed'?'دخول عبر Google غير مفعّل في Firebase (Authentication ← Sign-in method ← Google).':errMsg(e)};$i('authLogout').onclick=()=>run(async()=>{const{au,auth}=await loadFB();await au.signOut(auth);closeS('account')},'تم خروج');$i('verSend').onclick=()=>run(async()=>{const{au}=await loadFB();await au.sendEmailVerification(AK.user)},'تم إرسال رسالة التفعيل');$i('verRefresh').onclick=()=>run(async()=>{const{auth}=await loadFB();await auth.currentUser.reload();await auth.currentUser.getIdToken(true);await onUser(auth.currentUser);if(auth.currentUser.emailVerified)msg('تم تفعيل بريدك');else msg('لم يتم التفعيل بعد',false)});$i('openAdm').onclick=()=>{closeS('account')};(function(){const G=$i('akGate');if(!G)return;let gm='signup',tmr=null,shown=false;const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال الدخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بالإيميل والباسورد. سجّل دخول بيهم.':errMsg(e)};const logo=(document.querySelector('#lg img')||{}).src||'';G.querySelectorAll('.glogo').forEach(i=>{if(logo)i.src=logo});const gsay=(t,ok)=>{const e=$i('gErr');e.className=ok?'gerr ok':'gerr';e.textContent=t||''};const state=s=>{$i('gSplash').hidden=s!=='splash'&&s!=='fail';$i('gMain').hidden=s!=='form';$i('gSpin').hidden=s==='fail';$i('gRetry').hidden=s!=='fail';$i('gSplTx').textContent=s==='fail'?'تعذر الاتصال بالخدمة. اتأكد من النت وجرب تاني.':'لحظة واحدة…'};const lock=on=>{G.hidden=!on;document.body.classList.toggle('ak-gated',on)};const setM=m=>{gm=m;const su=m==='signup',cp=false;$i('gTitle').textContent=cp?'كمّل بياناتك':su?'إنشاء حساب جديد':'تسجيل الدخول';$i('gFull').hidden=!(su||cp);$i('gCred').hidden=cp;$i('gAlt').hidden=cp;$i('gIdent').hidden=su;$i('gMail').hidden=!su;$i('gForgot').hidden=m!=='login';$i('gP2').hidden=!su;$i('gPass').autocomplete=su?'new-password':'current-password';$i('gSubmit').textContent=cp?'حفظ ومتابعة':su?'إنشاء الحساب':'دخول';$i('gSwitch').textContent=su?'عندي حساب بالفعل؟ سجّل دخول':'مفيش عندي حساب؟ سجّل حساب جديد';gsay('')};window.akGateOpen=()=>{const wh=G.hidden;lock(true);clearTimeout(tmr);state('form');if(!shown){shown=true;setM('login')}else if(wh)setM('login')};window.akGateClose=()=>{clearTimeout(tmr);lock(false)};window.akGateUser=()=>{window.akGateClose();return false};lock(true);state('splash');setM('login');tmr=setTimeout(()=>{if(!AK.user&&!G.hidden&&$i('gMain').hidden)state('fail')},15000);$i('gRetry').onclick=()=>location.reload();G.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation()}},true);$i('gEye').onclick=()=>{const p=$i('gPass'),s=p.type==='password';p.type=s?'text':'password';$i('gEye').textContent=s?'🙈':'👁'};$i('gSwitch').onclick=()=>setM(gm==='signup'?'login':'signup');const btnBusy=on=>{$i('gSubmit').disabled=on};$i('gForm').addEventListener('submit',async ev=>{ev.preventDefault();gsay('');const su=gm==='signup',name=$i('gName').value.trim(),phRaw=$i('gPhone').value.trim(),email=$i('gEmail').value.trim(),idRaw=$i('gId').value.trim(),pw=$i('gPass').value;if(su){if(name.length<2)return gsay('اسمك إيه؟ (حرفين على الأقل).');const phone=akPhoneNorm(phRaw);if(!phone)return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');if(email&&!validEmail(email))return gsay('الإيميل اللي كتبته مش صحيح. صلّحه أو سيب الخانة فاضية.');if(!pw)return gsay('اكتب الباسورد.');if(pw.length<6)return gsay('الباسورد ضعيف — خليه 6 حروف على الأقل.');if(pw!==$i('gPass2').value)return gsay('الباسورد مش زي بعضه.');btnBusy(true);try{const{au,fs,auth,db}=await loadFB();const authEmail=akPhoneMail(phone);AK.creating=true;try{const c=await au.createUserWithEmailAndPassword(auth,authEmail,pw);try{await au.updateProfile(c.user,{displayName:name})}catch(e){}let note='حسابك اتعمل، ادخل بالرقم والباسورد.';try{await fs.setDoc(fs.doc(db,'users',c.user.uid),{name,phone:'0'+phone,authEmail,address:'',email:email||'',loginType:'phone',createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false})}catch(e){console.error(e);note+=' (تعذر حفظ بياناتك: '+errMsg(e)+')'}AK.creating=false;await onUser(c.user);msg(note)}finally{AK.creating=false}$i('gPass').value='';$i('gPass2').value=''}catch(e){console.error(e);gsay((e&&e.code==='auth/email-already-in-use')?'الرقم ده عليه حساب بالفعل. جرّب تدخل بيه من «عندي حساب بالفعل».':errMsg(e))}finally{btnBusy(false)}return}if(!idRaw)return gsay('اكتب رقم الموبايل أو الإيميل.');if(!pw)return gsay('اكتب الباسورد.');let mail;if(idRaw.indexOf('@')>-1){if(!validEmail(idRaw))return gsay('الإيميل غير صحيح.');mail=idRaw.toLowerCase()}else{const phone=akPhoneNorm(idRaw);if(!phone)return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');mail=akPhoneMail(phone)}btnBusy(true);try{const{au,auth}=await loadFB();await au.signInWithEmailAndPassword(auth,mail,pw);$i('gPass').value='';$i('gPass2').value=''}catch(e){console.error(e);const c=e&&e.code;gsay((c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')?(idRaw.indexOf('@')>-1?'الإيميل أو الباسورد غلط. جرّب تاني.':'الرقم أو الباسورد غلط. جرّب تاني.'):errMsg(e))}finally{btnBusy(false)}});$i('gForgot').onclick=async()=>{const id=($i('gId').value||'').trim();if(!id)return gsay('اكتب رقم الموبايل أو الإيميل فوق الأول، وبعدين اضغط «نسيت الباسورد؟».');if(id.indexOf('@')<0){if(!akPhoneNorm(id))return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');return gsay('حسابك بالرقم والباسورد ومفيش إيميل عليه، فمش هينفع نبعتلك رابط. كلمنا على واتساب.')}if(!validEmail(id))return gsay('الإيميل غير صحيح.');try{const{au,auth}=await loadFB();await au.sendPasswordResetEmail(auth,id.toLowerCase());gsay('بعتنالك رابط إعادة تعيين الباسورد على بريدك (راجع الـ Spam كمان).',true)}catch(e){gsay(errMsg(e))}};})();function akView(name){const map={profile:'akProfileView',history:'akOrdersView',settings:'akSettingsView',orders:'akOrdersView',addresses:'akAddressesView',points:'akPointsView',edit:'akEditView'};Object.values(map).forEach(id=>{const e=$i(id);if(e)e.hidden=true});const target=$i(map[name]||map.profile);if(target)target.hidden=false;document.querySelectorAll('.ak-nav').forEach(b=>b.classList.toggle('on',b.dataset.view===name));if(name==='history'||name==='orders')loadMyOrders();if(name==='points')walletUI();const dd=document.querySelector('.ak-dashboard');if(dd)dd.classList.remove('menu-open');}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>akView(b.dataset.view)));$i('pfSave').onclick=()=>{const name=$i('pfName').value.trim(),phone=$i('pfPhone').value.trim(),address=$i('pfAddr').value.trim(),e=$i('pfErr');e.textContent='';if(name.length<2)return e.textContent='اسمك إيه؟ (حرفين على الأقل).';if(!validPhone(phone))return e.textContent='رقم الموبايل مش صح.';run(async()=>{const{fs,db,au}=await loadFB();await fs.updateDoc(fs.doc(db,'users',AK.user.uid),{name,phone,address,updatedAt:fs.serverTimestamp()});try{await au.updateProfile(AK.user,{displayName:name})}catch(x){}AK.profile={...AK.profile,name,phone,address};showUser()},'بياناتك اتحفظت ✓')};$i('pfPw').onclick=()=>{const b=$i('pwBox');b.hidden=!b.hidden;if(!b.hidden){$i('pwOld').value='';$i('pwNew').value='';$i('pwNew2').value='';try{$i('pwOld').focus()}catch(e){}}};$i('pwSave').onclick=async()=>{const o=$i('pwOld').value,n1=$i('pwNew').value,n2=$i('pwNew2').value;if(!o)return msg('اكتب الباسورد الحالي',false);if(n1.length<6)return msg('الباسورد الجديد 6 حروف على الأقل',false);if(n1!==n2)return msg('الباسورد الجديد مش زي بعضه',false);busy(1);try{const{au,auth}=await loadFB();const u=auth.currentUser;await au.reauthenticateWithCredential(u,au.EmailAuthProvider.credential(u.email,o));await au.updatePassword(u,n1);$i('pwOld').value='';$i('pwNew').value='';$i('pwNew2').value='';$i('pwBox').hidden=true;msg('تم تغيير الباسورد')}catch(e){console.error(e);const c=e&&e.code;msg((c==='auth/wrong-password'||c==='auth/invalid-credential')?'الباسورد الحالي غلط':('تعذر التغيير: '+errMsg(e)),false)}finally{busy(0)}};$i('delAcc').onclick=()=>{const u=AK.user,isGoogle=(u?.providerData||[]).some(x=>x.providerId==='google.com'),pw=$i('delPw').value;if(!isGoogle&&!pw)return msg('اكتب الباسورد لتأكيد الحذف',false);if(!confirm('سيتم حذف حسابك وبياناتك نهائيًا. متأكد؟'))return;run(async()=>{const{au,fs,db,auth}=await loadFB(),cu=auth.currentUser;if(isGoogle){const provider=new au.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await au.reauthenticateWithPopup(cu,provider)}else{await au.reauthenticateWithCredential(cu,au.EmailAuthProvider.credential(cu.email,pw))}let _fail=false;const _del=async r=>{try{await fs.deleteDoc(r)}catch(e){console.warn('del',e);_fail=true}};for(const[col,key]of[['orders','uid'],['walletTx','uid']]){try{const q=await fs.getDocs(fs.query(fs.collection(db,col),fs.where(key,'==',cu.uid)));for(const d of q.docs)await _del(d.ref)}catch(e){console.warn(col,e);_fail=true}}try{const q=await fs.getDocs(fs.query(fs.collection(db,'supportChats'),fs.where('uid','==',cu.uid)));for(const c of q.docs){try{const m=await fs.getDocs(fs.collection(db,'supportChats',c.id,'messages'));for(const x of m.docs)await _del(x.ref)}catch(e){_fail=true}await _del(c.ref)}}catch(e){console.warn('chats',e);_fail=true}await _del(fs.doc(db,'wallets',cu.uid));await _del(fs.doc(db,'users',cu.uid));await au.deleteUser(cu);if(_fail&&typeof toast==='function')toast('تم حذف حسابك. لو ظهرت بيانات قديمة ابعتلنا على الإيميل ونمسحها.');$i('delPw').value='';closeS('account')},'تم حذف حسابك')};async function loadMyOrders(){const box=$i('ordPane');box.innerHTML='<p class="empty">جارٍ التحميل…</p>';try{const{fs,db}=await loadFB();const s=await fs.getDocs(fs.query(fs.collection(db,'orders'),fs.where('uid','==',AK.user.uid)));const o=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));if($i('akOrdCount'))$i('akOrdCount').textContent=o.length;const active=o.filter(x=>!['done','delivered','completed','cancel','cancelled','canceled'].includes(String(x.status||'').toLowerCase()));const render=x=>`<div class=\"ordc\"><div class=\"row\"><b>طلب #${esc(x.no||x.id)}</b><span class=\"stt ${(ST[x.status]||ST.new)[1]}\">${(ST[x.status]||ST.new)[0]}</span></div><small>${fdate(x.createdAt)} — ${x.type==='d'?'دليفري':'استلام'} — الإجمالي ${+x.total||0} ج.م${x.pointsUsed?' — مدفوع من المحفظة '+x.pointsUsed+' ج.م':''}</small><small>${(x.items||[]).map(i=>esc(i.n)+(i.v?' ('+esc(i.v)+')':'')+' ×'+(+i.q||1)).join('، ')}</small></div>`;const empty='<p class=\"empty\">لا توجد طلبات مسجّلة على حسابك بعد.</p>';box.innerHTML=o.length?o.map(render).join(''):empty;$i('akRecentOrders').innerHTML=o.length?o.slice(0,2).map(render).join(''):empty;$i('akOrdersContent').innerHTML=active.length?active.map(render).join(''):'<p class=\"empty\">لا توجد طلبات نشطة حالياً.</p>';if(active.length){const x=active[0],steps=['new','prep','ready','done'],labels=['طلبك اتأكد ✓','بنحضّره','جاهز للاستلام','اتسلّم'],ix=Math.max(0,steps.indexOf(x.status));$i('akActiveNo').textContent='طلب #'+(x.no||x.id);$i('akActiveContent').innerHTML=render(x)+`<div class=\"ak-track\">${labels.map((t,i)=>`<div class=\"ak-step ${i<=ix?'done':''}\"><i>${i<ix?'✓':i+1}</i><small>${t}</small></div>`).join('')}</div>`;$i('akActiveItems').textContent=(x.items||[]).map(i=>i.n+' ×'+(+i.q||1)).join('، ')||'لا توجد تفاصيل';}else{$i('akActiveNo').textContent='مفيش طلب شغال';$i('akActiveContent').textContent='لا توجد طلبات قيد التنفيذ حالياً.';$i('akActiveItems').textContent='مفيش تفاصيل';}}catch(e){box.innerHTML='<p class="err">'+esc(errMsg(e))+'</p>'}}AK.saveOrder=async o=>{try{const{fs,db}=await loadFB();await fs.addDoc(fs.collection(db,'orders'),{no:String(o.no||'').slice(0,40),uid:AK.user?AK.user.uid:null,name:String(o.n||'').trim().slice(0,80),phone:String(o.p||'').trim().slice(0,20),type:o.t,address:String(o.a||'').slice(0,300),items:cart.map(x=>({n:String(x.n||'').slice(0,80),v:String(x.v||'').slice(0,80),p:+x.p||0,q:Math.max(1,Math.floor(+x.q||1)),x:String(x.x||'').slice(0,200)})),subtotal:+o.s||0,fee:+o.f||0,total:(+o.s||0)+(+o.f||0),notes:String(o.nt||'').slice(0,500),status:'new',createdAt:fs.serverTimestamp()});return true;}catch(e){console.error(e);if(AK.user)msg('تم إرسال الطلب على واتساب، لكن تعذر حفظه في حسابك.',false);return false}};async function logAct(act){try{const{fs,db}=await loadFB();const r={by:AK.user.email||'',uid:AK.user.uid,act:String(act).slice(0,200),at:fs.serverTimestamp()};await fs.addDoc(fs.collection(db,'adminLogs'),r);A.logs.unshift({...r,at:{toMillis:()=>Date.now()}})}catch(e){console.warn('log',e)}}const SENS={ublock:'حظر/إلغاء حظر مستخدم',udel:'حذف مستخدم',uadm:'تغيير دور مستخدم',addadm:'إضافة مدير',radm:'إزالة مدير',usave:'تعديل بيانات مستخدم',odel:'حذف طلب',ost:'تغيير حالة طلب',sset:'تعديل إعدادات الموقع',cdel:'حذف قسم',idel:'حذف صنف',seed:'نشر المنيو'};const A={logs:[],tab:'stats',cat:0,users:[],orders:[],admins:[],err:{},q:'',oq:'',ost:'all',open:null,imgs:{},set:null};window._act=null;AK.onOpen=i=>{if(i==='adm')admOpen()};const adm=()=>$i('admc');async function admOpen(){if(!AK.user||!AK.isAdmin){closeS('adm');msg('هذه اللوحة مخصصة للإدارة فقط.',false);return}A.w.loaded=false;A.set=pickSet(D);adm().innerHTML='<p class="empty">جارٍ تحميل بيانات الإدارة…</p>';A.err={};try{const{fs,db}=await loadFB();const g=async(k,q)=>{try{return(await fs.getDocs(q)).docs.map(d=>({id:d.id,...d.data()}))}catch(e){A.err[k]=e;return[]}};[A.users,A.orders,A.admins,A.logs]=await Promise.all([g('users',fs.collection(db,'users')),g('orders',fs.query(fs.collection(db,'orders'),fs.orderBy('createdAt','desc'),fs.limit(200))),g('admins',fs.collection(db,'admins')),g('logs',fs.query(fs.collection(db,'adminLogs'),fs.orderBy('at','desc'),fs.limit(100)))]);A.users.sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));try{await loadSite()}catch(e){A.err.site=e}admRender();}catch(e){adm().innerHTML=`<section class="ac"><b class="errmsg">تعذر فتح لوحة الإدارة</b><p>${esc(errMsg(e))}</p><button class="btn" data-x="reload">إعادة المحاولة</button></section>`}}const fld=(l,id,v,o={})=>`<div class="af"><label>${l}</label><input ${o.t?`type="${o.t}"`:''} data-f="${id}" ${o.d?`data-id="${o.d}"`:''} dir="${o.dir||'auto'}" value="${esc(v??'')}" ${o.ph?`placeholder="${o.ph}"`:''}>${o.h?`<small>${o.h}</small>`:''}</div>`;function admRender(){const T=[['stats','📊','الرئيسية'],['orders','🧾','الطلبات'],['users','👥','المستخدمون'],['menu','🍽️','المنيو'],['set','⚙️','الإعدادات'],['logs','📜','السجل']];T.splice(3,0,['wallet','💰','إدارة النقاط والمحافظ']);if(AK.isMain)T.push(['admins','🛡️','الصلاحيات']);const errs=Object.keys(A.err).map(k=>`<div class="ac"><span class="errmsg">⚠ ${k==='site'?'المحتوى':k==='users'?'المستخدمون':k==='orders'?'الطلبات':k==='logs'?'السجل':'الصلاحيات'}: ${esc(errMsg(A.err[k]))}</span></div>`).join('');const pending=A.orders.filter(x=>(x.status||'new')==='new').length;const tab=T.find(t=>t[0]===A.tab);adm().innerHTML=`<div class="admin-layout">
+<script type="module">const CFG={apiKey:"AIzaSyC7B8_Z00RDGGcnpmdV6WzsT_GtNRPt3Cs",authDomain:"ak12-bd123.firebaseapp.com",projectId:"ak12-bd123",storageBucket:"ak12-bd123.firebasestorage.app",messagingSenderId:"792429063365",appId:"1:792429063365:web:a3e36fb66b275cbd1dd4ac"};const MAIN_ADMIN='bb3065339@gmail.com';const V='11.0.2';const SOURCES=[['app','auth','firestore','functions'].map(n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`),['app','auth','firestore','functions'].map(n=>`https://cdn.jsdelivr.net/npm/firebase@${V}/${n}/+esm`)];window.akLoadFB=loadFB;const SET_KEYS=['phone','fee','phones','pw','fb','ig','tt','addr','map','note'];const DEF=JSON.parse(JSON.stringify(D));const AK=window.AK={user:null,profile:null,isAdmin:false,isMain:false,seeded:false,creating:false};const $i=x=>document.getElementById(x);const ST={new:['قيد المراجعة','st-new'],prep:['بنحضّره','st-prep'],ready:['جاهز','st-ready'],done:['اتسلّم','st-done'],cancel:['ملغي','st-cancel']};const ms=t=>t&&t.toMillis?t.toMillis():0;const fdate=t=>ms(t)?new Date(ms(t)).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'—';let FBP=null;function loadFB(){if(FBP)return FBP;FBP=(async()=>{let last;for(const s of SOURCES){try{const[a,au,fs,fn]=await Promise.all(s.map(u=>import(u)));const app=a.initializeApp(CFG),auth=au.getAuth(app),db=fs.getFirestore(app),fns=fn.getFunctions(app,'us-central1');try{await au.setPersistence(auth,au.browserLocalPersistence)}catch(e){}return{a,au,fs,fn,auth,db,fns};}catch(e){last=e;console.error(e)}}FBP=null;throw last||new Error('load-failed');})();return FBP;}let bz=0;const busy=on=>{bz=Math.max(0,bz+(on?1:-1));$i('busy').classList.toggle('on',bz>0)};function msg(t,ok=true){const e=$i('toast');e.textContent=(ok?'✓ ':'⚠ ')+t;e.classList.toggle('bad',!ok);e.classList.add('on');clearTimeout(window._mt);window._mt=setTimeout(()=>e.classList.remove('on'),ok?2600:4200)}const MSG={'auth/email-already-in-use':'الإيميل ده متسجل قبل كده. جرّب تدخل بيه.','auth/invalid-email':'الإيميل غير صحيح.','auth/missing-password':'اكتب الباسورد.','auth/weak-password':'الباسورد ضعيف — خليه 6 حروف على الأقل.','auth/invalid-credential':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/invalid-login-credentials':'الإيميل أو الباسورد غلط. جرّب تاني.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/wrong-password':'الباسورد غير صحيحة.','auth/user-disabled':'حسابك موقوف. كلمنا.','auth/too-many-requests':'حاولت كتير. استنى شوية وجرّب تاني.','auth/network-request-failed':'النت قطع. جرّب تاني.','auth/operation-not-allowed':'دخول بالبريد والباسورد غير مفعّل في Firebase (Authentication ← Sign-in method ← Email/Password).','auth/unauthorized-domain':'هذا الدومين غير مضاف في Firebase (Authentication ← Settings ← Authorized domains).','auth/requires-recent-login':'لأسباب أمنية سجّل الخروج وادخل من جديد ثم أعد المحاولة.','auth/operation-not-supported-in-this-environment':'افتح الموقع من رابط الاستضافة (https) وليس من الملف مباشرة.','auth/configuration-not-found':'خدمة Authentication غير مفعّلة في مشروع Firebase.','permission-denied':'ليس لديك صلاحية لهذه العملية. (تأكد من نشر قواعد Firestore، وأن بريدك مُفعّل)','unavailable':'تعذر الاتصال بقاعدة البيانات. حاول مرة أخرى.','not-found':'قاعدة بيانات Firestore غير مُنشأة في المشروع بعد.','failed-precondition':'قاعدة بيانات Firestore غير جاهزة بعد.'};const LOADFAIL='تعذر تحميل خدمة Firebase. تأكد من اتصال الإنترنت (وأن الموقع غير محجوب) ثم حدّث الصفحة.';const FNMSG={'functions/internal':'تعذر إكمال الطلب بالنقاط الآن (functions/internal). لم يُخصم أي رصيد. أعد المحاولة بعد قليل أو اطلب بدون نقاط.','functions/not-found':'خدمة النقاط غير منشورة على Firebase بعد (functions/not-found). تواصل مع الإدارة.','functions/unavailable':'تعذر الوصول لخدمة النقاط. تأكد من الإنترنت وأعد المحاولة.','functions/unauthenticated':'سجّل الدخول أولاً ثم أعد المحاولة.','functions/deadline-exceeded':'خد وقت أكبر من اللازم. جرّب تاني.'};const errMsg=e=>e&&e.message==='load-failed'?LOADFAIL:(e&&FNMSG[e.code])?FNMSG[e.code]:(e&&String(e.code||'').startsWith('functions/')&&e.code!=='functions/internal'&&e.message)?e.message:(MSG[e&&e.code]||MSG[String(e&&e.code||'').replace('firestore/','')]||('تعذر إكمال العملية ('+((e&&(e.code||e.message))||'خطأ غير معروف')+')'));async function run(fn,ok){const act=window._act;window._act=null;busy(1);try{await fn();if(ok)msg(ok);if(act)logAct(act);return true}catch(e){console.error(e);msg(errMsg(e),false);return false}finally{busy(0)}}const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);const validPhone=v=>!v||/^\+?[0-9٠-٩\s-]{10,15}$/.test(v);const akPhoneNorm=v=>{let x=String(v||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9]/g,'');if(x.indexOf('00')===0)x=x.slice(2);if(x.length===12&&x.indexOf('20')===0)x=x.slice(2);if(x.charAt(0)==='0')x=x.slice(1);return/^1[0125][0-9]{8}$/.test(x)?x:''};const akPhoneMail=p=>'p'+p+'@phone.abokarim.app';const akIsPhoneMail=e=>/@phone\.abokarim\.app$/i.test(String(e||''));const pickSet=o=>({phone:o.phone||'',fee:+o.fee||0,phones:(o.phones||[]).map(String),pw:(o.phones||[]).map((p,i)=>!!(o.pw||[])[i]),fb:o.fb||'',ig:o.ig||'',tt:o.tt||'',addr:o.addr||'',map:o.map||'',note:o.note||''});function refreshUI(){try{renderMenu();renderSocial();renderHeaderCall();if($i('ct').classList.contains('open'))renderContact();if($i('cart').classList.contains('open'))renderCart()}catch(e){console.error(e)}}async function loadSite(){const{fs,db}=await loadFB();const[cf,cs,is]=await Promise.all([fs.getDoc(fs.doc(db,'site','config')),fs.getDocs(fs.collection(db,'cats')),fs.getDocs(fs.collection(db,'items'))]);const c=cf.exists()?cf.data():null;if(c)SET_KEYS.forEach(k=>{if(k in c)D[k]=c[k]});AK.seeded=!!(c&&c.menuSeeded);if(AK.seeded){const items=is.docs.map(d=>({id:d.id,...d.data()})),by=(a,b)=>(a.order||0)-(b.order||0);D.cats=cs.docs.map(d=>({id:d.id,...d.data()})).sort(by).map(ct=>({id:ct.id,name:ct.name||'',icon:ct.icon||'🍽️',img:ct.img||'',items:items.filter(i=>i.cat===ct.id).sort(by).map(i=>{const o={id:i.id,n:i.n||'',d:i.d||'',p:i.p&&i.p.length?i.p:[0],l:i.l||[''],o:i.o?1:0,h:i.h?1:0};if(i.img)o.img=i.img;return o})}));}refreshUI();}async function seedMenu(){const{fs,db}=await loadFB(),b=fs.writeBatch(db);b.set(fs.doc(db,'site','config'),{...pickSet(DEF),menuSeeded:true,updatedAt:fs.serverTimestamp()});DEF.cats.forEach((c,ci)=>{const cid='c'+String(ci+1).padStart(2,'0');b.set(fs.doc(db,'cats',cid),{name:c.name,icon:c.icon||'🍽️',order:ci});c.items.forEach((it,ii)=>{const d={cat:cid,n:it.n,d:it.d||'',p:it.p,l:it.l||[],o:it.o?1:0,h:it.h?1:0,order:ii};if(it.img)d.img=it.img;b.set(fs.doc(db,'items',cid+'_'+String(ii+1).padStart(3,'0')),d)})});await b.commit();}const say=t=>{if(t)msg(t,false)};async function onUser(u){AK.user=u;AK.isAdmin=false;AK.isMain=false;AK.profile=null;if(!u){showGuest();return}if(AK.creating)return;const{fs,db,au,auth}=await loadFB();try{const dd=await fs.getDoc(fs.doc(db,'deletedUsers',u.uid));if(dd.exists()){await au.signOut(auth);msg('هذا الحساب تم حذفه من قِبل الإدارة.',false);return}}catch(e){console.warn(e)}try{const ref=fs.doc(db,'users',u.uid);let p=await fs.getDoc(ref);if(!p.exists()){const d={name:u.displayName||(u.email||'').split('@')[0]||'عضو',phone:'',address:'',email:u.email,createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false};await fs.setDoc(ref,d);p=await fs.getDoc(ref)}AK.profile=p.data();if(!AK.profile.blocked&&!AK.creating)fs.updateDoc(ref,{lastLoginAt:fs.serverTimestamp()}).catch(e=>console.warn(e));if(AK.profile.blocked){await au.signOut(auth);msg('حسابك موقوف. كلمنا.',false);return}}catch(e){console.error(e);if(e&&e.code==='permission-denied'){await au.signOut(auth);msg(errMsg(e),false);return}AK.profile={name:u.displayName||'',phone:'',address:''}}AK.isMain=!!u.email&&u.email.toLowerCase()===MAIN_ADMIN&&u.emailVerified;AK.isAdmin=AK.isMain;if(!AK.isMain){try{AK.isAdmin=(await fs.getDoc(fs.doc(db,'admins',u.uid))).exists()}catch(e){}}showUser();}function showGuest(){unwatchWallet();if(window.akGateOpen)window.akGateOpen();$i('authUser').hidden=true;$i('accountBtn').classList.remove('in');$i('accountBtn').setAttribute('aria-label','الحساب');if($i('adm').classList.contains('open'))closeS('adm')}function showUser(){if(window.akGateUser&&window.akGateUser())return;const u=AK.user,p=AK.profile||{};$i('authUser').hidden=false;$i('authDisplayName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];const realMail=((p.email||'').trim()||(akIsPhoneMail(u.email)?'':(u.email||'').trim()));$i('authEmailShow').textContent=realMail||'بدون إيميل';$i('verBox').hidden=u.emailVerified||akIsPhoneMail(u.email);$i('openAdm').hidden=!AK.isAdmin;const complete=[p.name,p.phone,p.address].filter(v=>String(v||'').trim()).length;const isGoogle=(u.providerData||[]).some(x=>x.providerId==='google.com');const providers=(u.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'البريد والباسورد':x.providerId).filter(Boolean);$i('pfPw').hidden=isGoogle;$i('delPw').hidden=isGoogle;$i('delAccLabel').textContent=isGoogle?'حذف حساب Google نهائيًا (سيُطلب منك تأكيد الدخول بجوجل)':'حذف حسابي نهائيًا (أعد كتابة الباسورد للتأكيد)';$i('pfName').value=p.name||'';$i('pfPhone').value=p.phone||'';$i('pfAddr').value=p.address||'';$i('akName').textContent=p.name||u.displayName||(u.email||'').split('@')[0];$i('akPhone').textContent=p.phone||'لم يتم إضافة رقم هاتف';$i('akEmail').textContent=realMail||'مفيش إيميل مسجل';$i('akAddressPreview').innerHTML='🏠 <span>'+(p.address?esc(p.address):'ضيف عنوانك من بياناتك')+'</span>';$i('akAddressFull').textContent=p.address||'لا يوجد عنوان محفوظ. أضف عنوانك من تعديل البيانات.';$i('accountBtn').classList.add('in');$i('accountBtn').setAttribute('aria-label','حسابي — '+(p.name||''));userCard();watchWallet();loadMyOrders();[['fn',p.name],['fp',p.phone],['fa',p.address]].forEach(([id,v])=>{const e=$i(id);if(e&&!e.value&&v)e.value=v});}window.sideExtra=()=>`<a href="#" onclick="closeS('side');openS('account');return false">👤 حسابي</a><a href="#" onclick="closeS('side');openS('ct');return false">📞 كلمنا</a>${AK.isAdmin?'<a href="#" onclick="closeS(\'side\');openS(\'adm\');return false">🛡️ لوحة الإدارة</a>':''}`;const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال دخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بطريقة أخرى (بريد وكلمة مرور). سجّل الدخول بها أولًا.':c==='auth/operation-not-allowed'?'دخول عبر Google غير مفعّل في Firebase (Authentication ← Sign-in method ← Google).':errMsg(e)};$i('authLogout').onclick=()=>run(async()=>{const{au,auth}=await loadFB();await au.signOut(auth);closeS('account')},'تم خروج');$i('verSend').onclick=()=>run(async()=>{const{au}=await loadFB();await au.sendEmailVerification(AK.user)},'تم إرسال رسالة التفعيل');$i('verRefresh').onclick=()=>run(async()=>{const{auth}=await loadFB();await auth.currentUser.reload();await auth.currentUser.getIdToken(true);await onUser(auth.currentUser);if(auth.currentUser.emailVerified)msg('تم تفعيل بريدك');else msg('لم يتم التفعيل بعد',false)});$i('openAdm').onclick=()=>{closeS('account')};(function(){const G=$i('akGate');if(!G)return;let gm='signup',tmr=null,shown=false;const gErr=e=>{const c=e&&e.code;return c==='auth/popup-closed-by-user'?'تم إغلاق نافذة Google قبل إكمال الدخول.':c==='auth/popup-blocked'?'المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة.':c==='auth/account-exists-with-different-credential'?'هذا البريد مسجّل بالإيميل والباسورد. سجّل دخول بيهم.':errMsg(e)};const logo=(document.querySelector('#lg img')||{}).src||'';G.querySelectorAll('.glogo').forEach(i=>{if(logo)i.src=logo});const gsay=(t,ok)=>{const e=$i('gErr');e.className=ok?'gerr ok':'gerr';e.textContent=t||''};const state=s=>{$i('gSplash').hidden=s!=='splash'&&s!=='fail';$i('gMain').hidden=s!=='form';$i('gSpin').hidden=s==='fail';$i('gRetry').hidden=s!=='fail';$i('gSplTx').textContent=s==='fail'?'تعذر الاتصال بالخدمة. اتأكد من النت وجرب تاني.':'لحظة واحدة…'};const lock=on=>{G.hidden=!on;document.body.classList.toggle('ak-gated',on)};const setM=m=>{gm=m;const su=m==='signup',cp=false;$i('gTitle').textContent=cp?'كمّل بياناتك':su?'إنشاء حساب جديد':'تسجيل الدخول';$i('gFull').hidden=!(su||cp);$i('gCred').hidden=cp;$i('gAlt').hidden=cp;$i('gIdent').hidden=su;$i('gMail').hidden=!su;$i('gForgot').hidden=m!=='login';$i('gP2').hidden=!su;$i('gPass').autocomplete=su?'new-password':'current-password';$i('gSubmit').textContent=cp?'حفظ ومتابعة':su?'إنشاء الحساب':'دخول';$i('gSwitch').textContent=su?'عندي حساب بالفعل؟ سجّل دخول':'مفيش عندي حساب؟ سجّل حساب جديد';gsay('')};window.akGateOpen=()=>{const wh=G.hidden;lock(true);clearTimeout(tmr);state('form');if(!shown){shown=true;setM('login')}else if(wh)setM('login')};window.akGateClose=()=>{clearTimeout(tmr);lock(false)};window.akGateUser=()=>{window.akGateClose();return false};lock(true);state('splash');setM('login');tmr=setTimeout(()=>{if(!AK.user&&!G.hidden&&$i('gMain').hidden)state('fail')},15000);$i('gRetry').onclick=()=>location.reload();G.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation()}},true);$i('gEye').onclick=()=>{const p=$i('gPass'),s=p.type==='password';p.type=s?'text':'password';$i('gEye').textContent=s?'🙈':'👁'};$i('gSwitch').onclick=()=>setM(gm==='signup'?'login':'signup');const btnBusy=on=>{$i('gSubmit').disabled=on};$i('gForm').addEventListener('submit',async ev=>{ev.preventDefault();gsay('');const su=gm==='signup',name=$i('gName').value.trim(),phRaw=$i('gPhone').value.trim(),email=$i('gEmail').value.trim(),idRaw=$i('gId').value.trim(),pw=$i('gPass').value;if(su){if(name.length<2)return gsay('اسمك إيه؟ (حرفين على الأقل).');const phone=akPhoneNorm(phRaw);if(!phone)return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');if(email&&!validEmail(email))return gsay('الإيميل اللي كتبته مش صحيح. صلّحه أو سيب الخانة فاضية.');if(!pw)return gsay('اكتب الباسورد.');if(pw.length<6)return gsay('الباسورد ضعيف — خليه 6 حروف على الأقل.');if(pw!==$i('gPass2').value)return gsay('الباسورد مش زي بعضه.');btnBusy(true);try{const{au,fs,auth,db}=await loadFB();const authEmail=akPhoneMail(phone);AK.creating=true;try{const c=await au.createUserWithEmailAndPassword(auth,authEmail,pw);try{await au.updateProfile(c.user,{displayName:name})}catch(e){}let note='حسابك اتعمل، ادخل بالرقم والباسورد.';try{await fs.setDoc(fs.doc(db,'users',c.user.uid),{name,phone:'0'+phone,authEmail,address:'',email:email||'',loginType:'phone',createdAt:fs.serverTimestamp(),updatedAt:fs.serverTimestamp(),blocked:false})}catch(e){console.error(e);note+=' (تعذر حفظ بياناتك: '+errMsg(e)+')'}AK.creating=false;await onUser(c.user);msg(note);try{window.akVerify&&window.akVerify.afterSignup(phone,name)}catch(_e){}}finally{AK.creating=false}$i('gPass').value='';$i('gPass2').value=''}catch(e){console.error(e);gsay((e&&e.code==='auth/email-already-in-use')?'الرقم ده عليه حساب بالفعل. جرّب تدخل بيه من «عندي حساب بالفعل».':errMsg(e))}finally{btnBusy(false)}return}if(!idRaw)return gsay('اكتب رقم الموبايل أو الإيميل.');if(!pw)return gsay('اكتب الباسورد.');let mail;if(idRaw.indexOf('@')>-1){if(!validEmail(idRaw))return gsay('الإيميل غير صحيح.');mail=idRaw.toLowerCase()}else{const phone=akPhoneNorm(idRaw);if(!phone)return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');mail=akPhoneMail(phone)}btnBusy(true);try{const{au,auth}=await loadFB();await au.signInWithEmailAndPassword(auth,mail,pw);$i('gPass').value='';$i('gPass2').value=''}catch(e){console.error(e);const c=e&&e.code;gsay((c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found')?(idRaw.indexOf('@')>-1?'الإيميل أو الباسورد غلط. جرّب تاني.':'الرقم أو الباسورد غلط. جرّب تاني.'):errMsg(e))}finally{btnBusy(false)}});$i('gForgot').onclick=async()=>{const id=($i('gId').value||'').trim();if(!id)return gsay('اكتب رقم الموبايل أو الإيميل فوق الأول، وبعدين اضغط «نسيت الباسورد؟».');if(id.indexOf('@')<0){if(!akPhoneNorm(id))return gsay('رقم الموبايل مش صح. اكتبه كده: 01xxxxxxxxx');return gsay('حسابك بالرقم والباسورد ومفيش إيميل عليه، فمش هينفع نبعتلك رابط. كلمنا على واتساب.')}if(!validEmail(id))return gsay('الإيميل غير صحيح.');try{const{au,auth}=await loadFB();await au.sendPasswordResetEmail(auth,id.toLowerCase());gsay('بعتنالك رابط إعادة تعيين الباسورد على بريدك (راجع الـ Spam كمان).',true)}catch(e){gsay(errMsg(e))}};})();function akView(name){const map={profile:'akProfileView',history:'akOrdersView',settings:'akSettingsView',orders:'akOrdersView',addresses:'akAddressesView',points:'akPointsView',edit:'akEditView'};Object.values(map).forEach(id=>{const e=$i(id);if(e)e.hidden=true});const target=$i(map[name]||map.profile);if(target)target.hidden=false;document.querySelectorAll('.ak-nav').forEach(b=>b.classList.toggle('on',b.dataset.view===name));if(name==='history'||name==='orders')loadMyOrders();if(name==='points')walletUI();const dd=document.querySelector('.ak-dashboard');if(dd)dd.classList.remove('menu-open');}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>akView(b.dataset.view)));$i('pfSave').onclick=()=>{const name=$i('pfName').value.trim(),phone=$i('pfPhone').value.trim(),address=$i('pfAddr').value.trim(),e=$i('pfErr');e.textContent='';if(name.length<2)return e.textContent='اسمك إيه؟ (حرفين على الأقل).';if(!validPhone(phone))return e.textContent='رقم الموبايل مش صح.';run(async()=>{const{fs,db,au}=await loadFB();await fs.updateDoc(fs.doc(db,'users',AK.user.uid),{name,phone,address,updatedAt:fs.serverTimestamp()});try{await au.updateProfile(AK.user,{displayName:name})}catch(x){}AK.profile={...AK.profile,name,phone,address};showUser()},'بياناتك اتحفظت ✓')};$i('pfPw').onclick=()=>{const b=$i('pwBox');b.hidden=!b.hidden;if(!b.hidden){$i('pwOld').value='';$i('pwNew').value='';$i('pwNew2').value='';try{$i('pwOld').focus()}catch(e){}}};$i('pwSave').onclick=async()=>{const o=$i('pwOld').value,n1=$i('pwNew').value,n2=$i('pwNew2').value;if(!o)return msg('اكتب الباسورد الحالي',false);if(n1.length<6)return msg('الباسورد الجديد 6 حروف على الأقل',false);if(n1!==n2)return msg('الباسورد الجديد مش زي بعضه',false);busy(1);try{const{au,auth}=await loadFB();const u=auth.currentUser;await au.reauthenticateWithCredential(u,au.EmailAuthProvider.credential(u.email,o));await au.updatePassword(u,n1);$i('pwOld').value='';$i('pwNew').value='';$i('pwNew2').value='';$i('pwBox').hidden=true;msg('تم تغيير الباسورد')}catch(e){console.error(e);const c=e&&e.code;msg((c==='auth/wrong-password'||c==='auth/invalid-credential')?'الباسورد الحالي غلط':('تعذر التغيير: '+errMsg(e)),false)}finally{busy(0)}};$i('delAcc').onclick=()=>{const u=AK.user,isGoogle=(u?.providerData||[]).some(x=>x.providerId==='google.com'),pw=$i('delPw').value;if(!isGoogle&&!pw)return msg('اكتب الباسورد لتأكيد الحذف',false);if(!confirm('سيتم حذف حسابك وبياناتك نهائيًا. متأكد؟'))return;run(async()=>{const{au,fs,db,auth}=await loadFB(),cu=auth.currentUser;if(isGoogle){const provider=new au.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await au.reauthenticateWithPopup(cu,provider)}else{await au.reauthenticateWithCredential(cu,au.EmailAuthProvider.credential(cu.email,pw))}let _fail=false;const _del=async r=>{try{await fs.deleteDoc(r)}catch(e){console.warn('del',e);_fail=true}};for(const[col,key]of[['orders','uid'],['walletTx','uid']]){try{const q=await fs.getDocs(fs.query(fs.collection(db,col),fs.where(key,'==',cu.uid)));for(const d of q.docs)await _del(d.ref)}catch(e){console.warn(col,e);_fail=true}}try{const q=await fs.getDocs(fs.query(fs.collection(db,'supportChats'),fs.where('uid','==',cu.uid)));for(const c of q.docs){try{const m=await fs.getDocs(fs.collection(db,'supportChats',c.id,'messages'));for(const x of m.docs)await _del(x.ref)}catch(e){_fail=true}await _del(c.ref)}}catch(e){console.warn('chats',e);_fail=true}await _del(fs.doc(db,'wallets',cu.uid));await _del(fs.doc(db,'users',cu.uid));await au.deleteUser(cu);if(_fail&&typeof toast==='function')toast('تم حذف حسابك. لو ظهرت بيانات قديمة ابعتلنا على الإيميل ونمسحها.');$i('delPw').value='';closeS('account')},'تم حذف حسابك')};async function loadMyOrders(){const box=$i('ordPane');box.innerHTML='<p class="empty">جارٍ التحميل…</p>';try{const{fs,db}=await loadFB();const s=await fs.getDocs(fs.query(fs.collection(db,'orders'),fs.where('uid','==',AK.user.uid)));const o=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));if($i('akOrdCount'))$i('akOrdCount').textContent=o.length;const active=o.filter(x=>!['done','delivered','completed','cancel','cancelled','canceled'].includes(String(x.status||'').toLowerCase()));const render=x=>`<div class=\"ordc\"><div class=\"row\"><b>طلب #${esc(x.no||x.id)}</b><span class=\"stt ${(ST[x.status]||ST.new)[1]}\">${(ST[x.status]||ST.new)[0]}</span></div><small>${fdate(x.createdAt)} — ${x.type==='d'?'دليفري':'استلام'} — الإجمالي ${+x.total||0} ج.م${x.pointsUsed?' — مدفوع من المحفظة '+x.pointsUsed+' ج.م':''}</small><small>${(x.items||[]).map(i=>esc(i.n)+(i.v?' ('+esc(i.v)+')':'')+' ×'+(+i.q||1)).join('، ')}</small></div>`;const empty='<p class=\"empty\">لا توجد طلبات مسجّلة على حسابك بعد.</p>';box.innerHTML=o.length?o.map(render).join(''):empty;$i('akRecentOrders').innerHTML=o.length?o.slice(0,2).map(render).join(''):empty;$i('akOrdersContent').innerHTML=active.length?active.map(render).join(''):'<p class=\"empty\">لا توجد طلبات نشطة حالياً.</p>';if(active.length){const x=active[0],steps=['new','prep','ready','done'],labels=['طلبك اتأكد ✓','بنحضّره','جاهز للاستلام','اتسلّم'],ix=Math.max(0,steps.indexOf(x.status));$i('akActiveNo').textContent='طلب #'+(x.no||x.id);$i('akActiveContent').innerHTML=render(x)+`<div class=\"ak-track\">${labels.map((t,i)=>`<div class=\"ak-step ${i<=ix?'done':''}\"><i>${i<ix?'✓':i+1}</i><small>${t}</small></div>`).join('')}</div>`;$i('akActiveItems').textContent=(x.items||[]).map(i=>i.n+' ×'+(+i.q||1)).join('، ')||'لا توجد تفاصيل';}else{$i('akActiveNo').textContent='مفيش طلب شغال';$i('akActiveContent').textContent='لا توجد طلبات قيد التنفيذ حالياً.';$i('akActiveItems').textContent='مفيش تفاصيل';}}catch(e){box.innerHTML='<p class="err">'+esc(errMsg(e))+'</p>'}}AK.saveOrder=async o=>{try{const{fs,db}=await loadFB();await fs.addDoc(fs.collection(db,'orders'),{no:String(o.no||'').slice(0,40),uid:AK.user?AK.user.uid:null,name:String(o.n||'').trim().slice(0,80),phone:String(o.p||'').trim().slice(0,20),type:o.t,address:String(o.a||'').slice(0,300),items:cart.map(x=>({n:String(x.n||'').slice(0,80),v:String(x.v||'').slice(0,80),p:+x.p||0,q:Math.max(1,Math.floor(+x.q||1)),x:String(x.x||'').slice(0,200)})),subtotal:+o.s||0,fee:+o.f||0,total:(+o.s||0)+(+o.f||0),notes:String(o.nt||'').slice(0,500),status:'new',createdAt:fs.serverTimestamp()});return true;}catch(e){console.error(e);if(AK.user)msg('تم إرسال الطلب على واتساب، لكن تعذر حفظه في حسابك.',false);return false}};async function logAct(act){try{const{fs,db}=await loadFB();const r={by:AK.user.email||'',uid:AK.user.uid,act:String(act).slice(0,200),at:fs.serverTimestamp()};await fs.addDoc(fs.collection(db,'adminLogs'),r);A.logs.unshift({...r,at:{toMillis:()=>Date.now()}})}catch(e){console.warn('log',e)}}const SENS={ublock:'حظر/إلغاء حظر مستخدم',udel:'حذف مستخدم',uadm:'تغيير دور مستخدم',addadm:'إضافة مدير',radm:'إزالة مدير',usave:'تعديل بيانات مستخدم',odel:'حذف طلب',ost:'تغيير حالة طلب',sset:'تعديل إعدادات الموقع',cdel:'حذف قسم',idel:'حذف صنف',seed:'نشر المنيو'};const A={logs:[],tab:'stats',cat:0,users:[],orders:[],admins:[],err:{},q:'',oq:'',ost:'all',open:null,imgs:{},set:null};window._act=null;AK.onOpen=i=>{if(i==='adm')admOpen()};const adm=()=>$i('admc');async function admOpen(){if(!AK.user||!AK.isAdmin){closeS('adm');msg('هذه اللوحة مخصصة للإدارة فقط.',false);return}A.w.loaded=false;A.set=pickSet(D);adm().innerHTML='<p class="empty">جارٍ تحميل بيانات الإدارة…</p>';A.err={};try{const{fs,db}=await loadFB();const g=async(k,q)=>{try{return(await fs.getDocs(q)).docs.map(d=>({id:d.id,...d.data()}))}catch(e){A.err[k]=e;return[]}};[A.users,A.orders,A.admins,A.logs]=await Promise.all([g('users',fs.collection(db,'users')),g('orders',fs.query(fs.collection(db,'orders'),fs.orderBy('createdAt','desc'),fs.limit(200))),g('admins',fs.collection(db,'admins')),g('logs',fs.query(fs.collection(db,'adminLogs'),fs.orderBy('at','desc'),fs.limit(100)))]);A.users.sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));try{await loadSite()}catch(e){A.err.site=e}admRender();}catch(e){adm().innerHTML=`<section class="ac"><b class="errmsg">تعذر فتح لوحة الإدارة</b><p>${esc(errMsg(e))}</p><button class="btn" data-x="reload">إعادة المحاولة</button></section>`}}const fld=(l,id,v,o={})=>`<div class="af"><label>${l}</label><input ${o.t?`type="${o.t}"`:''} data-f="${id}" ${o.d?`data-id="${o.d}"`:''} dir="${o.dir||'auto'}" value="${esc(v??'')}" ${o.ph?`placeholder="${o.ph}"`:''}>${o.h?`<small>${o.h}</small>`:''}</div>`;function admRender(){const T=[['stats','📊','الرئيسية'],['orders','🧾','الطلبات'],['users','👥','المستخدمون'],['menu','🍽️','المنيو'],['set','⚙️','الإعدادات'],['logs','📜','السجل']];T.splice(3,0,['wallet','💰','إدارة النقاط والمحافظ']);if(AK.isMain)T.push(['admins','🛡️','الصلاحيات']);const errs=Object.keys(A.err).map(k=>`<div class="ac"><span class="errmsg">⚠ ${k==='site'?'المحتوى':k==='users'?'المستخدمون':k==='orders'?'الطلبات':k==='logs'?'السجل':'الصلاحيات'}: ${esc(errMsg(A.err[k]))}</span></div>`).join('');const pending=A.orders.filter(x=>(x.status||'new')==='new').length;const tab=T.find(t=>t[0]===A.tab);adm().innerHTML=`<div class="admin-layout">
  <aside class="admin-side"><div class="admin-brand"><span class="admin-brand-icon">🍴</span><div><b>أبو كريم الحاتي</b><small>لوحة الإدارة</small></div></div>
  <div class="admin-side-caption">القائمة الرئيسية</div><nav class="at">${T.map(t=>`<button class="${A.tab===t[0]?'on':''}" data-x="tab" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>
  <div class="admin-side-foot"><i></i> النظام متصل</div></aside>
@@ -654,5 +736,336 @@
 <script id="ak-feat-js">(function(){try{var $=function(s){return document.querySelector(s)};var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};var uid=null,unsub=null,S={},R={},N=[],inited=false,rateOrder=null,stars=0,sending=false;var LBL=['اضغط على النجوم','وحش','مش حلو','كويس','حلو','ممتاز'];var kN=function(){return'ak_n_'+uid},kS=function(){return'ak_s_'+uid},kR=function(){return'ak_r_'+uid};function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function say(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}function ago(ts){var d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000);if(m<1)return'دلوقتي';if(m<60)return'من '+m+' دقيقة';var h=Math.floor(m/60);if(h<24)return'من '+h+' ساعة';return'من '+Math.floor(h/24)+' يوم'}function text(o,st){var n='#'+esc(o.no||String(o.id).slice(0,6));if(st==='prep')return'طلبك '+n+' بيتحضّر دلوقتي 👨‍🍳';if(st==='ready')return o.type==='d'?'طلبك '+n+' جاهز وهيخرج لك دلوقتي 🛵':'طلبك '+n+' جاهز للاستلام ✅';if(st==='done')return'طلبك '+n+' وصل. بالهنا والشفا 🍽️';if(st==='cancel')return'طلبك '+n+' اتلغى';return null}function dot(){var u=N.filter(function(x){return!x.r}).length;var d=$('#akBell i');if(d)d.hidden=!u}function addN(o,st){var t=text(o,st);if(!t)return false;var id=o.id+':'+st;if(N.some(function(x){return x.id===id}))return false;N.unshift({id:id,o:o.id,s:st,t:t,ts:Date.now(),r:0});N=N.slice(0,30);sv(kN(),N);return true}function render(){var b=$('#akNL');if(!b)return;b.innerHTML=N.length?N.map(function(x,i){var can=x.s==='done'&&!R[x.o];return'<div class="akn-i'+(x.r?'':' new')+'"><b>'+x.t.replace(/#([^ ]+)/,function(m,a){return'#'+a})+'</b><small>'+ago(x.ts)+'</small>'+(can?'<button type="button" data-o="'+esc(x.o)+'">قيّم الطلب ⭐</button>':'')+'</div>'}).join(''):'<div class="akn-e">مفيش إشعارات لسه 🔔<br><small>هنبلغك هنا أول ما حالة طلبك تتغيّر.</small></div>'}function process(list){var changed=false,fresh=[],doneNew=null;list.forEach(function(o){var st=String(o.status||'new').toLowerCase(),prev=S[o.id];if(prev===undefined){S[o.id]=st;changed=true;if(inited&&st!=='new'){if(addN(o,st))fresh.push(o)}if(st==='done'&&!R[o.id]&&!R['p_'+o.id]){var c=o.createdAt&&o.createdAt.toMillis?o.createdAt.toMillis():0;if(inited||(c&&Date.now()-c<3*864e5))doneNew=o}}else if(prev!==st){S[o.id]=st;changed=true;if(addN(o,st))fresh.push(o);if(st==='done'&&!R[o.id]&&!R['p_'+o.id])doneNew=o}});if(changed)sv(kS(),S);inited=true;dot();if(fresh.length){var f=fresh[fresh.length-1];say('🔔 '+text(f,String(f.status||'').toLowerCase()).replace(/&#39;/g,"'"));}if(doneNew)askRate(doneNew)}function busy(){if(document.body.classList.contains('ak-gated'))return true;return!!document.querySelector('.sheet.open')}function askRate(o,force){var tries=0;(function go(){if(!force&&busy()&&tries++<40)return setTimeout(go,4000);if(R[o.id])return;openRate(o)})()}function openRate(o){rateOrder=o;stars=0;setStars(0);$('#akRC').value='';$('#akRE').textContent='';$('#akRT').textContent='قيّم طلبك #'+(o.no||String(o.id).slice(0,6));$('#akRB').disabled=true;R['p_'+o.id]=1;sv(kR(),R);openS('akRate')}function setStars(n){stars=n;[].forEach.call(document.querySelectorAll('#akRS button'),function(b){b.classList.toggle('on',+b.dataset.v<=n)});$('#akRL').textContent=LBL[n]||'';$('#akRB').disabled=!n}function sub(){var f=window.akLoadFB;if(!f||!uid)return;if(unsub){try{unsub()}catch(e){}unsub=null}f().then(function(x){var q=x.fs.query(x.fs.collection(x.db,'orders'),x.fs.where('uid','==',uid));unsub=x.fs.onSnapshot(q,function(s){process(s.docs.map(function(d){var v=d.data();v.id=d.id;return v}))},function(e){console.warn('ak-notif',e&&e.code)})}).catch(function(e){console.warn('ak-notif',e)})}function who(){var u=window.AK&&window.AK.user;return u&&u.uid||null}function tick(){var u=who();if(u===uid)return;if(unsub){try{unsub()}catch(e){}unsub=null}uid=u;S={};R={};N=[];inited=false;if(uid){S=ld(kS(),{});R=ld(kR(),{});N=ld(kN(),[]);inited=Object.keys(S).length>0;sub()}dot()}function install(){var old=$('#drBell');if(!old||$('#akBell'))return;var b=document.createElement('button');b.className='dr-bell';b.id='akBell';b.type='button';b.setAttribute('aria-label','الإشعارات');b.innerHTML='🔔<i hidden></i>';old.parentNode.insertBefore(b,old);b.onclick=function(){closeS('side');N.forEach(function(x){x.r=1});render();openS('akNotif');setTimeout(function(){sv(kN(),N);dot()},250)};$('#akNL').addEventListener('click',function(e){var t=e.target.closest('button[data-o]');if(!t)return;var id=t.dataset.o;closeS('akNotif');var o={id:id,no:''};N.forEach(function(x){if(x.o===id){var m=x.t.match(/#([^ ]+)/);if(m)o.no=m[1]}});setTimeout(function(){openRate(o)},250)});$('#akNClear').onclick=function(){N=[];sv(kN(),N);render();dot()};$('#akNSup').onclick=function(){closeS('akNotif');setTimeout(function(){if(typeof openSup==='function')openSup('u');else{var s=$('#drSup');if(s)s.click()}},200)};$('#akRS').addEventListener('click',function(e){var t=e.target.closest('button[data-v]');if(t)setStars(+t.dataset.v)});$('#akRX').onclick=function(){closeS('akRate')};$('#akRB').onclick=function(){if(sending||!stars||!rateOrder||!uid)return;sending=true;$('#akRB').disabled=true;$('#akRE').textContent='';var o=rateOrder,u=window.AK&&window.AK.user,p=(window.AK&&window.AK.profile)||{};window.akLoadFB().then(function(x){return x.fs.setDoc(x.fs.doc(x.db,'ratings',o.id),{orderId:o.id,orderNo:String(o.no||'').slice(0,40),uid:uid,userName:String(p.name||(u&&u.displayName)||o.name||'عميل').slice(0,80),itemName:'تقييم الطلب',stars:stars,comment:$('#akRC').value.trim().slice(0,300),status:'pending',reports:[],createdAt:x.fs.serverTimestamp()})}).then(function(){R[o.id]=1;sv(kR(),R);sending=false;closeS('akRate');say('شكرًا على تقييمك ⭐');render()}).catch(function(e){console.warn('ak-rate',e&&e.code);sending=false;$('#akRB').disabled=false;$('#akRE').textContent='تعذر حفظ التقييم دلوقتي. جرب تاني بعد شوية.'})}}install();tick();setInterval(tick,3000);window.akFeat={process:process,state:function(){return{uid:uid,N:N,R:R,S:S}},openRate:openRate,setStars:setStars};}catch(e){console.warn('ak-feat',e)}})();</script>
 <style id="ak-pill-css">#srchPill{display:inline-flex;align-items:center;width:40px;height:40px;padding:0;margin:14px 0 4px;overflow:hidden;vertical-align:top;background:#faf7f3;border:1px solid var(--ln);border-radius:999px;transition:width 260ms ease-in-out,border-color .25s,box-shadow .25s}#srchPill.open{width:min(100%,260px)}#srchPill .srch-ic{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;font-size:15px;line-height:1;color:var(--red);cursor:pointer}#srchPill .srch-ic:active{transform:scale(.88)}#srchPill input#q{flex:1 1 auto;width:0;min-width:0;height:36px;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;opacity:0;font-size:16px;color:var(--tx);transition:opacity 200ms ease 60ms}#srchPill.open input#q{width:auto;opacity:1;padding-inline-start:2px;padding-inline-end:14px}#srchPill input#q::placeholder{color:var(--mu);opacity:.85}#srchPill:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #c8962e2e}html[data-theme=dark] #srchPill{background:#ffffff0d;border-color:#4a362c}html[data-theme=dark] #srchPill .srch-ic{color:var(--gl)}html[data-theme=dark] #srchPill input#q{background:none;color:var(--tx)}@media (prefers-reduced-motion:reduce){#srchPill,#srchPill input#q{transition:none}}</style>
 <script id="ak-pill-js">(function(){try{var w=document.getElementById('srchPill');if(!w)return;var b=document.getElementById('srchIc'),i=document.getElementById('q');if(!b||!i)return;function setOpen(v){w.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false');}function focusIn(){try{i.focus({preventScroll:true});}catch(e){i.focus();}}b.addEventListener('click',function(e){e.preventDefault();if(w.classList.contains('open')){if(i.value.trim()){i.value='';i.dispatchEvent(new Event('input'));}setOpen(false);i.blur();}else{setOpen(true);focusIn();}});i.addEventListener('focus',function(){setOpen(true);});i.addEventListener('input',function(){if(i.value.trim())setOpen(true);});i.addEventListener('blur',function(){if(!i.value.trim())setOpen(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){setOpen(false);i.blur();}});}catch(e){console.warn('ak-pill',e);}})();</script>
+<div id="akOtp" hidden>
+  <div class="ak-otp-scrim" id="akOtpScrim"></div>
+  <div class="ak-otp-card" role="dialog" aria-modal="true" aria-label="تأكيد رقم الموبايل">
+    <div class="ak-otp-badge" id="akOtpBadge">🔐</div>
+    <h2 id="akOtpTitle">تأكيد رقم الموبايل</h2>
+    <p class="ak-otp-sub" id="akOtpSub">بعتنا كود من ٦ أرقام على <b id="akOtpPhone" dir="ltr">—</b></p>
+    <div class="ak-otp-inputs" id="akOtpInputs">
+      <input type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="رقم 1">
+      <input type="tel" inputmode="numeric" maxlength="1" aria-label="رقم 2">
+      <input type="tel" inputmode="numeric" maxlength="1" aria-label="رقم 3">
+      <input type="tel" inputmode="numeric" maxlength="1" aria-label="رقم 4">
+      <input type="tel" inputmode="numeric" maxlength="1" aria-label="رقم 5">
+      <input type="tel" inputmode="numeric" maxlength="1" aria-label="رقم 6">
+    </div>
+    <p class="ak-otp-err" id="akOtpErr" role="status"></p>
+    <button type="button" class="ak-otp-btn" id="akOtpOk">تأكيد الكود</button>
+    <div class="ak-otp-row">
+      <button type="button" class="ak-otp-link" id="akOtpResend" disabled>إعادة إرسال الكود (60)</button>
+      <button type="button" class="ak-otp-link" id="akOtpChange">غيّر الرقم</button>
+    </div>
+    <p class="ak-otp-wa">لو الكود مجالكش، استنى شوية وجرّب «إعادة إرسال الكود».</p>
+    <div id="akRecap"></div>
+  </div>
+</div>
+<script id="ak-otp-js">(function(){
+  var V='11.0.2', U='https://www.gstatic.com/firebasejs/'+V+'/';
+  var $=function(id){return document.getElementById(id)};
+  var wrap=$('akOtp'); if(!wrap) return;
+  var boxes=[].slice.call(wrap.querySelectorAll('#akOtpInputs input'));
+  var conf=null, verifier=null, tick=null, left=0, busy=false, phone='';
+  var NOT_ON=['auth/operation-not-allowed','auth/billing-not-enabled','auth/invalid-app-credential',
+              'auth/unauthorized-domain','auth/captcha-check-failed','auth/internal-error'];
+  function err(t){ var e=$('akOtpErr'); if(e) e.textContent=t||''; }
+  function note(t){
+    var el=document.getElementById('toast'); if(!el) return;
+    el.textContent=t; el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 4600);
+  }
+  function show(p){
+    phone=String(p||'').replace(/\D/g,'');
+    var disp='0'+phone.replace(/^0+/,'');
+    $('akOtpPhone').textContent=disp;
+    wrap.hidden=false; document.documentElement.style.overflow='hidden';
+    wrap.classList.remove('ok');
+    $('akOtpTitle').textContent='تأكيد رقم الموبايل';
+    $('akOtpSub').innerHTML='بعتنا كود من ٦ أرقام على <b id="akOtpPhone" dir="ltr">'+disp+'</b>';
+    $('akOtpBadge').textContent='🔐';
+    boxes.forEach(function(b){ b.value=''; b.disabled=false; });
+    err(''); $('akOtpOk').disabled=false; $('akOtpOk').textContent='تأكيد الكود';
+    try{ boxes[0].focus(); }catch(e){}
+    startTimer(60);
+  }
+  function hide(){
+    wrap.hidden=true; document.documentElement.style.overflow='';
+    if(tick){ clearInterval(tick); tick=null; }
+  }
+  function startTimer(sec){
+    left=sec; var b=$('akOtpResend'); if(!b) return;
+    b.disabled=true; b.textContent='إعادة إرسال الكود ('+left+')';
+    if(tick) clearInterval(tick);
+    tick=setInterval(function(){
+      left--;
+      if(left<=0){ clearInterval(tick); tick=null; b.disabled=false; b.textContent='إعادة إرسال الكود'; }
+      else { b.textContent='إعادة إرسال الكود ('+left+')'; }
+    },1000);
+  }
+  function e164(p){
+    p=String(p||'').replace(/\D/g,'');
+    if(p.indexOf('20')===0 && p.length>10) p=p.slice(2);
+    p=p.replace(/^0+/,'');
+    return '+20'+p;
+  }
+  async function fb(){
+    var a=await import(U+'firebase-app.js');
+    var au=await import(U+'firebase-auth.js');
+    var fs=await import(U+'firebase-firestore.js');
+    var apps=a.getApps(); if(!apps.length) throw {code:'no-app'};
+    var app=apps[0];
+    return {au:au, fs:fs, auth:au.getAuth(app), db:fs.getFirestore(app)};
+  }
+  function mapErr(e){
+    var c=(e&&e.code)||'';
+    if(c==='auth/invalid-verification-code') return 'الكود غلط. راجع الأرقام وجرّب تاني.';
+    if(c==='auth/code-expired'||c==='auth/session-expired') return 'الكود انتهت صلاحيته. اضغط «إعادة إرسال الكود».';
+    if(c==='auth/too-many-requests') return 'بعتنالك كود كتير. استنى شوية وجرّب تاني.';
+    if(c==='auth/quota-exceeded') return 'حد الرسايل خلص النهاردة. جرّب تاني بعد شوية.';
+    if(c==='auth/credential-already-in-use') return 'الرقم ده متأكد على حساب تاني.';
+    if(c==='auth/invalid-phone-number') return 'الرقم مش صح. راجعه وجرّب تاني.';
+    if(c==='auth/network-request-failed') return 'النت وقع. راجع الاتصال وجرّب تاني.';
+    if(NOT_ON.indexOf(c)>-1) return 'التحقق بالكود لسه متفعّلش. حسابك شغال عادي.';
+    return 'حصلت مشكلة. جرّب تاني.';
+  }
+  async function send(){
+    var m=await fb();
+    if(!m.auth.currentUser) throw {code:'no-user'};
+    if(verifier){ try{ verifier.clear(); }catch(e){} }
+    verifier=new m.au.RecaptchaVerifier(m.auth,'akRecap',{size:'invisible'});
+    conf=await m.au.linkWithPhoneNumber(m.auth.currentUser, e164(phone), verifier);
+    return m;
+  }
+  async function start(p){
+    if(!p) return;
+    try{ if(window.AK&&(AK.isAdmin||AK.isMain)) return; }catch(e){}
+    phone=String(p);
+    try{ await send(); show(p); }
+    catch(e){
+      var c=(e&&e.code)||'';
+      if(NOT_ON.indexOf(c)>-1){ note('التحقق بالكود هيتفعّل قريبًا — حسابك شغال عادي.'); return; }
+      show(p); err(mapErr(e));
+    }
+  }
+  async function confirm(){
+    if(busy) return;
+    var code=boxes.map(function(b){ return (b.value||'').replace(/\D/g,''); }).join('');
+    if(code.length!==6){ err('اكتب الـ٦ أرقام كلهم.'); return; }
+    if(!conf){ err('ابعت الكود الأول.'); return; }
+    busy=true; $('akOtpOk').disabled=true; err('');
+    try{
+      await conf.confirm(code);
+      try{
+        var m=await fb(); var u=m.auth.currentUser;
+        if(u) await m.fs.setDoc(m.fs.doc(m.db,'users',u.uid), {phoneVerified:true, verifiedAt:m.fs.serverTimestamp()}, {merge:true});
+      }catch(e){}
+      wrap.classList.add('ok');
+      $('akOtpBadge').textContent='✓';
+      $('akOtpTitle').textContent='تم تأكيد رقمك';
+      $('akOtpSub').textContent='حسابك جاهز، أهلاً بيك في أبو كريم الحاتي.';
+      $('akOtpOk').textContent='تم';
+      boxes.forEach(function(b){ b.disabled=true; });
+      if(tick){ clearInterval(tick); tick=null; }
+      setTimeout(hide,1500);
+    }catch(e){
+      err(mapErr(e));
+      $('akOtpOk').disabled=false;
+      if((e&&e.code)==='auth/code-expired'){ var b=$('akOtpResend'); if(b){ b.disabled=false; b.textContent='إعادة إرسال الكود'; } }
+    }
+    busy=false;
+  }
+  boxes.forEach(function(b,i){
+    b.addEventListener('input',function(){
+      b.value=(b.value||'').replace(/\D/g,'').slice(0,1);
+      if(b.value && i<5) boxes[i+1].focus();
+      if(boxes.every(function(x){ return x.value; })) confirm();
+    });
+    b.addEventListener('keydown',function(ev){
+      if(ev.key==='Backspace' && !b.value && i>0){ boxes[i-1].focus(); ev.preventDefault(); }
+      if(ev.key==='Enter'){ confirm(); }
+    });
+    b.addEventListener('paste',function(ev){
+      var t=(ev.clipboardData||window.clipboardData).getData('text')||'';
+      t=t.replace(/\D/g,'').slice(0,6);
+      if(!t) return;
+      ev.preventDefault();
+      t.split('').forEach(function(ch,k){ if(boxes[k]) boxes[k].value=ch; });
+      if(t.length===6) confirm(); else if(boxes[Math.min(t.length,5)]) boxes[Math.min(t.length,5)].focus();
+    });
+  });
+  $('akOtpOk').onclick=confirm;
+  $('akOtpResend').onclick=async function(){
+    if(this.disabled) return;
+    err(''); startTimer(60); this.disabled=true;
+    try{ await send(); }
+    catch(e){ err(mapErr(e)); }
+  };
+  $('akOtpChange').onclick=function(){
+    hide();
+    try{
+      var b=document.querySelector('#account .ak-nav[data-view="edit"]');
+      if(b){ if(window.openS) openS('account'); b.click(); }
+    }catch(e){}
+  };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !wrap.hidden) hide(); });
+  window.akOTP={ start:start, preview:function(p){ show(p||'01155566694'); } };
+})();</script>
+<div id="akVerify" hidden>
+  <div class="ak-vf-scrim" id="akVfScrim"></div>
+  <div class="ak-vf-card" role="dialog" aria-modal="true" aria-label="تأكيد رقم الموبايل">
+    <div class="ak-vf-badge">💬</div>
+    <h2>أكد رقمك على واتساب</h2>
+    <p class="ak-vf-sub">ابعتلنا رسالة واتساب من رقمك <b id="akVfPhone" dir="ltr">—</b> وهنأكد حسابك بسرعة. تقدر تتصفح وتطلب عادي قبل كده.</p>
+    <a class="ak-vf-btn" id="akVfWa" href="#" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>
+    <div class="ak-vf-row">
+      <button type="button" class="ak-vf-link" id="akVfLater">بعدين</button>
+      <button type="button" class="ak-vf-link" id="akVfDone">بعت الرسالة</button>
+    </div>
+  </div>
+</div>
+<script id="ak-verify-js">(function(){
+  window.AK_PHONE_OTP = false; /* شغّلها true لما Firebase Blaze يشتغل */
+  var U='https://www.gstatic.com/firebasejs/11.0.2/';
+  var $=function(id){return document.getElementById(id)};
+  var wrap=$('akVerify'); if(!wrap) return;
+  var st={phone:'',name:'',state:null,checked:false};
+  function note(t){var el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},4600);}
+  async function fb(){
+    var a=await import(U+'firebase-app.js');
+    var au=await import(U+'firebase-auth.js');
+    var fs=await import(U+'firebase-firestore.js');
+    var apps=a.getApps(); if(!apps.length) throw {code:'no-app'};
+    var app=apps[0];
+    return {au:au,fs:fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
+  }
+  function waNum(){
+    try{
+      var d=document.getElementById('data');
+      var j=JSON.parse(d.textContent||'{}');
+      var p=String(j.phone||'').replace(/\D/g,'');
+      if(p.indexOf('20')!==0 && p.indexOf('0')===0) p='20'+p.slice(1);
+      if(p.length>=10) return p;
+    }catch(e){}
+    return '201200440463';
+  }
+  function waLink(){
+    var p=st.phone?('0'+String(st.phone).replace(/^0+/,'')):'';
+    var txt='السلام عليكم، عايز أأكد حسابي في أبو كريم الحاتي.'
+      +(st.name?(' الاسم: '+st.name+'.'):'')
+      +(p?(' رقم الموبايل: '+p+'.'):'');
+    return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(txt);
+  }
+  function open(){
+    $('akVfPhone').textContent=st.phone?('0'+String(st.phone).replace(/^0+/,'')):'—';
+    $('akVfWa').href=waLink();
+    wrap.hidden=false; document.documentElement.style.overflow='hidden';
+  }
+  function close(){ wrap.hidden=true; document.documentElement.style.overflow=''; }
+  async function markPending(){
+    try{
+      var m=await fb(); var u=m.auth.currentUser; if(!u) return;
+      await m.fs.setDoc(m.fs.doc(m.db,'users',u.uid),{verifyState:'pending',phoneVerified:false},{merge:true});
+    }catch(e){}
+  }
+  async function readState(){
+    try{
+      var m=await fb(); var u=m.auth.currentUser; if(!u) return null;
+      var s=await m.fs.getDoc(m.fs.doc(m.db,'users',u.uid));
+      var d=s.exists()?(s.data()||{}):{};
+      st.state=d.verifyState||(d.phoneVerified?'verified':null);
+      if(!st.phone && d.phone) st.phone=String(d.phone).replace(/\D/g,'');
+      if(!st.name && d.name) st.name=d.name;
+      st.checked=true;
+      return st.state;
+    }catch(e){ return null; }
+  }
+  function cardHTML(){
+    return '<div class="ak-verify-card"><div class="ak-vf-c-ico">💬</div>'
+      +'<div class="ak-vf-c-tx"><b>رقمك لسه متأكدش</b><span>أكده على واتساب في ثانية — وتقدر تطلب عادي.</span></div>'
+      +'<button type="button" class="ak-vf-c-btn" id="akVfCardBtn">أكد رقمك</button></div>';
+  }
+  async function injectCard(){
+    var host=document.querySelector('#account #authUser'); if(!host) return;
+    if(host.querySelector('.ak-verify-card')) return;
+    var s=await readState();
+    if(s==='verified'||s==='rejected') return;
+    host.insertAdjacentHTML('afterbegin',cardHTML());
+    var b=document.getElementById('akVfCardBtn');
+    if(b) b.onclick=open;
+  }
+  function afterSignup(phone,name){
+    st.phone=String(phone||''); st.name=name||'';
+    if(window.AK_PHONE_OTP===true && window.akOTP){ try{ window.akOTP.start(phone); return; }catch(e){} }
+    markPending();
+    open();
+  }
+  /* admin: pending accounts */
+  var ADM={rows:null,loading:false};
+  async function admLoad(){
+    ADM.loading=true;
+    try{
+      var m=await fb();
+      if(!(window.AK&&AK.isAdmin)) { ADM.rows=[]; return; }
+      var q=m.fs.query(m.fs.collection(m.db,'users'),m.fs.where('verifyState','==','pending'));
+      var snap=await m.fs.getDocs(q);
+      ADM.rows=snap.docs.map(function(d){var v=d.data()||{};return {id:d.id,name:v.name||'—',phone:v.phone||'',at:v.createdAt};});
+    }catch(e){ ADM.rows=null; }
+    finally{ ADM.loading=false; admInject(true); }
+  }
+  function admHTML(){
+    var rows=ADM.rows||[];
+    var body=ADM.loading?'<p class="ak-adm-empty">جارٍ التحميل…</p>'
+      :(!rows.length?'<p class="ak-adm-empty">مفيش حسابات في انتظار التأكيد.</p>'
+      :rows.map(function(r){
+          return '<div class="ak-adm-row"><div class="ak-adm-who"><b>'+esc(r.name)+'</b><span dir="ltr">'+esc(r.phone||'—')+'</span></div>'
+            +'<div class="ak-adm-act"><button type="button" class="ak-adm-ok" data-akv="ok" data-id="'+esc(r.id)+'">تأكيد</button>'
+            +'<button type="button" class="ak-adm-no" data-akv="no" data-id="'+esc(r.id)+'">رفض</button></div></div>';
+        }).join(''));
+    return '<section class="ak-adm-verify" id="admVerify"><h3>✅ حسابات في انتظار التأكيد'
+      +(rows.length?(' <span class="ak-adm-cnt">'+rows.length+'</span>'):'')+'</h3>'
+      +'<p class="ak-adm-hint">الحساب غير المؤكد بيقدر يتصفح ويطلب عادي — التأكيد علامة ثقة بس.</p>'
+      +body+'</section>';
+  }
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function admInject(force){
+    var c=document.getElementById('admc'); if(!c) return;
+    if(!(window.AK&&AK.isAdmin)) return;
+    var old=document.getElementById('admVerify');
+    if(old&&!force) return;
+    var tmp=document.createElement('div'); tmp.innerHTML=admHTML();
+    var node=tmp.firstChild;
+    if(old) old.replaceWith(node); else c.insertBefore(node,c.firstChild);
+  }
+  async function admAct(id,ok){
+    try{
+      var m=await fb();
+      await m.fs.updateDoc(m.fs.doc(m.db,'users',id),ok?{verifyState:'verified',phoneVerified:true,verifiedAt:m.fs.serverTimestamp()}:{verifyState:'rejected'});
+      note(ok?'تم تأكيد الحساب.':'تم رفض التأكيد.');
+      admLoad();
+    }catch(e){ note('حصلت مشكلة، جرّب تاني.'); }
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-akv]');
+    if(!b) return;
+    admAct(b.getAttribute('data-id'),b.getAttribute('data-akv')==='ok');
+  });
+  $('akVfScrim').onclick=close;
+  $('akVfLater').onclick=close;
+  $('akVfDone').onclick=function(){ close(); note('تمام، هنأكد حسابك أول ما نشوف رسالتك.'); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!wrap.hidden) close(); });
+  var sh=document.getElementById('account');
+  if(sh&&window.MutationObserver){
+    new MutationObserver(function(){ if(sh.classList.contains('open')) setTimeout(injectCard,400); }).observe(sh,{attributes:true,attributeFilter:['class']});
+  }
+  var admc=document.getElementById('admc');
+  if(admc&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(!document.getElementById('admVerify')&&window.AK&&AK.isAdmin&&AK.onOpen){ admInject(); }
+    }).observe(admc,{childList:true});
+    setTimeout(function(){ if(window.AK&&AK.isAdmin) admLoad(); },1200);
+  }
+  window.akVerify={afterSignup:afterSignup,open:open,preview:function(p,n){st.phone=p||'01155566694';st.name=n||'أحمد محمد';open();}};
+  window.akVerifyAdmin={reload:admLoad,preview:function(){ADM.loading=false;ADM.rows=[{id:'demo1',name:'أحمد محمد',phone:'01155566694'},{id:'demo2',name:'محمود سيد',phone:'01012345678'}];return admHTML();}};
+})();</script>
 <script id="ak-drawer-wire">(function(){function dd(){return document.querySelector("#account .ak-dashboard");}function close(){var d=dd();if(d)d.classList.remove("menu-open");}var bg=document.getElementById("akBurger");if(bg)bg.addEventListener("click",function(){var d=dd();if(!d||bg.onclick)return;d.classList.toggle("menu-open");});var x=document.getElementById("akDx");if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();});document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});var sh=document.getElementById("account");if(sh&&window.MutationObserver){new MutationObserver(function(){if(!sh.classList.contains("open"))close();}).observe(sh,{attributes:true,attributeFilter:["class"]});}})();</script></body>
 </html>
