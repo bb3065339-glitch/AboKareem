@@ -574,6 +574,9 @@
 
 /* guest order badge in the admin list */
 .ak-gb{display:inline-block;margin:0 6px;padding:1px 8px;border-radius:999px;background:#fff1d6;color:#8a5a12;font-size:.68rem;font-weight:800;border:1px solid #f0d9a8;vertical-align:middle}
+/* login mode: keep the identity + password fields visible, hide the signup step button */
+#gForm.akLogin #gCred{display:block!important}
+#gForm.akLogin #akNext,#gForm.akLogin #akPhonePill{display:none!important}
 
 </style></head>
 <body><div id="akGate" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
@@ -1153,15 +1156,21 @@
     if(e.key==='Enter'&&form.classList.contains('akS1')){ e.preventDefault(); e.stopPropagation(); next.click(); }
   },true);
   /* keep step in sync with the page's mode switch */
-  function syncMode(){
-    var login=!$('gIdent').hidden;
-    if(login){ mode='login'; step(0); return; }
-    if(mode!=='signup'){ mode='signup'; step(1); }
+  function applyMode(){
+    var login=!$('gIdent').hidden||!!($('gFull')&&$('gFull').hidden);
+    if(login){
+      if(mode!=='login'){
+        mode='login';
+        form.classList.remove('akS1'); form.classList.remove('akS2');
+        next.hidden=true; pill.hidden=true;
+      }
+      form.classList.add('akLogin');
+      return;
+    }
+    form.classList.remove('akLogin');
+    if(mode==='login'){ mode='signup'; step(1); }
   }
-  var ident=$('gIdent');
-  if(ident&&window.MutationObserver){
-    new MutationObserver(syncMode).observe(ident,{attributes:true,attributeFilter:['hidden']});
-  }
+  setInterval(applyMode,120); applyMode();
   function toSignup(){
     if(!$('gMain').hidden && !$('gIdent').hidden){ var sw=$('gSwitch'); if(sw) sw.click(); }
   }
