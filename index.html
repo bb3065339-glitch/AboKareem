@@ -1599,22 +1599,59 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
 #cart .box{scroll-padding-top:60px}
 </style>
 
+<style id="ak-maplibre">
+#v2Map{position:relative}
+#v2Map .maplibregl-map{font-family:Cairo,Tahoma,sans-serif}
+#v2Map .maplibregl-ctrl-bottom-right{bottom:6px;right:6px}
+#v2Map .maplibregl-ctrl-group{background:#fff;border-radius:12px;border:1px solid #e6dccf;box-shadow:0 6px 18px rgba(58,42,26,.18);overflow:hidden}
+#v2Map .maplibregl-ctrl-group button{width:32px;height:32px}
+#v2Map .maplibregl-ctrl-group button+button{border-top:1px solid #efe6d8}
+#v2Map .maplibregl-ctrl-attrib{font-family:Cairo,Tahoma,sans-serif;font-size:9px;background:rgba(255,255,255,.82);border-radius:8px;margin:0 4px 4px 0}
+#v2Map .maplibregl-ctrl-attrib a{color:#5b4a3a}
+#v2Map .maplibregl-popup-content{font-family:Cairo,Tahoma,sans-serif;font-size:.78rem;font-weight:700;text-align:right;padding:8px 12px;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.18);direction:rtl}
+#v2Map .maplibregl-popup-tip{border-top-color:#fff}
+#v2Map .ak-rest-pin,#v2Map .ak-you-pin{background:none;border:0;cursor:pointer}
+#v2Map .ak-rest-pin svg,#v2Map .ak-you-pin svg{display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+#v2Map .maplibregl-canvas:focus{outline:none}
+html[data-theme=dark] #v2Map .maplibregl-ctrl-group{background:#1a110e;border-color:#d4a63a33}
+html[data-theme=dark] #v2Map .maplibregl-ctrl-group button+button{border-top-color:#d4a63a22}
+html[data-theme=dark] #v2Map .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(180deg)}
+</style>
 <script id="ak-map">
 (function(){
- var map=null,marker=null,loading=false;
+ var map=null,marker=null,restPin=null,loading=false;
  function akMapNote(t,ms){var n=document.getElementById('v2MapNote');if(!n)return;n.textContent=t;n.hidden=false;clearTimeout(n.__t);n.__t=setTimeout(function(){n.hidden=true},ms||10000)}
- function loadLeaflet(cb){
-  if(window.L)return cb();
-  if(loading){var t=setInterval(function(){if(window.L){clearInterval(t);cb()}},200);return}
-  loading=true;
-  var l=document.createElement('link');l.rel='stylesheet';l.href='/leaflet.css';document.head.appendChild(l);
-  var s=document.createElement('script');s.src='/leaflet.js';
-  s.onload=function(){cb()};s.onerror=function(){loading=false};document.head.appendChild(s);
- }
  var AK_REST=[30.143527,31.382452], AK_ZONE_M=2500;
  function akDist(a,b,c,d){var R=6371000,rad=Math.PI/180,dLat=(c-a)*rad,dLon=(d-b)*rad;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(h))}
  function akInZone(lat,lng){return akDist(AK_REST[0],AK_REST[1],lat,lng)<=AK_ZONE_M}
  function akKm(m){return m<1000?Math.round(m/10)*10+' \u0645':(Math.round(m/100)/10).toFixed(1)+' \u0643\u0645'}
+ var REST_SVG='<svg viewBox="0 0 34 44" width="34" height="44" aria-hidden="true" focusable="false" style="display:block"><path d="M17 1.7c-8.1 0-14.6 6.5-14.6 14.5 0 10.5 12.8 24.8 14.1 26.3a.7.7 0 0 0 1 0c1.3-1.5 14.1-15.8 14.1-26.3C31.6 8.2 25.1 1.7 17 1.7Z" fill="#a61e22" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="17" cy="16.2" r="5.6" fill="#ffffff"/></svg>';
+ var YOU_SVG='<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false" style="display:block"><circle cx="13" cy="13" r="11.4" fill="#c47b19" stroke="#ffffff" stroke-width="3"/><circle cx="13" cy="13" r="3.6" fill="#ffffff"/></svg>';
+ function akEl(svg,cls){var d=document.createElement('div');d.className=cls;d.style.lineHeight='0';d.innerHTML=svg;return d}
+ function loadMapLibre(cb){
+  if(window.maplibregl)return cb();
+  if(loading){var t=setInterval(function(){if(window.maplibregl){clearInterval(t);cb()}},200);return}
+  loading=true;
+  var l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);
+  var srcs=['https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js'],i=0;
+  (function next(){
+   var s=document.createElement('script');s.src=srcs[i];
+   s.onload=function(){cb()};
+   s.onerror=function(){i++;if(i<srcs.length){next();return}loading=false;akMapNote('\u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0645\u0634 \u0631\u0627\u0636\u064a\u0629 \u062a\u062d\u0645\u0651\u0644 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062a\u0642\u062f\u0631 \u062a\u0628\u062d\u062b \u0639\u0646 \u0639\u0646\u0648\u0627\u0646\u0643 \u0648\u062a\u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a',15000)};
+   document.head.appendChild(s);
+  })();
+ }
+ function akArabicLabels(){
+  var st;try{st=map&&map.getStyle()}catch(e){return}
+  if(!st||!st.layers)return;
+  st.layers.forEach(function(l){
+   if(l.type!=='symbol')return;
+   var tf=l.layout&&l.layout['text-field'];
+   if(!tf)return;
+   if(JSON.stringify(tf).indexOf('"name')<0)return;
+   try{map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:ar'],['get','name'],['get','name:latin']])}catch(e){}
+  });
+ }
  function akSearchRun(){
   var inp=document.getElementById('v2Search'),res=document.getElementById('v2SearchRes');
   if(!inp||!res)return;
@@ -1629,84 +1666,103 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
   var box=[AK_REST[1]-dLon,AK_REST[0]+dLat,AK_REST[1]+dLon,AK_REST[0]-dLat].join(',');
   var q2=q.replace(/^(\u0634\u0627\u0631\u0639|\u0634\.|\u0634)\s+/,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').trim();
   function ask(query){
-    return fetch('/api/geosearch?q='+encodeURIComponent(query)+'&box='+encodeURIComponent(box),{signal:sig,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-      if(!Array.isArray(j))throw 0;
-      return j.map(function(x){return {lat:+x.lat,lon:+x.lon,name:String(x.name||x.display_name||'').slice(0,220)}});
-    });
+   return fetch('/api/geosearch?q='+encodeURIComponent(query)+'&box='+encodeURIComponent(box),{signal:sig,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!Array.isArray(j))throw 0;
+    return j.map(function(x){return {lat:+x.lat,lon:+x.lon,name:String(x.name||x.display_name||'').slice(0,220)}});
+   });
   }
   function askDirect(query){
-    return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=ar&countrycodes=eg&bounded=1&viewbox='+encodeURIComponent(box)+'&q='+encodeURIComponent(query),{signal:sig}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-      return (j||[]).map(function(x){return {lat:+x.lat,lon:+x.lon,name:String(x.display_name||'').slice(0,220)}});
-    });
+   return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=ar&countrycodes=eg&bounded=1&viewbox='+encodeURIComponent(box)+'&q='+encodeURIComponent(query),{signal:sig}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    return (j||[]).map(function(x){return {lat:+x.lat,lon:+x.lon,name:String(x.display_name||'').slice(0,220)}});
+   });
   }
   ask(q).catch(function(){return askDirect(q)}).catch(function(){return []}).then(function(list){
-    if(list&&list.length)return list;
-    if(q2&&q2!==q)return ask(q2).catch(function(){return askDirect(q2)}).catch(function(){return []});
-    return list||[];
+   if(list&&list.length)return list;
+   if(q2&&q2!==q)return ask(q2).catch(function(){return askDirect(q2)}).catch(function(){return []});
+   return list||[];
   }).then(function(list){
-    list=(list||[]).filter(function(x){return isFinite(x.lat)&&isFinite(x.lon)&&x.name&&akInZone(x.lat,x.lon)});
-    list=list.map(function(x){return {lat:x.lat,lon:x.lon,name:x.name,d:akDist(AK_REST[0],AK_REST[1],x.lat,x.lon)}});
-    list.sort(function(a,b){return a.d-b.d});
-    list=list.slice(0,5);
-    res.innerHTML='';
-    if(!list.length){res.innerHTML='<li class="v2-res-i v2-res-w">مفيش نتايج جوّه نطاق التوصيل — بنوصل جوّه السلام والشوارع اللي حوالين شارع الخمسين بس. جرّب تكتب اسم الشارع أو المنطقة جوّه النطاق.</li>';return}
-    list.forEach(function(it){
-      var li=document.createElement('li');
-      li.className='v2-res-i'; li.tabIndex=0; li.setAttribute('role','button');
-      var nm=document.createElement('span'); nm.className='v2-res-n'; nm.textContent=it.name;
-      var dd=document.createElement('span'); dd.className='v2-res-d'; dd.textContent='\u0639\u0644\u0649 \u0628\u0639\u062f '+akKm(it.d);
-      li.appendChild(nm); li.appendChild(dd);
-      li.onclick=function(){
-        setLL(it.lat,it.lon,true);
-        if(window.__akOutOfZone){res.hidden=true;res.innerHTML='';return}
-        var tx=document.getElementById('v2AddrTx');
-        if(tx){tx.value=it.name.slice(0,300);try{tx.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}
-        res.hidden=true; res.innerHTML='';
-        try{toast('\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639 \u2014 \u0631\u0627\u062c\u0639 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u062d\u0641\u0637\u0647')}catch(e){}
-      };
-      li.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();li.onclick()}};
-      res.appendChild(li);
-    });
+   list=(list||[]).filter(function(x){return isFinite(x.lat)&&isFinite(x.lon)&&x.name&&akInZone(x.lat,x.lon)});
+   list=list.map(function(x){return {lat:x.lat,lon:x.lon,name:x.name,d:akDist(AK_REST[0],AK_REST[1],x.lat,x.lon)}});
+   list.sort(function(a,b){return a.d-b.d});
+   list=list.slice(0,5);
+   res.innerHTML='';
+   if(!list.length){res.innerHTML='<li class="v2-res-i v2-res-w">\u0645\u0641\u064a\u0634 \u0646\u062a\u0627\u064a\u062c \u062c\u0648\u0651\u0647 \u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u2014 \u0628\u0646\u0648\u0635\u0644 \u062c\u0648\u0651\u0647 \u0627\u0644\u0633\u0644\u0627\u0645 \u0648\u0627\u0644\u0634\u0648\u0627\u0631\u0639 \u0627\u0644\u0644\u064a \u062d\u0648\u0627\u0644\u064a\u0646 \u0634\u0627\u0631\u0639 \u0627\u0644\u062e\u0645\u0633\u064a\u0646 \u0628\u0633. \u062c\u0631\u0651\u0628 \u062a\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u0634\u0627\u0631\u0639 \u0623\u0648 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u062c\u0648\u0651\u0647 \u0627\u0644\u0646\u0637\u0627\u0642.</li>';return}
+   list.forEach(function(it){
+    var li=document.createElement('li');
+    li.className='v2-res-i'; li.tabIndex=0; li.setAttribute('role','button');
+    var nm=document.createElement('span'); nm.className='v2-res-n'; nm.textContent=it.name;
+    var dd=document.createElement('span'); dd.className='v2-res-d'; dd.textContent='\u0639\u0644\u0649 \u0628\u0639\u062f '+akKm(it.d);
+    li.appendChild(nm); li.appendChild(dd);
+    li.onclick=function(){
+     setLL(it.lat,it.lon,true);
+     if(window.__akOutOfZone){res.hidden=true;res.innerHTML='';return}
+     var tx=document.getElementById('v2AddrTx');
+     if(tx){tx.value=it.name.slice(0,300);try{tx.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}
+     res.hidden=true; res.innerHTML='';
+     try{toast('\u062a\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639 \u2014 \u0631\u0627\u062c\u0639 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u062d\u0641\u0637\u0647')}catch(e){}
+    };
+    li.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();li.onclick()}};
+    res.appendChild(li);
+   });
   }).catch(function(){
-    if(ctl&&ctl.signal.aborted)return;
-    res.innerHTML='<li class="v2-res-i v2-res-w">\u0645\u0642\u062f\u0631\u0646\u0627\u0634 \u0646\u062f\u0648\u0651\u0631 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a</li>';
+   if(ctl&&ctl.signal.aborted)return;
+   res.innerHTML='<li class="v2-res-i v2-res-w">\u0645\u0642\u062f\u0631\u0646\u0627\u0634 \u0646\u062f\u0648\u0651\u0631 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a</li>';
   });
  }
- function akRestIcon(){return L.divIcon({className:'ak-rest-pin',html:'<svg viewBox="0 0 34 44" width="34" height="44" aria-hidden="true" focusable="false" style="display:block"><path d="M17 1.7c-8.1 0-14.6 6.5-14.6 14.5 0 10.5 12.8 24.8 14.1 26.3a.7.7 0 0 0 1 0c1.3-1.5 14.1-15.8 14.1-26.3C31.6 8.2 25.1 1.7 17 1.7Z" fill="#a61e22" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="17" cy="16.2" r="5.6" fill="#ffffff"/></svg>',iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-38]})}
- function akYouIcon(){return L.divIcon({className:'ak-you-pin',html:'<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false" style="display:block"><circle cx="13" cy="13" r="11.4" fill="#c47b19" stroke="#ffffff" stroke-width="3"/><circle cx="13" cy="13" r="3.6" fill="#ffffff"/></svg>',iconSize:[26,26],iconAnchor:[13,13]})}
- function setLL(lat,lng,geo){
-   if(!map)return;
-   if(!akInZone(lat,lng)){window.__akOutOfZone=1;try{localStorage.removeItem('ak_ll')}catch(e){}akMapNote('المنطقة دي خارج نطاق التوصيل — إحنا بنوصل جوّه السلام والشوارع اللي حوالين شارع الخمسين بس. اختار نقطة جوّه النطاق أو ابحث باسم الشارع.',20000);return}
-   window.__akOutOfZone=0;
-   if(!marker){marker=L.marker([lat,lng],{draggable:true,icon:akYouIcon()}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
-   else marker.setLatLng([lat,lng]);
-   map.setView([lat,lng],16);
-   try{localStorage.setItem('ak_ll',(+lat).toFixed(6)+','+(+lng).toFixed(6))}catch(e){}
-   var _mn=document.getElementById('v2MapNote');if(_mn)_mn.hidden=true;
-    }
+ function setLL(lat,lng){
+  if(!akInZone(lat,lng)){window.__akOutOfZone=1;try{localStorage.removeItem('ak_ll')}catch(e){}akMapNote('\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u062f\u064a \u062e\u0627\u0631\u062c \u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u2014 \u0625\u062d\u0646\u0627 \u0628\u0646\u0648\u0635\u0644 \u062c\u0648\u0651\u0647 \u0627\u0644\u0633\u0644\u0627\u0645 \u0648\u0627\u0644\u0634\u0648\u0627\u0631\u0639 \u0627\u0644\u0644\u064a \u062d\u0648\u0627\u0644\u064a\u0646 \u0634\u0627\u0631\u0639 \u0627\u0644\u062e\u0645\u0633\u064a\u0646 \u0628\u0633. \u0627\u062e\u062a\u0627\u0631 \u0646\u0642\u0637\u0629 \u062c\u0648\u0651\u0647 \u0627\u0644\u0646\u0637\u0627\u0642 \u0623\u0648 \u0627\u0628\u062d\u062b \u0628\u0627\u0633\u0645 \u0627\u0644\u0634\u0627\u0631\u0639.',20000);return}
+  window.__akOutOfZone=0;
+  try{localStorage.setItem('ak_ll',(+lat).toFixed(6)+','+(+lng).toFixed(6))}catch(e){}
+  if(map){
+   if(!marker){
+    marker=new maplibregl.Marker({element:akEl(YOU_SVG,'ak-you-pin'),draggable:true,anchor:'center'}).setLngLat([lng,lat]).addTo(map);
+    marker.on('dragend',function(){var p=marker.getLngLat();setLL(p.lat,p.lng)});
+   } else marker.setLngLat([lng,lat]);
+   try{map.easeTo({center:[lng,lat],zoom:Math.max(map.getZoom()||16,16),duration:550})}catch(e){}
+  }
+  var _mn=document.getElementById('v2MapNote');if(_mn)_mn.hidden=true;
+ }
  window.akMapOpen=function(){
-   var box=document.getElementById('v2Map'); if(!box)return;
-   loadLeaflet(function(){
-     if(!map){
-       map=L.map(box).setView([30.143527,31.382452],16);
-       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-       L.marker([30.143527,31.382452],{icon:akRestIcon(),title:'أبو كريم الحاتي',keyboard:false}).addTo(map).bindPopup('أبو كريم الحاتي<br>أول شارع الـ 50 — خلف قباء');
-       map.on('click',function(e){setLL(e.latlng.lat,e.latlng.lng,true)});
-       var sv=(localStorage.getItem('ak_ll')||'').split(',');
-       if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){marker=L.marker([+sv[0],+sv[1]],{draggable:true,icon:akYouIcon()}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
-     }
-     setTimeout(function(){try{map.invalidateSize()}catch(e){}},250);var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
+  var box=document.getElementById('v2Map'); if(!box)return;
+  if(map){setTimeout(function(){try{map.resize()}catch(e){}},220);var mm0=document.getElementById('v2MapMsg');if(mm0)mm0.style.display='none';return}
+  loadMapLibre(function(){
+   if(!window.maplibregl)return;
+   try{
+    map=new maplibregl.Map({container:box,style:'https://tiles.openfreemap.org/styles/bright',center:[AK_REST[1],AK_REST[0]],zoom:16,minZoom:11,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+   }catch(e){akMapNote('\u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0645\u0634 \u0631\u0627\u0636\u064a\u0629 \u062a\u062d\u0645\u0651\u0644 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062a\u0642\u062f\u0631 \u062a\u0628\u062d\u062b \u0639\u0646 \u0639\u0646\u0648\u0627\u0646\u0643 \u0648\u062a\u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a',15000);return}
+   try{map.touchZoomRotate.disableRotation()}catch(e){}
+   try{map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right')}catch(e){}
+   map.on('load',function(){
+    akArabicLabels();
+    var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
    });
+   map.on('error',function(){var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none'});
+   map.on('click',function(e){setLL(e.lngLat.lat,e.lngLat.lng)});
+   try{
+    restPin=new maplibregl.Marker({element:akEl(REST_SVG,'ak-rest-pin'),anchor:'bottom'}).setLngLat([AK_REST[1],AK_REST[0]]).addTo(map);
+    restPin.setPopup(new maplibregl.Popup({offset:34,closeButton:false}).setHTML('\u0623\u0628\u0648 \u0643\u0631\u064a\u0645 \u0627\u0644\u062d\u0627\u062a\u064a<br>\u0623\u0648\u0644 \u0634\u0627\u0631\u0639 \u0627\u0644\u0640 50 \u2014 \u062e\u0644\u0641 \u0642\u0628\u0627\u0621'));
+   }catch(e){}
+   var sv=(localStorage.getItem('ak_ll')||'').split(',');
+   if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])&&akInZone(+sv[0],+sv[1])){
+    try{
+     marker=new maplibregl.Marker({element:akEl(YOU_SVG,'ak-you-pin'),draggable:true,anchor:'center'}).setLngLat([+sv[1],+sv[0]]).addTo(map);
+     marker.on('dragend',function(){var p=marker.getLngLat();setLL(p.lat,p.lng)});
+    }catch(e){}
+   }
+   setTimeout(function(){try{map.resize()}catch(e){}},300);
+  });
  };
+ window.addEventListener('resize',function(){try{map&&map.resize()}catch(e){}});
  document.addEventListener('keydown',function(e){var t=e.target;if(!t||t.id!=='v2Search')return;if(e.key==='Enter'){e.preventDefault();akSearchRun()}},true);
  document.addEventListener('click',function(e){
-   var sb=e.target.closest&&e.target.closest('#v2SearchGo'); if(sb){e.preventDefault();akSearchRun();return}
-   var b=e.target.closest&&e.target.closest('#v2Loc'); if(!b)return;
-   e.preventDefault();
-   if(!navigator.geolocation){akMapNote('متصفحك مش بيدعم تحديد الموقع — اكتب عنوانك بالتفصيل تحت وخلاص');return}
-   navigator.geolocation.getCurrentPosition(function(p){setLL(p.coords.latitude,p.coords.longitude,true)},function(){akMapNote('مقدرناش نحدد موقعك لأن المتصفح مانش سماح بالوصول. تقدر تسمح من إعدادات المتصفح، أو تحدد موقعك باليد على الخريطة، أو تكتب عنوانك بالتفصيل تحت.')},{enableHighAccuracy:true,timeout:12000});
+  var sb=e.target.closest&&e.target.closest('#v2SearchGo'); if(sb){e.preventDefault();akSearchRun();return}
+  var b=e.target.closest&&e.target.closest('#v2Loc'); if(!b)return;
+  e.preventDefault();
+  if(!navigator.geolocation){akMapNote('\u0645\u062a\u0635\u0641\u062d\u0643 \u0645\u0634 \u0628\u064a\u062f\u0639\u0645 \u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u0648\u0642\u0639 \u2014 \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646\u0643 \u0628\u0627\u0644\u062a\u0641\u0635\u064a\u0644 \u062a\u062d\u062a \u0648\u062e\u0644\u0627\u0635');return}
+  navigator.geolocation.getCurrentPosition(function(p){setLL(p.coords.latitude,p.coords.longitude,true)},function(){akMapNote('\u0645\u0642\u062f\u0631\u0646\u0627\u0634 \u0646\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0644\u0623\u0646 \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0627\u0646\u0634 \u0633\u0645\u0627\u062d \u0628\u0627\u0644\u0648\u0635\u0648\u0644. \u062a\u0642\u062f\u0631 \u062a\u0633\u0645\u062d \u0645\u0646 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0645\u062a\u0635\u0641\u062d\u060c \u0623\u0648 \u062a\u062d\u062f\u062f \u0645\u0648\u0642\u0639\u0643 \u0628\u0627\u0644\u064a\u062f \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629\u060c \u0623\u0648 \u062a\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646\u0643 \u0628\u0627\u0644\u062a\u0641\u0635\u064a\u0644 \u062a\u062d\u062a.')},{enableHighAccuracy:true,timeout:12000});
  },true);
 })();
+
 </script>
 
 <style id="ak-sup-mock">
