@@ -1571,6 +1571,12 @@ html[data-theme=dark] #form .v2-maplink{color:#d4a63a}
 #v2AddrSheet .v2-res-i:active{background:#f7efdf}
 #v2AddrSheet .v2-res-w{color:#8a7666;cursor:default}
 </style>
+<style id="ak-pin-svg">
+#v2Map .ak-rest-pin,#v2Map .ak-you-pin{background:none!important;border:0!important;box-shadow:none!important}
+#v2Map .ak-rest-pin svg,#v2Map .ak-you-pin svg{filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+#v2Map .ak-pin{display:none!important}
+#v2Map .leaflet-marker-icon{background-image:none!important}
+</style>
 </body>
 </html>
 <style>/* QA: hide duplicate bell in side drawer; notifications bell #akBell stays */
@@ -1639,9 +1645,11 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
     res.innerHTML='<li class="v2-res-i v2-res-w">\u0645\u0642\u062f\u0631\u0646\u0627\u0634 \u0646\u062f\u0648\u0651\u0631 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a</li>';
   });
  }
+ function akRestIcon(){return L.divIcon({className:'ak-rest-pin',html:'<svg viewBox="0 0 34 44" width="34" height="44" aria-hidden="true" focusable="false" style="display:block"><path d="M17 1.7c-8.1 0-14.6 6.5-14.6 14.5 0 10.5 12.8 24.8 14.1 26.3a.7.7 0 0 0 1 0c1.3-1.5 14.1-15.8 14.1-26.3C31.6 8.2 25.1 1.7 17 1.7Z" fill="#a61e22" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="17" cy="16.2" r="5.6" fill="#ffffff"/></svg>',iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-38]})}
+ function akYouIcon(){return L.divIcon({className:'ak-you-pin',html:'<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true" focusable="false" style="display:block"><circle cx="13" cy="13" r="11.4" fill="#c47b19" stroke="#ffffff" stroke-width="3"/><circle cx="13" cy="13" r="3.6" fill="#ffffff"/></svg>',iconSize:[26,26],iconAnchor:[13,13]})}
  function setLL(lat,lng,geo){
    if(!map)return;
-   if(!marker){marker=L.marker([lat,lng],{draggable:true}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
+   if(!marker){marker=L.marker([lat,lng],{draggable:true,icon:akYouIcon()}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
    else marker.setLatLng([lat,lng]);
    map.setView([lat,lng],16);
    try{localStorage.setItem('ak_ll',(+lat).toFixed(6)+','+(+lng).toFixed(6))}catch(e){}
@@ -1653,10 +1661,10 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
      if(!map){
        map=L.map(box).setView([30.143527,31.382452],16);
        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-       L.marker([30.143527,31.382452],{icon:L.divIcon({className:'ak-rest-pin',html:'<span class="ak-pin">🍴</span>',iconSize:[36,36],iconAnchor:[18,18]}),title:'أبو كريم الحاتي',keyboard:false}).addTo(map).bindPopup('أبو كريم الحاتي<br>أول شارع الـ 50 — خلف قباء');
+       L.marker([30.143527,31.382452],{icon:akRestIcon(),title:'أبو كريم الحاتي',keyboard:false}).addTo(map).bindPopup('أبو كريم الحاتي<br>أول شارع الـ 50 — خلف قباء');
        map.on('click',function(e){setLL(e.latlng.lat,e.latlng.lng,true)});
        var sv=(localStorage.getItem('ak_ll')||'').split(',');
-       if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){marker=L.marker([+sv[0],+sv[1]],{draggable:true}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
+       if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){marker=L.marker([+sv[0],+sv[1]],{draggable:true,icon:akYouIcon()}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
      }
      setTimeout(function(){try{map.invalidateSize()}catch(e){}},250);var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
    });
