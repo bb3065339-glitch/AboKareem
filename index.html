@@ -1542,6 +1542,10 @@ setInterval(tick,40000);
 <style id="ak-map-entry">
 #form .v2-maplink{display:flex;align-items:center;gap:6px;background:none;border:0;padding:7px 0 2px;color:#c47b19;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;width:auto}
 #form .v2-maplink:active{transform:scale(.97)}
+#v2Map .ak-rest-pin{background:none;border:0}
+#v2Map .ak-pin{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#b32328,#8f171b);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.32);font-size:16px;line-height:1}
+#v2Map .leaflet-popup-content{font-family:Cairo,Tahoma,sans-serif;font-size:.78rem;font-weight:700;text-align:right;margin:8px 12px}
+
 html[data-theme=dark] #form .v2-maplink{color:#d4a63a}
 </style>
 </body>
@@ -1582,8 +1586,9 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
    var box=document.getElementById('v2Map'); if(!box)return;
    loadLeaflet(function(){
      if(!map){
-       map=L.map(box).setView([30.0444,31.2357],12);
+       map=L.map(box).setView([30.143527,31.382452],16);
        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+       L.marker([30.143527,31.382452],{icon:L.divIcon({className:'ak-rest-pin',html:'<span class="ak-pin">🍴</span>',iconSize:[36,36],iconAnchor:[18,18]}),title:'أبو كريم الحاتي',keyboard:false}).addTo(map).bindPopup('أبو كريم الحاتي<br>أول شارع الـ 50 — خلف قباء');
        map.on('click',function(e){setLL(e.latlng.lat,e.latlng.lng,true)});
        var sv=(localStorage.getItem('ak_ll')||'').split(',');
        if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){setLL(+sv[0],+sv[1],false)}
