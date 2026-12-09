@@ -4,7 +4,7 @@
    - الصور والأيقونات: من الكاش فورًا مع تحديث في الخلفية (stale-while-revalidate).
    - خطوط جوجل: من الكاش (محتواها ثابت).
    - Firebase / Firestore / أي طلب غير GET: شبكة مباشرة، مفيش أي كاش. */
-const V = 'ak-v5-2026-12-08';
+const V = 'ak-v6-2026-12-09';
 const CORE = [
   '/', '/index.html', '/offline.html', '/manifest.webmanifest',
   '/ak-ph-hero.webp', '/ak-ph-kb.webp', '/ak-ph-tr.webp', '/ak-ph-cr.webp',
@@ -97,5 +97,29 @@ self.addEventListener('fetch', e => {
       return res;
     }).catch(() => null);
     return hit || (await net) || Response.error();
+  })());
+});
+/* ---- Web Push (طلبات العميل) ---- */
+self.addEventListener('push', function(e){
+  var d={};
+  try{ d = e.data ? e.data.json() : {}; }catch(err){ try{ d={body:(e.data&&e.data.text())||''}; }catch(e2){ d={}; } }
+  var title = d.title || 'أبو كريم الحاتي';
+  var opts = { body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png', dir: 'rtl', lang: 'ar', tag: d.tag || 'ak-order', data: { url: d.url || '/' } };
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+self.addEventListener('notificationclick', function(e){
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil((async function(){
+    var all = await clients.matchAll({ type:'window', includeUncontrolled:true });
+    for (var i=0;i<all.length;i++){
+      var c = all[i];
+      if (c.url.indexOf(self.location.origin) === 0) {
+        try { await c.focus(); } catch(x){}
+        if (c.navigate) { try { await c.navigate(url); } catch(x){} }
+        return;
+      }
+    }
+    await clients.openWindow(url);
   })());
 });
