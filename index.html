@@ -808,7 +808,7 @@
       },function(e){console.warn('gstat',e)});
     }catch(e){console.warn(e)}
   };
-  function scan(){try{var e=document.getElementById('err');if(!e)return;var t=e.textContent||'';var m=t.match(/AK-\d{4,}/);if(!m)return;var no=m[0];var l=list();if(l.length&&l[0].id===no)return;var a=l.filter(function(x){return x&&x.id!==no});a.unshift({id:no,no:no,at:Date.now()});localStorage.setItem('ak_guest_orders',JSON.stringify(a.slice(0,3)));window.akGStat()}catch(x){}}
+  function scan(){try{var e=document.getElementById('err');if(!e)return;var t=(e.innerHTML||'')+' '+(e.textContent||'');var m=t.match(/AK-\d{4,}/);if(!m)return;var no=m[0];var l=list();if(l.length&&l[0].id===no)return;var a=l.filter(function(x){return x&&x.id!==no});a.unshift({id:no,no:no,at:Date.now()});localStorage.setItem('ak_guest_orders',JSON.stringify(a.slice(0,3)));window.akGStat()}catch(x){}}
   setInterval(scan,1500);
   setTimeout(function(){try{window.akGStat()}catch(e){}},2000);
 })();
