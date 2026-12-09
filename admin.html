@@ -1146,25 +1146,52 @@ function openUser(id){
 VIEWS.wallet=async function(){
   const users=await loadUsers();
   const {fs,db}=await loadFB();
-  const [ws,ts]=await Promise.all([fs.getDocs(fs.collection(db,'wallets')),fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.orderBy('createdAt','desc'),fs.limit(60)))]);
+  const [ws,ts]=await Promise.all([fs.getDocs(fs.collection(db,'wallets')),fs.getDocs(fs.query(fs.collection(db,'walletTx'),fs.orderBy('createdAt','desc'),fs.limit(80)))]);
   S.wallets={};ws.docs.forEach(d=>S.wallets[d.id]=d.data());
   const tx=ts.docs.map(d=>({id:d.id,...d.data()}));
   const all=Object.values(S.wallets);
-  const sum=k=>all.reduce((s,x)=>s+(+x[k]||0),0);
+  const bal=all.reduce((s,x)=>s+(+x.balance||0),0);
+  const added=tx.filter(t=>+t.amount>0).reduce((s,t)=>s+ +t.amount,0);
+  const used=tx.filter(t=>+t.amount<0).reduce((s,t)=>s+Math.abs(+t.amount),0);
   const rows=tx.map(t=>{const u=users.find(x=>x.id===t.uid);
-    return `<div class="lrow" style="cursor:default;grid-template-columns:1fr auto"><div class="t">${esc(u?(u.name||u.email):(t.uid||''))}</div>
+    return `<div class="lrow" style="cursor:default;grid-template-columns:1fr auto"><div class="t">${esc(u?(u.name||u.phone||u.email):(t.uid||''))}</div>
     <div class="amt" style="color:${(+t.amount||0)>=0?'var(--ok)':'var(--bad)'}">${(+t.amount||0)>0?'+':''}${nf(t.amount)}</div>
-    <div class="s">${esc(t.reason||t.op||'')} • ${fd(t.createdAt)}</div></div>`}).join('');
-  const _soon='<span class="pill" style="background:#b8860b;color:#fff;font-weight:800;margin-inline-start:8px;vertical-align:middle">قريبًا</span>';
+    <div class="s">${esc(t.reason||t.op||'')} • ${fd(t.createdAt)}${t.by?' • '+esc(t.by):''}</div></div>`}).join('');
+  const opts=users.map(u=>`<option value="${esc(u.id)}">${esc((u.name||'بدون اسم')+' — '+(u.phone||u.email||''))}</option>`).join('');
   $('#main').innerHTML=`
-  <div class="banner warn"><b>النقاط والمحافظ ${_soon}</b><br>الشاشة دي مش مفعّلة لسه: الإضافة والخصم والكسب محتاجين Cloud Functions غير منشورة (الباقة المجانية). الأرقام هنا مش أرقام حقيقية ومش بيتحسب عليها حاجة.</div>
   <div class="grid g3 sect">
-    <article class="kpi gold"><span class="ic">💰</span><div><small>إجمالي الأرصدة</small><b>—</b><em>قريبًا</em></div></article>
-    <article class="kpi ok"><span class="ic">➕</span><div><small>إجمالي المُضاف</small><b>—</b><em>قريبًا</em></div></article>
-    <article class="kpi bad"><span class="ic">➖</span><div><small>إجمالي المستخدم</small><b>—</b><em>قريبًا</em></div></article>
+    <article class="kpi gold"><span class="ic">💰</span><div><small>إجمالي الأرصدة</small><b>${nf(bal)}</b><em>نقطة</em></div></article>
+    <article class="kpi ok"><span class="ic">➕</span><div><small>إجمالي المُضاف</small><b>${nf(added)}</b><em>نقطة</em></div></article>
+    <article class="kpi bad"><span class="ic">➖</span><div><small>إجمالي المستخدم</small><b>${nf(used)}</b><em>نقطة</em></div></article>
   </div>
+  <section class="card sect"><div class="card-h"><h3>إضافة أو خصم نقاط</h3><small>بيتسجل باسمك في السجل</small></div>
+    <div class="card-b">
+      <label class="field"><span>العميل</span><select id="pwUser"><option value="">اختار العميل</option>${opts}</select></label>
+      <label class="field"><span>عدد النقاط</span><input id="pwAmt" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 50"></label>
+      <label class="field"><span>السبب (اختياري)</span><input id="pwWhy" placeholder="مثال: تعويض تأخير"></label>
+      <div class="row" style="margin-top:10px"><button class="btn" id="pwAdd">➕ إضافة</button><button class="btn danger" id="pwSub">➖ خصم</button></div>
+    </div></section>
   <section class="card"><div class="card-h"><h3>أحدث العمليات</h3><small>آخر ${tx.length}</small></div>
     <div class="list">${rows||'<div class="empty">مفيش عمليات نقاط لسه</div>'}</div></section>`;
+  const doPts=async(sign)=>{
+    const uid=$('#pwUser').value;const amt=Math.abs(parseInt($('#pwAmt').value||'0',10));
+    const why=$('#pwWhy').value.trim()||(sign>0?'إضافة يدوية':'خصم يدوي');
+    if(!uid)return toast('اختار العميل الأول');
+    if(!amt||amt<1)return toast('اكتب عدد نقاط صحيح');
+    const by=(S.user&&(S.user.email||S.user.phone))||'admin';
+    try{
+      await fs.runTransaction(db,async t=>{
+        const ref=fs.doc(db,'wallets',uid);const sn=await t.get(ref);
+        const cur=sn.exists()?(+sn.data().balance||0):0;const nb=cur+sign*amt;
+        if(nb<0)throw new Error('رصيد العميل مش كفاية للخصم');
+        t.set(ref,{balance:nb,updatedAt:fs.serverTimestamp()},{merge:true});
+        t.set(fs.doc(fs.collection(db,'walletTx')),{uid:uid,amount:sign*amt,reason:why,by:by,createdAt:fs.serverTimestamp()});
+      });
+      toast(sign>0?'تمت الإضافة':'تم الخصم');await go('wallet');
+    }catch(e){toast('مش قادر: '+(e&&e.message?e.message:e))}
+  };
+  $('#pwAdd').onclick=()=>doPts(1);
+  $('#pwSub').onclick=()=>doPts(-1);
 };
 /* ============================ الإعدادات والتواصل ============================ */
 VIEWS.settings=async function(){
