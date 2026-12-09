@@ -328,6 +328,55 @@ img{max-width:100%;display:block}
 .tb-bar{position:sticky;bottom:0;display:flex;gap:9px;padding:10px 0 4px;background:var(--bg)}
 .tb-bar .btn{flex:1}
 @media print{.side,.top{display:none!important}}
+
+/* ===== تصميم قائمة الطلبات (معاينة معتمدة) ===== */
+.ako-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);border-radius:var(--r2);padding:13px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+.ako-hd h2{font-size:18px;font-weight:800;margin:0;color:var(--ink)}
+.ako-sub{font-size:12px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums;font-weight:700}
+.ako-sub b{color:var(--brand);font-weight:900}
+.ako-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ako-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 26%,transparent);border-radius:var(--r2);padding:10px 12px;margin-bottom:12px}
+.ako-srch{flex:1;min-width:190px;display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r3);padding:8px 11px;color:var(--mut);font-size:13px}
+.ako-srch input{border:0;background:transparent;outline:0;font:inherit;font-size:13px;width:100%;color:var(--ink)}
+.ako-chips{display:flex;gap:7px;flex-wrap:wrap}
+.ako-ch{border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);background:var(--card);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink2);display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums;cursor:pointer;font-family:inherit;transition:.14s}
+.ako-ch i{font-style:normal;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold);border-radius:99px;padding:0 6px;font-size:11px;font-weight:800}
+.ako-ch.zero{opacity:.5}
+.ako-ch.on{background:color-mix(in srgb,var(--brand) 8%,transparent);border-color:var(--brand);color:var(--brand)}
+.ako-ch.on i{background:var(--brand);color:#fff}
+.ako-lbl{padding:8px 4px 8px;font-size:11.5px;font-weight:800;color:var(--mut)}
+.ako-pill{border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:var(--card);border-radius:var(--r3);padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;transition:.14s}
+.ako-pill:hover{border-color:var(--gold)}
+.ako-pill.prim{background:var(--brand);border-color:var(--brand);color:#fff}
+.ako-pill.prim:hover{filter:brightness(1.08)}
+.ako-spill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ako-spill.new{background:color-mix(in srgb,var(--gold) 18%,transparent);color:#7a5c00}
+.ako-spill.prep{background:var(--warnbg);color:var(--warn)}
+.ako-spill.ready{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.ako-spill.done{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.ako-spill.cancel{background:var(--badbg);color:var(--bad)}
+[data-theme="dark"] .ako-spill.new{background:color-mix(in srgb,var(--gold) 22%,transparent);color:#f0d79a}
+
+.ako-lbl span{font-weight:700}
+.ako-row{display:grid;grid-template-columns:96px auto minmax(0,1fr) 88px 108px 18px;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:11px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .14s,box-shadow .14s}
+.ako-row:hover{border-color:color-mix(in srgb,var(--gold) 62%,transparent);box-shadow:var(--sh)}
+.ako-row.urgent{border-inline-start:4px solid var(--brand);background:color-mix(in srgb,var(--brand) 3%,var(--card))}
+.ako-id{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ako-st{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ako-who{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ako-who i{font-style:normal;color:var(--mut)}
+.ako-items{font-size:11.5px;color:var(--mut);background:var(--card2);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:8px;padding:4px 8px;justify-self:start;white-space:nowrap}
+.ako-amt{font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.ako-amt small{font-size:10.5px;font-weight:700;color:var(--mut)}
+.ako-go{color:var(--mut);font-size:16px;text-align:center;opacity:.6}
+.ako-warn{grid-column:1/-1;font-size:11.5px;font-weight:800;color:var(--bad);margin-top:2px}
+@media (max-width:720px){
+  .ako-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  .ako-who{grid-column:1/-1;white-space:normal}
+  .ako-items{grid-column:1}
+  .ako-amt{grid-column:2;text-align:end}
+  .ako-go{display:none}
+}
 </style>
 
 <style id="ak-admin-skin">
@@ -691,13 +740,19 @@ function priceCheck(o){
   }
   return out;
 }
-function orderRow(o){ const pc=priceCheck(o);
-  const st=o.status||'new', s=ST[st]||ST.new, om=orderMath(o);
-  return `<div class="lrow" data-oid="${o.id}">
-    <div class="t">#${esc(o.no||o.id.slice(-5))} <span class="pill ${s[1]}">${s[0]}</span>${(o.isGuest||o.guest||!o.uid)?'<span class="pill guest">ضيف</span>':''}${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
-    <div class="s">${esc(o.name||'عميل')} • ${o.type==='d'?'دليفري':'استلام'} • ${fd(o.createdAt)}</div>
-    <div class="amt"${om.bad?' style="color:#c0392b"':''}>${nf(om.total)} <small class="mut">ج.م</small></div>${pc.bad.length?`<div class="s" style="color:#a11722;font-weight:900">⚠ سعر مختلف عن المنيو (${pc.bad.length})</div>`:''}${om.bad?`<div class="s" style="color:#c0392b;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
-    <span class="mut chev" style="font-size:1rem">‹</span>
+function orderRow(o){
+  const pc=priceCheck(o), st=o.status||'new', s=ST[st]||ST.new, om=orderMath(o);
+  const its=(o.items||[]).length;
+  const itsTxt=!its?'بدون أصناف':its===1?'صنف واحد':its===2?'صنفين':(its<=10?nf(its)+' أصناف':nf(its)+' صنف');
+  const warn=(pc.bad.length||om.bad)?('<div class="ako-warn">⚠ '+(om.bad?('السعر مش مطابق — الصح: '+nf(om.total)+' ج.م (المخزّن '+nf(om.stored)+' ج.م)'):('سعر مختلف عن المنيو ('+pc.bad.length+')'))+'</div>'):'';
+  return `<div class="ako-row${st==='new'?' urgent':''}" data-oid="${o.id}">
+    <div class="ako-id">#${esc(o.no||o.id.slice(-5))}</div>
+    <div class="ako-st"><span class="ako-spill ${s[1]}">${s[0]}</span>${(o.isGuest||o.guest||!o.uid)?'<span class="pill guest">ضيف</span>':''}${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
+    <div class="ako-who">${esc(o.name||'عميل')} <i>· ${o.type==='d'?'دليفري':'استلام'} · ${fd(o.createdAt)}</i></div>
+    <div class="ako-items">${itsTxt}</div>
+    <div class="ako-amt">${nf(om.total)} <small>ج.م</small></div>
+    <div class="ako-go">‹</div>
+    ${warn}
   </div>`;
 }
 /* ============ تنبيه الطلبات الجديدة: صوت + عنوان + إشعار ============ */
@@ -787,26 +842,37 @@ VIEWS.kitchen=async function(){try{if(!S.items||!S.items.length)await loadMenu(f
 VIEWS.orders=async function(){try{if(!S.items||!S.items.length)await loadMenu(false)}catch(e){}
   await loadOrders();
   const q=S.oQ.trim().toLowerCase();
-  let list=(S.orders||[]).filter(o=>!!o.archived===S.archived);
+  const base=(S.orders||[]).filter(o=>!!o.archived===S.archived);
+  let list=base.slice();
   if(S.oStatus!=='all')list=list.filter(o=>(o.status||'new')===S.oStatus);
   if(q)list=list.filter(o=>[o.no,o.name,o.phone,o.address].join(' ').toLowerCase().includes(q));
+  const d0=new Date();d0.setHours(0,0,0,0);
+  const todayN=base.filter(o=>ms(o.createdAt)>=d0.getTime()).length;
+  const needN=base.filter(o=>(o.status||'new')==='new').length;
+  const GRP=[['new','مطلوب مراجعتك دلوقتي'],['prep','بنحضّره'],['ready','جاهز للتسليم'],['done','طلبات اتسلّمت'],['cancel','ملغي']];
+  const secs=GRP.map(g=>{const rows=list.filter(o=>(o.status||'new')===g[0]);
+    if(!rows.length)return '';
+    return '<div class="ako-lbl">'+g[1]+' <span>· '+rows.length+'</span></div>'+rows.map(orderRow).join('');
+  }).join('');
   $('#main').innerHTML=`
-  <div class="row" style="margin-bottom:12px">
-    <div class="search"><input id="oq" placeholder="ابحث برقم الطلب أو الاسم أو الهاتف" value="${esc(S.oQ)}"></div>
-    <button class="btn sm" data-act="arch">${S.archived?'← الطلبات الحالية':'📦 المؤرشفة'}</button>
-  </div>
-  <div class="chips" style="margin-bottom:12px">
-    <button class="chip ${S.oStatus==='all'?'on':''}" data-st="all">الكل <i>${(S.orders||[]).filter(o=>!!o.archived===S.archived).length}</i></button>
-    ${ST_ORDER.map(k=>`<button class="chip ${S.oStatus===k?'on':''}" data-st="${k}">${ST[k][0]} <i>${(S.orders||[]).filter(o=>!!o.archived===S.archived&&(o.status||'new')===k).length}</i></button>`).join('')}
-  </div>
-  <div class="row between" style="margin-bottom:10px">
-    <small class="mut" style="font-weight:700">${list.length} طلب</small>
-    <div class="row">
-      <button class="btn sm" data-act="csv">⬇ CSV</button>
-      <button class="btn sm" data-act="print-list">🖨️ طباعة الكشف</button>
+  <div class="ako-hd">
+    <div><h2>الطلبات${S.archived?' <small style="color:var(--mut);font-weight:700;font-size:12px">المؤرشفة</small>':''}</h2>
+      <div class="ako-sub">${todayN===0?'مفيش طلبات النهاردة':todayN===1?'طلب واحد النهاردة':todayN===2?'طلبين النهاردة':(todayN<=10?nf(todayN)+' طلبات النهاردة':nf(todayN)+' طلب النهاردة')} · <b>${needN} محتاجة مراجعة</b></div></div>
+    <div class="ako-acts">
+      <button class="ako-pill" data-act="print-list">🖨️ طباعة الكشف</button>
+      <button class="ako-pill" data-act="csv">⬇ CSV</button>
+      <button class="ako-pill prim" onclick="document.getElementById('refreshBtn').click()">🔄 تحديث</button>
+      <button class="ako-pill" data-act="arch">${S.archived?'← الطلبات الحالية':'📦 المؤرشفة'}</button>
     </div>
   </div>
-  <section class="card"><div class="list">${list.length?list.map(orderRow).join(''):'<div class="empty">مفيش طلبات في القسم ده</div>'}</div></section>`;
+  <div class="ako-bar">
+    <div class="ako-srch">🔍<input id="oq" placeholder="ابحث برقم الطلب أو الاسم أو الهاتف" value="${esc(S.oQ)}"></div>
+    <div class="ako-chips">
+      <button class="ako-ch ${S.oStatus==='all'?'on':''}" data-st="all">الكل <i>${base.length}</i></button>
+      ${ST_ORDER.map(k=>{const n=base.filter(o=>(o.status||'new')===k).length;return `<button class="ako-ch ${S.oStatus===k?'on':''} ${n?'':'zero'}" data-st="${k}">${ST[k][0]} <i>${n}</i></button>`}).join('')}
+    </div>
+  </div>
+  ${secs||'<section class="card"><div class="empty">مفيش طلبات في القسم ده</div></section>'}`;
   const inp=$('#oq');inp.oninput=e=>{S.oQ=e.target.value;const p=e.target.selectionStart;go('orders').then(()=>{const n=$('#oq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}})};
   $$('#main [data-st]').forEach(b=>b.onclick=()=>{S.oStatus=b.dataset.st;go('orders')});
   $$('#main [data-oid]').forEach(b=>b.onclick=()=>openOrder(b.dataset.oid));
