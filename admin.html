@@ -2233,6 +2233,19 @@ document.addEventListener('click',async function(e){
   }catch(err){ b.disabled=false; toast('حصلت مشكلة، جرّب تاني',true); }
 });
 </script>
-</body>
+<script id="ak-admin-live">(function(){
+if(!/^\/admin/.test(location.pathname))return;
+if(window.__akAdminLive)return;window.__akAdminLive=1;
+var last=Date.now();
+['pointerdown','keydown','input'].forEach(function(ev){document.addEventListener(ev,function(){last=Date.now()},true)});
+function busy(){if(Date.now()-last<20000)return true;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;if(document.querySelector('.modal.open,.sheet.open,[role="dialog"]:not([hidden])'))return true;return false}
+function curTab(){try{return (typeof S!=='undefined'&&S&&S.tab)||''}catch(e){return ''}}
+function tick(){try{if(busy())return;var t=curTab();if(t!=='orders'&&t!=='kitchen'&&t!=='kds')return;
+ var f=(typeof loadOrders==='function')?loadOrders:null;
+ var run=function(){try{if(typeof go==='function')go(t)}catch(e){}};
+ if(f){Promise.resolve(f(true)).then(run).catch(run)}else run();
+}catch(e){}}
+setInterval(tick,45000);
+})();</script></body>
 </html>
 
