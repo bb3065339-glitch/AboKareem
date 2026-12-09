@@ -1456,6 +1456,19 @@ function need(){try{return localStorage.getItem('ak_clear_pending')==='1'&&(loca
 function fire(){if(!need())return;try{localStorage.setItem('ak_cart','[]');localStorage.removeItem('ak_clear_pending')}catch(e){};try{location.reload()}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')fire()});
 window.addEventListener('pageshow',fire);window.addEventListener('focus',fire);
+})();</script><script id="ak-admin-live">(function(){
+if(!/^\/admin/.test(location.pathname))return;
+if(window.__akAdminLive)return;window.__akAdminLive=1;
+var last=Date.now(),IDLE=15000;
+['pointerdown','keydown','input'].forEach(function(ev){document.addEventListener(ev,function(){last=Date.now()},true)});
+function busy(){if(Date.now()-last<IDLE)return true;var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;if(document.querySelector('.sheet.open,.modal.open,[role="dialog"]:not([hidden])'))return true;return false}
+function active(){var bs=[].slice.call(document.querySelectorAll('button[data-x="tab"]')).filter(function(x){return x.offsetParent!==null});
+ for(var i=0;i<bs.length;i++){var b=bs[i],c=String(b.className||''),t=String(b.getAttribute('data-t')||'');
+  if((t==='orders'||t==='kitchen'||t==='kds')&&(/(^|\s)(on|active|sel|current)(\s|$)/.test(c)||b.getAttribute('aria-selected')==='true'))return b}
+ return null}
+function tick(){try{if(busy())return;var b=active();if(!b)return;var mc=document.querySelector('#admc'),ms=mc?mc.scrollTop:0,sy=window.scrollY||0;
+ b.click();setTimeout(function(){if(mc)mc.scrollTop=ms;window.scrollTo(0,sy)},350)}catch(e){}}
+setInterval(tick,40000);
 })();</script></body>
 </html>
 <style>/* QA: hide duplicate bell in side drawer; notifications bell #akBell stays */
