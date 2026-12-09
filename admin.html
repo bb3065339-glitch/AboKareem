@@ -847,7 +847,7 @@ function openOrder(id){
     </div></section>
   </div>`);
   const setStatus=async v=>{
-    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;logAct('تغيير حالة الطلب #'+(o.no||o.id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
+    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;try{await fs.setDoc(fs.doc(db,'orderStatus',o.id),{no:String(o.no||'').slice(0,40),status:v,updatedAt:fs.serverTimestamp()},{merge:true})}catch(e){console.warn('ostatus',e)}logAct('تغيير حالة الطلب #'+(o.no||o.id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
     if(ok!==null){openOrder(o.id);if(S.tab!=='orders')go(S.tab);try{aknOrderNtf(o,v)}catch(e){console.warn(e)}}
   };
   c.querySelector('[data-x="close"]').onclick=closeDrawer;
