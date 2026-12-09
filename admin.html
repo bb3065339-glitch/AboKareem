@@ -784,7 +784,7 @@ VIEWS.kitchen=async function(){try{if(!S.items||!S.items.length)await loadMenu(f
   $('#main [data-act="ntf"]').onclick=akNtfPermission;
 };
 
-VIEWS.orders=async function(){
+VIEWS.orders=async function(){try{if(!S.items||!S.items.length)await loadMenu(false)}catch(e){}
   await loadOrders();
   const q=S.oQ.trim().toLowerCase();
   let list=(S.orders||[]).filter(o=>!!o.archived===S.archived);
