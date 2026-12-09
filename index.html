@@ -1524,7 +1524,22 @@ function active(){var bs=[].slice.call(document.querySelectorAll('button[data-x=
 function tick(){try{if(busy())return;var b=active();if(!b)return;var mc=document.querySelector('#admc'),ms=mc?mc.scrollTop:0,sy=window.scrollY||0;
  b.click();setTimeout(function(){if(mc)mc.scrollTop=ms;window.scrollTo(0,sy)},350)}catch(e){}}
 setInterval(tick,40000);
-})();</script></body>
+})();</script><style id="ak-sup-layout-fix">
+/* sh-sup-layout-fix 2026-12-09 */
+#sup .sup-box{height:92vh!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#sup #supTh{display:contents!important}
+#sup #supInfo:empty{display:none!important}
+#sup #supList{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+#sup #supMsgs{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+#sup #supMsgs:empty{display:none!important}
+#sup .sup-chips,#sup .sup-in,#sup .sup-foot{flex:none!important}
+#sup #supFaq>summary>i{display:none!important}
+#sup #supFaq,#sup #supFaq .faq{overflow:hidden!important}
+#sup #supFaq>summary,#sup #supFaq .faq>summary{gap:8px!important;overflow:hidden!important}
+#sup #supFaq .faq>summary>i{flex:none!important;margin-inline-start:auto!important;margin-inline-end:0!important}
+#sup #supFaq .faq>summary>span{flex:1 1 auto!important;min-width:0!important}
+</style>
+</body>
 </html>
 <style>/* QA: hide duplicate bell in side drawer; notifications bell #akBell stays */
 #side #drBell{display:none!important}
