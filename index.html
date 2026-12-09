@@ -684,7 +684,7 @@
 <div class="sheet" id="cart"><div class="box"><div id="akCartTop" style="display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:7;background:#fff;padding:4px 0 8px;border-bottom:1px solid #eee8de;margin-bottom:6px"><button type="button" id="akCartBack" onclick="closeS('cart')" style="display:flex;align-items:center;gap:6px;border:0;background:#fff;color:#a61e22;font:inherit;font-weight:800;font-size:.95rem;padding:8px 6px;border-radius:12px;cursor:pointer">‹ رجوع للمنيو</button><button class="x pop" onclick="closeS('cart')" aria-label="إغلاق" style="position:static;float:none;margin:0">✕</button></div><h2 style="margin-top:0">سلة الطلب</h2><div id="lines"></div><div id="sum"></div><div id="ptsBox"></div>
 <button class="btn gold" id="chk" style="width:100%;margin-top:10px;display:none">كمّل الطلب</button>
 <div id="form" style="display: none;"><label>اسمك</label><input id="fn" autocomplete="name"> <label>رقم موبايلك</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel"> <div class="tg"><button class="on" data-t="d">🛵 توصيل</button><button data-t="p">🏪 هستلم بنفسي</button><button data-t="p" data-dine="1">🍽️ هكل في المطعم</button></div><select id="ft" style="display:none"><option value="d">d</option><option value="p">p</option></select>
-<label class="ad">العنوان بالتفصيل (المنطقة والشارع)</label><textarea class="ad" id="fa" rows="2"></textarea>
+<label class="ad">العنوان بالتفصيل (المنطقة والشارع)</label><textarea class="ad" id="fa" rows="2"></textarea><button class="v2-maplink" type="button" id="v2Addr"><span class="v2-pin">📍</span> حدد موقعك على الخريطة</button>
 <label>ملاحظات على الطلب (اختياري)</label><textarea id="fx" rows="2"></textarea>
 <div class="err" id="err"></div>
 <button class="btn" style="width:100%" id="send">ابعت الطلب على واتساب</button>
@@ -1538,6 +1538,12 @@ setInterval(tick,40000);
 #sup #supFaq>summary,#sup #supFaq .faq>summary{gap:8px!important;overflow:hidden!important}
 #sup #supFaq .faq>summary>i{flex:none!important;margin-inline-start:auto!important;margin-inline-end:0!important}
 #sup #supFaq .faq>summary>span{flex:1 1 auto!important;min-width:0!important}
+</style>
+<style id="ak-map-entry">
+#form .v2-maplink{display:flex;align-items:center;gap:6px;background:none;border:0;padding:7px 0 2px;color:#c47b19;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;width:auto}
+#form .v2-maplink .v2-pin{font-size:.95rem;line-height:1}
+#form .v2-maplink:active{transform:scale(.97)}
+html[data-theme=dark] #form .v2-maplink{color:#d4a63a}
 </style>
 </body>
 </html>
