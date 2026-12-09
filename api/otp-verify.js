@@ -133,12 +133,12 @@ async function grantGift(token, phone, ip) {
 
   await fsPatch(token, 'users/' + uid, { phoneVerified: bo(true), verifiedAt: tsv() });
 
-  const claim = await fsCreate(token, 'giftClaims/' + encodeURIComponent(phone), {
-    uid: s(uid), amount: ni(GIFT), phone: s(phone), at: tsv()
+  const claim = await fsCreate(token, 'giftClaims/' + profPhone, {
+    uid: s(uid), amount: ni(GIFT), phone: s(profPhone), at: tsv()
   });
   if (claim._err) return { granted: false, reason: 'phone' };
 
-  const base = { signupBonus: bo(true), giftDone: bo(true), giftPhone: s(phone), giftIp: s(sha('akgi:' + ip)) };
+  const base = { signupBonus: bo(true), giftDone: bo(true), giftPhone: s(profPhone), giftIp: s(sha('akgi:' + ip)) };
   if (!w || w._err) {
     const made = await fsCreate(token, 'wallets/' + uid, Object.assign({}, base, {
       balance: ni(GIFT), earned: ni(GIFT), spent: ni(0), createdAt: tsv(), updatedAt: tsv()
