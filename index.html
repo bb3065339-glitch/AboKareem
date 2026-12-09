@@ -1649,6 +1649,10 @@ html[data-theme=dark] #v2Map .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(1
  var map=null,marker=null,restPin=null,loading=false;
  function akMapNote(t,ms){var n=document.getElementById('v2MapNote');if(!n)return;n.textContent=t;n.hidden=false;clearTimeout(n.__t);n.__t=setTimeout(function(){n.hidden=true},ms||10000)}
  var AK_REST=[30.143527,31.382452];
+ var ESRI_KEY='AAPTa_Q4igmpXCs0fZ4CCWOWytw..-ZTdIKWKqLeJcj2m9iFw_8Rsa_BTNcBCHw4DfmYbrnD6JXlZAABx7iAYy3S6AVjzuyT9enlzUl1M4WtG0hm4EBtgDo8G0xvfLo5UGbTOGOFEwbkPqkAljm2ZLPYS39Gh6yfkFf-MzIIMHiW-BYl8ecXNcmU9cyx1EYJ4lLMQZErmltXbtCOdo3CtXhghst2Ml7c1OcRRv97Esi9zCOA0AcQXvNM17o4SIK0-x7F5ypT0aqtlbhdSyL2MAT1_EZXKIWnU';            /* API key from the ArcGIS Location Platform account */
+ var ESRI_LANG='ar';         /* ar = Arabic labels, global = English/Latin */
+ var AK_ESRI=!!ESRI_KEY;
+ var AK_STYLE=AK_ESRI?('https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/streets?language='+ESRI_LANG+'&token='+encodeURIComponent(ESRI_KEY)):'https://tiles.openfreemap.org/styles/bright';
  function akDist(a,b,c,d){var R=6371000,rad=Math.PI/180,dLat=(c-a)*rad,dLon=(d-b)*rad;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);return 2*R*Math.asin(Math.sqrt(h))}
  function akKm(m){return m<1000?Math.round(m/10)*10+' \u0645':(Math.round(m/100)/10).toFixed(1)+' \u0643\u0645'}
  var REST_SVG='<svg viewBox="0 0 34 44" width="34" height="44" aria-hidden="true" focusable="false" style="display:block"><path d="M17 1.7c-8.1 0-14.6 6.5-14.6 14.5 0 10.5 12.8 24.8 14.1 26.3a.7.7 0 0 0 1 0c1.3-1.5 14.1-15.8 14.1-26.3C31.6 8.2 25.1 1.7 17 1.7Z" fill="#a61e22" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/><circle cx="17" cy="16.2" r="5.6" fill="#ffffff"/></svg>';
@@ -1744,15 +1748,17 @@ html[data-theme=dark] #v2Map .maplibregl-ctrl-icon{filter:invert(1) hue-rotate(1
   loadMapLibre(function(){
    if(!window.maplibregl)return;
    try{
-    map=new maplibregl.Map({container:box,style:'https://tiles.openfreemap.org/styles/bright',center:[AK_REST[1],AK_REST[0]],zoom:16,minZoom:11,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+    map=new maplibregl.Map({container:box,style:AK_STYLE,center:[AK_REST[1],AK_REST[0]],zoom:16,minZoom:11,maxZoom:19,attributionControl:{compact:true,customAttribution:'Powered by Esri'},dragRotate:false,pitchWithRotate:false});
    }catch(e){akMapNote('\u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0645\u0634 \u0631\u0627\u0636\u064a\u0629 \u062a\u062d\u0645\u0651\u0644 \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u062a\u0642\u062f\u0631 \u062a\u0628\u062d\u062b \u0639\u0646 \u0639\u0646\u0648\u0627\u0646\u0643 \u0648\u062a\u0643\u0645\u0651\u0644 \u0639\u0627\u062f\u064a',15000);return}
    try{map.touchZoomRotate.disableRotation()}catch(e){}
    try{map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right')}catch(e){}
    map.on('load',function(){
-    akArabicLabels();
+    if(!AK_ESRI)akArabicLabels();
     var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
    });
    map.on('error',function(){var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none'});
+   var akLoaded=false;map.on('load',function(){akLoaded=true});
+   setTimeout(function(){if(AK_ESRI&&!akLoaded){try{map.setStyle('https://tiles.openfreemap.org/styles/bright');map.once('load',akArabicLabels)}catch(e){}}},8000);
    map.on('click',function(e){setLL(e.lngLat.lat,e.lngLat.lng)});
    try{
     restPin=new maplibregl.Marker({element:akEl(REST_SVG,'ak-rest-pin'),anchor:'bottom'}).setLngLat([AK_REST[1],AK_REST[0]]).addTo(map);
