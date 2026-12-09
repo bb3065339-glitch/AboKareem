@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 // POST /api/otp-verify  { phone: "01xxxxxxxxx", code: "123456" }
 // المتغيرات المطلوبة على Vercel: AUTHEVO_KEY (sk_...)
 // اختياري: AUTHEVO_BASE, ALLOWED_ORIGINS
@@ -59,6 +61,100 @@ function send(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+
+// ===== هدية التسجيل 10 جنيه =====
+const PROJECT = 'ak12-bd123';
+const FS = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/';
+const API_KEY = 'AIzaSyC7B8_Z00RDGGcnpmdV6WzsT_GtNRPt3Cs';
+const GIFT = 10;
+
+function sha(x) { return crypto.createHash('sha256').update(String(x)).digest('hex'); }
+function s(v) { return { stringValue: String(v) }; }
+function ni(v) { return { integerValue: String(v) }; }
+function bo(v) { return { booleanValue: !!v }; }
+function tsv() { return { timestampValue: new Date().toISOString() }; }
+function digits(x) { return String(x || '').replace(/\D/g, ''); }
+
+async function whoIs(token) {
+  if (!token) return null;
+  try {
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + API_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: token })
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const u = j.users && j.users[0];
+    return u ? u.localId : null;
+  } catch (e) { return null; }
+}
+async function fsGet(token, path) {
+  try {
+    const r = await fetch(FS + path, { headers: { Authorization: 'Bearer ' + token } });
+    if (r.status === 404) return null;
+    if (!r.ok) return { _err: r.status };
+    return await r.json();
+  } catch (e) { return { _err: 'net' }; }
+}
+async function fsCreate(token, path, fields) {
+  try {
+    const r = await fetch(FS + path, {
+      method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields })
+    });
+    if (r.ok) return { ok: true };
+    return { _err: r.status };
+  } catch (e) { return { _err: 'net' }; }
+}
+async function fsPatch(token, path, fields) {
+  try {
+    const q = Object.keys(fields).map((k) => 'updateMask.fieldPaths=' + encodeURIComponent(k)).join('&');
+    const r = await fetch(FS + path + '?' + q, {
+      method: 'PATCH', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields })
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+// بيتنادى بس بعد ما Authevo يأكد الكود. لو أي خطوة فشلت، مفيش هدية ومفيش أثر.
+async function grantGift(token, phone, ip) {
+  const uid = await whoIs(token);
+  if (!uid) return { granted: false, reason: 'no-auth' };
+
+  const u = await fsGet(token, 'users/' + uid);
+  if (!u || u._err) return { granted: false, reason: 'no-user' };
+  const profPhone = (u.fields && u.fields.phone && u.fields.phone.stringValue) || '';
+  if (digits(profPhone) !== digits(phone)) return { granted: false, reason: 'phone-mismatch' };
+
+  const w = await fsGet(token, 'wallets/' + uid);
+  if (w && !w._err && w.fields && w.fields.giftDone && w.fields.giftDone.booleanValue === true) {
+    return { granted: false, reason: 'wallet' };
+  }
+
+  await fsPatch(token, 'users/' + uid, { phoneVerified: bo(true), verifiedAt: tsv() });
+
+  const claim = await fsCreate(token, 'giftClaims/' + encodeURIComponent(phone), {
+    uid: s(uid), amount: ni(GIFT), phone: s(phone), at: tsv()
+  });
+  if (claim._err) return { granted: false, reason: 'phone' };
+
+  const base = { signupBonus: bo(true), giftDone: bo(true), giftPhone: s(phone), giftIp: s(sha('akgi:' + ip)) };
+  if (!w || w._err) {
+    const made = await fsCreate(token, 'wallets/' + uid, Object.assign({}, base, {
+      balance: ni(GIFT), earned: ni(GIFT), spent: ni(0), createdAt: tsv(), updatedAt: tsv()
+    }));
+    if (made._err) return { granted: false, reason: 'wallet-create' };
+  } else {
+    const bal = Number((w.fields && w.fields.balance && w.fields.balance.integerValue) || 0);
+    const earned = Number((w.fields && w.fields.earned && w.fields.earned.integerValue) || 0);
+    const ok = await fsPatch(token, 'wallets/' + uid, Object.assign({}, base, {
+      balance: ni(bal + GIFT), earned: ni(earned + GIFT), updatedAt: tsv()
+    }));
+    if (!ok) return { granted: false, reason: 'wallet-update' };
+  }
+  return { granted: true, amount: GIFT };
+}
+
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return; }
   if (req.method !== 'POST') return send(res, 405, { ok: false, code: 'METHOD', message: 'الطلب لازم يكون POST.' });
@@ -99,7 +195,12 @@ export default async function handler(req, res) {
     clearTimeout(timer);
   }
 
-  if (r.ok && data?.data?.verified === true) return send(res, 200, { ok: true, verified: true });
+  if (r.ok && data?.data?.verified === true) {
+    let gift = null;
+    try { gift = await grantGift(String(body.token || ''), phone, ip); }
+    catch (e) { console.error('gift:', e && e.message); gift = { granted: false, reason: 'error' }; }
+    return send(res, 200, { ok: true, verified: true, gift });
+  }
   if (r.ok && data?.data?.verified === false) {
     const left = Number(data?.data?.attempts_remaining);
     return send(res, 400, {
