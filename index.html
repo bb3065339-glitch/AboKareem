@@ -1568,7 +1568,7 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
        var sv=(localStorage.getItem('ak_ll')||'').split(',');
        if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){setLL(+sv[0],+sv[1],false)}
      }
-     setTimeout(function(){try{map.invalidateSize()}catch(e){}},250);
+     setTimeout(function(){try{map.invalidateSize()}catch(e){}},250);var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
    });
  };
  document.addEventListener('click',function(e){
