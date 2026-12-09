@@ -677,12 +677,26 @@ function orderMath(o){
   const bad=(Math.round(stored)!==Math.round(total))||(Math.round(storedSub)!==Math.round(sub));
   return {sub:sub, fee:fe, total:total, stored:stored, storedSub:storedSub, bad:bad};
 }
-function orderRow(o){
+function priceCheck(o){
+  const its=(o&&o.items)||[],menu=(S.items||[]),out={bad:[],unknown:0};
+  if(!menu.length)return {bad:[],unknown:its.length,noMenu:true};
+  for(const i of its){
+    const id=String((i&&i.id)||''),it=id?menu.find(x=>x.id===id):null;
+    if(!it){out.unknown++;continue}
+    const ps=it.p||[],ls=it.l||[],v=String((i&&i.v)||'');let exp=null;
+    if(v){const k=ls.indexOf(v);if(k>=0&&ps[k]!=null)exp=+ps[k]}else exp=+ps[0];
+    if(exp==null||!isFinite(exp)){out.unknown++;continue}
+    const claimed=+((i&&i.p)||0);
+    if(Math.round(claimed)!==Math.round(exp))out.bad.push({n:String((i&&i.n)||''),claimed:claimed,expected:exp});
+  }
+  return out;
+}
+function orderRow(o){ const pc=priceCheck(o);
   const st=o.status||'new', s=ST[st]||ST.new, om=orderMath(o);
   return `<div class="lrow" data-oid="${o.id}">
     <div class="t">#${esc(o.no||o.id.slice(-5))} <span class="pill ${s[1]}">${s[0]}</span>${(o.isGuest||o.guest||!o.uid)?'<span class="pill guest">ضيف</span>':''}${o.archived?'<span class="pill arch">مؤرشف</span>':''}</div>
     <div class="s">${esc(o.name||'عميل')} • ${o.type==='d'?'دليفري':'استلام'} • ${fd(o.createdAt)}</div>
-    <div class="amt"${om.bad?' style="color:#c0392b"':''}>${nf(om.total)} <small class="mut">ج.م</small></div>${om.bad?`<div class="s" style="color:#c0392b;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
+    <div class="amt"${om.bad?' style="color:#c0392b"':''}>${nf(om.total)} <small class="mut">ج.م</small></div>${pc.bad.length?`<div class="s" style="color:#a11722;font-weight:900">⚠ سعر مختلف عن المنيو (${pc.bad.length})</div>`:''}${om.bad?`<div class="s" style="color:#c0392b;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
     <span class="mut chev" style="font-size:1rem">‹</span>
   </div>`;
 }
@@ -719,13 +733,13 @@ async function startOrderWatch(){
 }
 
 /* ============ شاشة المطبخ ============ */
-VIEWS.kitchen=async function(){
+VIEWS.kitchen=async function(){try{if(!S.items||!S.items.length)await loadMenu(false)}catch(e){}
   await loadOrders(true);
   const live=(S.orders||[]).filter(o=>!o.archived&&['new','prep','ready'].includes(o.status||'new'));
   const cols=[['new','جديد'],['prep','بيتحضّر'],['ready','جاهز']];
   const kcard=o=>{const st=o.status||'new';const om=orderMath(o);const its=o.items||[];
     return `<div class="kcard" data-kid="${o.id}">
-      <div class="kh"><b>#${esc(o.no||o.id.slice(-5))}</b><span class="pill ${(ST[st]||ST.new)[1]}">${(ST[st]||ST.new)[0]}</span></div>
+      <div class="kh"><b>#${esc(o.no||o.id.slice(-5))}</b><span class="pill ${(ST[st]||ST.new)[1]}">${(ST[st]||ST.new)[0]}</span></div>${(()=>{try{const pc=priceCheck(o);return pc.bad.length?'<div style="background:#c0392b;color:#fff;font-weight:900;padding:6px 8px;border-radius:8px;margin:6px 0;text-align:center">⚠ سعر مختلف عن المنيو</div>':''}catch(e){return ''}})()}
       <div class="km">${esc(o.name||'—')} · ${o.type==='d'?'دليفري':'استلام'}${o.tableNo?' · طاولة '+esc(o.tableNo):''}</div>
       <ul class="ki">${its.map(i=>`<li><b>${+i.q||1}×</b> ${esc(i.n)}${i.v?' — '+esc(i.v):''}${i.x?'<small> ('+esc(i.x)+')</small>':''}</li>`).join('')}</ul>
       ${o.notes?`<div class="kn">${esc(o.notes)}</div>`:''}
@@ -804,12 +818,12 @@ VIEWS.orders=async function(){
 /* ---------- تفاصيل الطلب ---------- */
 function openOrder(id){
   const o=(S.orders||[]).find(x=>x.id===id);if(!o)return toast('الطلب مش موجود',true);
-  S.detail=id;const st=o.status||'new',s=ST[st]||ST.new;
+  S.detail=id;const pc=priceCheck(o);const pcBad=pc.bad.length?`<div style="background:#fdeaea;border:2px solid #c0392b;color:#a11722;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:900;line-height:1.9">⚠ السعر مش زي المنيو<br>${pc.bad.map(b=>esc(b.n)+': '+nf(b.claimed)+' ج.م بدل '+nf(b.expected)+' ج.م').join('<br>')}</div>`:'';const pcUnk=pc.unknown?`<div style="background:#f4f1e8;border:1px solid #d8cfae;color:#6b5b1f;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-weight:700">ℹ ${pc.unknown} سطر مش قادر أتحقق من سعره (طلب قديم أو صنف اتشال من المنيو)</div>`:'';const st=o.status||'new',s=ST[st]||ST.new;
   const its=o.items||[],om=orderMath(o),sub=om.sub,fe=om.fee,tot=om.total;
   if(om.bad){try{logAct('⚠ فرق سعر — طلب '+String(o.no||o.id)+': المخزّن '+nf(om.stored)+' ج.م والمحسوب '+nf(om.total)+' ج.م')}catch(e){}}
   const idx=ST_ORDER.indexOf(st);
   const c=openDrawer(`${om.bad?`<div style="background:#fdeaea;border:1px solid #f0b4b4;color:#a11722;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:800">⚠ السعر مش مطابق — الصح: ${nf(om.total)} ج.م (المخزّن ${nf(om.stored)} ج.م)</div>`:''}
-  <div class="drawer-h"><h2>طلب #${esc(o.no||o.id.slice(-5))}</h2><span class="pill ${s[1]}">${s[0]}</span><button class="icon-btn" data-x="close">✕</button></div>
+  ${pcBad}${pcUnk}<div class="drawer-h"><h2>طلب #${esc(o.no||o.id.slice(-5))}</h2><span class="pill ${s[1]}">${s[0]}</span><button class="icon-btn" data-x="close">✕</button></div>
   <div class="drawer-b">
     <div class="timeline">${['new','prep','ready','done'].map((k,i)=>`<div class="st ${i<=idx&&st!=='cancel'?'done':''}"><i></i>${ST[k][0]}</div>`).join('')}</div>
     <section class="card sect"><div class="card-b">
