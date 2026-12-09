@@ -1604,7 +1604,7 @@ html[data-theme=dark] #cart .box h2{background:#1a110e;border-bottom-color:#d4a6
        L.marker([30.143527,31.382452],{icon:L.divIcon({className:'ak-rest-pin',html:'<span class="ak-pin">🍴</span>',iconSize:[36,36],iconAnchor:[18,18]}),title:'أبو كريم الحاتي',keyboard:false}).addTo(map).bindPopup('أبو كريم الحاتي<br>أول شارع الـ 50 — خلف قباء');
        map.on('click',function(e){setLL(e.latlng.lat,e.latlng.lng,true)});
        var sv=(localStorage.getItem('ak_ll')||'').split(',');
-       if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){setLL(+sv[0],+sv[1],false)}
+       if(sv.length===2&&isFinite(+sv[0])&&isFinite(+sv[1])){marker=L.marker([+sv[0],+sv[1]],{draggable:true}).addTo(map);marker.on('dragend',function(){var p=marker.getLatLng();setLL(p.lat,p.lng,true)})}
      }
      setTimeout(function(){try{map.invalidateSize()}catch(e){}},250);var mm=document.getElementById('v2MapMsg');if(mm)mm.style.display='none';
    });
