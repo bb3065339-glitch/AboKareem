@@ -2049,8 +2049,17 @@ async function aknSendNtf(o){try{const {fs,db}=await loadFB();
   targets:o.targets&&o.targets.length?o.targets:['all'],
   sendAt:o.sendAt||fs.serverTimestamp(),createdAt:fs.serverTimestamp(),
   readBy:[],createdBy:(S.user&&S.user.email)||'',kind:String(o.kind||'admin')});
- return true}catch(e){console.warn('ntf-send',e);toast('الإشعار مااتبعتش: '+errText(e),true);return false}}
+ try{aknPushTargets(o.targets,o.title,o.body,o.kind,o.linkId)}catch(e){};  return true}catch(e){console.warn('ntf-send',e);toast('الإشعار مااتبعتش: '+errText(e),true);return false}}
 
+async function aknPushTargets(targets,title,body,kind,linkId){try{
+  const {auth}=await loadFB(); const u=auth&&auth.currentUser; if(!u)return;
+  const token=await u.getIdToken();
+  const tg=(targets||[]).filter(function(t){return t&&t!=='all'}).slice(0,20);
+  const tag=((kind||'ak')+'-'+(linkId||'')+'-'+String(title||'').replace(/\s+/g,'')).slice(0,60);
+  for(const uid of tg){
+    try{ await fetch('/api/push-send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token,to:uid,title:String(title||'').slice(0,120),body:String(body||'').slice(0,300),url:'/',tag:tag})}) }catch(e){}
+  }
+}catch(e){}}
 function aknOrderNtf(o,v){if(!o||!o.uid)return;const no=String(o.no||o.id);
  const M={prep:['طلبك اتأكد ✅','طلب #'+no+' دخل التجهيز وبنحضّره دلوقتي'],
   ready:o.type==='d'?['طلبك خرج مع الكابتن 🛵','طلب #'+no+' في الطريق ليك، جهّز مكانك']:['طلبك جاهز 🎉','طلب #'+no+' جاهز، تفضل استلمه من المطعم'],
