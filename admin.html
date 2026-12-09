@@ -774,8 +774,8 @@ VIEWS.kitchen=async function(){try{if(!S.items||!S.items.length)await loadMenu(f
   <div class="khead"><small class="mut" style="font-weight:700">${live.length} طلب شغال</small>
     <div class="row"><button class="btn sm" data-act="ntf">تفعيل إشعارات المتصفح</button><button class="btn sm" data-act="reload">تحديث</button></div></div>
   <div class="kgrid">${cols.map(([k,t])=>`<section class="kcol"><h4>${t} <i>${live.filter(o=>(o.status||'new')===k).length}</i></h4>${live.filter(o=>(o.status||'new')===k).map(kcard).join('')||'<p class="empty">مفيش</p>'}</section>`).join('')}</div>`;
-  const setK=async(id,v)=>{const o=(S.orders||[]).find(x=>x.id===id);if(!o)return;
-    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;logAct('تغيير حالة الطلب #'+(o.no||id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
+  const akMirrorStatus=async(fs,db,o,v)=>{try{await fs.setDoc(fs.doc(db,'orderStatus',String(o.no||o.id)),{no:String(o.no||'').slice(0,40),status:v,updatedAt:fs.serverTimestamp()},{merge:true})}catch(e){console.warn('ostatus',e)}};const setK=async(id,v)=>{const o=(S.orders||[]).find(x=>x.id===id);if(!o)return;
+    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;await akMirrorStatus(fs,db,o,v);logAct('تغيير حالة الطلب #'+(o.no||id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
     if(ok!==null){try{aknOrderNtf(o,v)}catch(e){};go('kitchen')}};
   $$('#main [data-kst]').forEach(b=>b.onclick=()=>setK(b.closest('[data-kid]').dataset.kid,b.dataset.kst));
   $$('#main [data-kprint]').forEach(b=>b.onclick=()=>{const o=(S.orders||[]).find(x=>x.id===b.closest('[data-kid]').dataset.kid);if(o)printKitchen(o)});
@@ -861,7 +861,7 @@ function openOrder(id){
     </div></section>
   </div>`);
   const setStatus=async v=>{
-    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;try{await fs.setDoc(fs.doc(db,'orderStatus',String(o.no||o.id)),{no:String(o.no||'').slice(0,40),status:v,updatedAt:fs.serverTimestamp()},{merge:true})}catch(e){console.warn('ostatus',e)}logAct('تغيير حالة الطلب #'+(o.no||o.id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
+    const ok=await guard(async()=>{const {fs,db}=await loadFB();await fs.updateDoc(fs.doc(db,'orders',o.id),{status:v,updatedAt:fs.serverTimestamp()});o.status=v;await akMirrorStatus(fs,db,o,v);logAct('تغيير حالة الطلب #'+(o.no||o.id)+' إلى '+(ST[v]?ST[v][0]:v))},'تم تحديث حالة الطلب');
     if(ok!==null){openOrder(o.id);if(S.tab!=='orders')go(S.tab);try{aknOrderNtf(o,v)}catch(e){console.warn(e)}}
   };
   c.querySelector('[data-x="close"]').onclick=closeDrawer;
